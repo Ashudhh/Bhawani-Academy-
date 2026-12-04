@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BHAWANI ACADEMY DHALIARA | SSC Mathematics Mock Test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f172a;
+      --primary-light: #1e293b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --gold: #d97706;
+      --gold-bg: #fef3c7;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --review: #7c3aed;
+      --review-bg: #ede9fe;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.4px; }
+    .brand p { font-size: 0.8rem; color: #cbd5e1; }
+
+    .header-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    .timer-box {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 16px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-box.warning {
+      background: rgba(220, 38, 38, 0.28);
+      border-color: #f87171;
+      color: #fecaca;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse { 50% { opacity: 0.7; } }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-review { background: var(--review); color: #fff; }
+    .btn-review:hover { background: #6d28d9; }
+    .btn-pdf {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.35);
+    }
+    .btn-pdf:hover { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: #f8fafc; border-color: #94a3b8; }
+    .btn-ghost {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.24); }
+
+    /* Start Screen */
+    .container { max-width: 1260px; margin: 24px auto; padding: 0 16px; }
+    .start-card {
+      max-width: 760px;
+      margin: 36px auto;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border);
+    }
+    .start-header {
+      text-align: center;
+      border-bottom: 2px dashed var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+    .tag {
+      display: inline-block;
+      background: var(--gold-bg);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .start-header h2 { font-size: 1.65rem; font-weight: 800; color: var(--primary); }
+    .start-header p { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .meta-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .meta-item span { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .meta-item strong { font-size: 1.05rem; color: var(--primary); font-weight: 800; }
+
+    .instructions {
+      background: #eff6ff;
+      border-left: 4px solid var(--accent);
+      padding: 16px 18px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      font-size: 0.9rem;
+    }
+    .instructions h4 { margin-bottom: 8px; color: #1e3a8a; }
+    .instructions ul { padding-left: 18px; color: #1e293b; }
+    .instructions li { margin-bottom: 5px; }
+
+    .candidate-input {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 22px;
+    }
+    .candidate-input label { font-weight: 700; font-size: 0.9rem; }
+    .candidate-input input {
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    .candidate-input input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+
+    /* Exam Layout */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .exam-layout { grid-template-columns: 1fr; }
+    }
+
+    .question-panel {
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+    }
+    .q-header {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .section-pill {
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .marks-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .marks-pill .pos { color: var(--success); }
+    .marks-pill .neg { color: var(--danger); }
+
+    .q-body { padding: 22px 24px; }
+    .q-number {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .q-en {
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .q-hi {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #334155;
+      background: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border-left: 3px solid #94a3b8;
+      margin-bottom: 20px;
+    }
+
+    .options-list { display: flex; flex-direction: column; gap: 11px; }
+    .option-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #fff;
+    }
+    .option-card:hover { border-color: var(--accent); background: #eff6ff; }
+    .option-card.selected {
+      border-color: var(--accent);
+      background: #dbeafe;
+      font-weight: 700;
+    }
+    .opt-key {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid #94a3b8;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+      background: #fff;
+    }
+    .option-card.selected .opt-key {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .q-footer {
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .q-footer-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Palette Sidebar */
+    .palette-card {
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      position: sticky;
+      top: 86px;
+    }
+    .palette-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+    }
+    .legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 0.76rem;
+      margin-bottom: 16px;
+      color: var(--muted);
+    }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+    .dot { width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; }
+    .dot.ans { background: var(--success); }
+    .dot.unans { background: #e2e8f0; border: 1px solid #94a3b8; }
+    .dot.rev { background: var(--review); }
+    .dot.ans-rev { background: var(--review); position: relative; }
+    .dot.ans-rev::after {
+      content: ''; position: absolute; bottom: -2px; right: -2px;
+      width: 6px; height: 6px; border-radius: 50%; background: var(--success);
+    }
+
+    .palette-sec-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin: 10px 0 8px;
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .p-btn {
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid #94a3b8;
+      background: #f1f5f9;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      position: relative;
+      font-family: inherit;
+    }
+    .p-btn.current { outline: 2.5px solid var(--accent); outline-offset: 1px; }
+    .p-btn.ans { background: var(--success); color: #fff; border-color: var(--success); }
+    .p-btn.rev { background: var(--review); color: #fff; border-color: var(--review); }
+    .p-btn.ans-rev { background: var(--review); color: #fff; border-color: var(--review); }
+    .p-btn.ans-rev::after {
+      content: '✓'; position: absolute; bottom: 1px; right: 3px;
+      font-size: 0.65rem; color: #86efac; font-weight: 900;
+    }
+
+    /* All Questions View Mode */
+    .all-q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    /* Results Screen */
+    .result-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .score-circle {
+      background: rgba(255, 255, 255, 0.12);
+      border: 2px solid #fbbf24;
+      border-radius: 14px;
+      padding: 16px 26px;
+      text-align: center;
+    }
+    .score-circle span { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.6px; color: #fde68a; }
+    .score-circle h3 { font-size: 2rem; font-weight: 800; color: #fff; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+    .stat-box span { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .stat-box strong { display: block; font-size: 1.4rem; margin-top: 4px; }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .review-card {
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 20px;
+      margin-bottom: 16px;
+      border-left: 5px solid #94a3b8;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .review-card.correct { border-left-color: var(--success); }
+    .review-card.wrong { border-left-color: var(--danger); }
+    .review-card.skipped { border-left-color: var(--gold); }
+
+    .status-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .status-badge.correct { background: var(--success-bg); color: var(--success); }
+    .status-badge.wrong { background: var(--danger-bg); color: var(--danger); }
+    .status-badge.skipped { background: var(--gold-bg); color: var(--gold); }
+
+    .rev-opt {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 7px;
+      font-size: 0.92rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .rev-opt.is-correct { background: var(--success-bg); border-color: var(--success); font-weight: 700; color: #14532d; }
+    .rev-opt.is-wrong { background: var(--danger-bg); border-color: var(--danger); font-weight: 700; color: #7f1d1d; }
+
+    .solution-box {
+      margin-top: 12px;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+    .solution-box strong { color: var(--accent); }
+
+    .pdf-action-bar {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Print / PDF Export Styles */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .topbar, .no-print, .filter-bar, .pdf-action-bar {
+        display: none !important;
+      }
+      .container {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .result-banner {
+        background: #0f172a !important;
+        color: #ffffff !important;
+        padding: 18px 20px !important;
+        margin-bottom: 14px !important;
+        border-radius: 10px !important;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(5, 1fr) !important;
+        gap: 8px !important;
+        margin-bottom: 14px !important;
+      }
+      .stat-box {
+        padding: 10px 8px !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .review-card {
+        border: 1px solid #cbd5e1 !important;
+        border-left-width: 5px !important;
+        padding: 14px 16px !important;
+        margin-bottom: 12px !important;
+        box-shadow: none !important;
+      }
+      .q-hi {
+        background: #f8fafc !important;
+        padding: 7px 10px !important;
+        margin-bottom: 10px !important;
+      }
+      .rev-opt {
+        padding: 6px 10px !important;
+        margin-bottom: 5px !important;
+        font-size: 0.85rem !important;
+      }
+      .solution-box {
+        padding: 8px 12px !important;
+        font-size: 0.84rem !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">BA</div>
+      <div>
+        <h1>BHAWANI ACADEMY DHALIARA</h1>
+        <p>MATHEMATICS – ADVANCED PRACTICE SET • HARD LEVEL (SSC)</p>
+      </div>
+    </div>
+    <div class="header-controls hidden" id="examHeaderControls">
+      <button class="btn btn-ghost" id="toggleViewBtn" onclick="toggleViewMode()">📋 All Questions View</button>
+      <div class="timer-box" id="timerBox">⏱ <span id="timerDisplay">30:00</span></div>
+      <button class="btn btn-danger" onclick="confirmSubmit()">Submit Test</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- START SCREEN -->
+    <section class="start-card" id="startScreen">
+      <div class="start-header">
+        <span class="tag">SSC CGL • CHSL • CPO • GD • PATWARI</span>
+        <h2>MATHEMATICS – ADVANCED PRACTICE SET</h2>
+        <p>BHAWANI ACADEMY DHALIARA • Bilingual (English &amp; हिन्दी)</p>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-item"><span>Total Questions</span><strong>20 Questions</strong></div>
+        <div class="meta-item"><span>Duration</span><strong>30 Minutes</strong></div>
+        <div class="meta-item"><span>Difficulty Level</span><strong>Hard (SSC)</strong></div>
+        <div class="meta-item"><span>Marking Scheme</span><strong>+2 / -0.5 Marks</strong></div>
+      </div>
+
+      <div class="instructions">
+        <h4>📌 Exam Instructions &amp; Syllabus Breakdown:</h4>
+        <ul>
+          <li><strong>Section A – Discount (Q1–Q5):</strong> Successive discounts, MP-CP ratio, and profit percentage problems.</li>
+          <li><strong>Section B – Simple Interest (Q6–Q20):</strong> Installment/repayment balances, rate differences, and multi-year amount equations.</li>
+          <li>Use the <strong>Question Palette</strong> on the right to jump to any question or <strong>Mark for Review</strong>.</li>
+          <li>You can switch anytime between <strong>CBT Single Question View</strong> and <strong>All Questions Scroll View</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="candidate-input">
+        <label for="candidateName">Candidate Name (Optional):</label>
+        <input type="text" id="candidateName" placeholder="Enter your name (e.g., Ashish Rajpoot)" />
+      </div>
+
+      <button class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 1rem;" onclick="startTest()">
+        🚀 Start Online Mock Test Now
+      </button>
+    </section>
+
+    <!-- EXAM SCREEN -->
+    <section class="exam-layout hidden" id="examScreen">
+      <!-- Left Main Area -->
+      <div>
+        <!-- Single Question CBT Mode -->
+        <div class="question-panel" id="singleViewPanel">
+          <div class="q-header">
+            <span class="section-pill" id="qSectionLabel">SECTION A – DISCOUNT</span>
+            <span class="marks-pill">Marks: <span class="pos">+2.0</span> | Negative: <span class="neg">-0.5</span></span>
+          </div>
+
+          <div class="q-body">
+            <div class="q-number" id="qNumberLabel">Question 1 of 20</div>
+            <div class="q-en" id="qEnText"></div>
+            <div class="q-hi" id="qHiText"></div>
+            <div class="options-list" id="optionsContainer"></div>
+          </div>
+
+          <div class="q-footer">
+            <div class="q-footer-group">
+              <button class="btn btn-outline" id="prevBtn" onclick="prevQuestion()">← Previous</button>
+              <button class="btn btn-review" onclick="toggleMarkReview()">★ Mark for Review</button>
+              <button class="btn btn-outline" onclick="clearResponse()">Clear Response</button>
+            </div>
+            <div class="q-footer-group">
+              <button class="btn btn-primary" id="nextBtn" onclick="saveAndNext()">Save &amp; Next →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- All Questions Scroll Mode -->
+        <div id="allViewPanel" class="hidden"></div>
+      </div>
+
+      <!-- Right Question Palette -->
+      <aside class="palette-card">
+        <div class="palette-title">
+          <span>Question Palette</span>
+          <span id="answeredCountBadge" style="color: var(--accent);">0/20</span>
+        </div>
+
+        <div class="legend">
+          <div class="legend-item"><span class="dot ans"></span> Answered</div>
+          <div class="legend-item"><span class="dot unans"></span> Not Answered</div>
+          <div class="legend-item"><span class="dot rev"></span> Marked Review</div>
+          <div class="legend-item"><span class="dot ans-rev"></span> Ans &amp; Marked</div>
+        </div>
+
+        <div class="palette-sec-label">Section A – Discount (Q1–Q5)</div>
+        <div class="palette-grid" id="paletteSecA"></div>
+
+        <div class="palette-sec-label" style="margin-top: 14px;">Section B – Simple Interest (Q6–Q20)</div>
+        <div class="palette-grid" id="paletteSecB"></div>
+
+        <button class="btn btn-success" style="width: 100%; margin-top: 18px; padding: 11px;" onclick="confirmSubmit()">
+          ✔ Final Submit Test
+        </button>
+      </aside>
+    </section>
+
+    <!-- RESULT & SOLUTIONS SCREEN -->
+    <section class="hidden" id="resultScreen">
+      <div class="result-banner">
+        <div>
+          <span class="tag" style="background: rgba(255,255,255,0.16); color: #fde68a;">TEST SUBMITTED • BHAWANI ACADEMY DHALIARA</span>
+          <h2 id="resCandidateTitle" style="font-size: 1.55rem; margin-top: 4px;">Performance Scorecard</h2>
+          <p id="resTimeTaken" style="color: #cbd5e1; font-size: 0.9rem; margin-top: 4px;"></p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+          <div class="score-circle">
+            <span>Total SSC Score</span>
+            <h3 id="resTotalScore">0 / 40</h3>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px;" class="no-print">
+            <button class="btn btn-pdf" onclick="downloadResultPDF()">📄 Download Result &amp; Solutions PDF</button>
+            <button class="btn btn-ghost" onclick="location.reload()">↻ Retake Mock Test</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box"><span>Correct Answers</span><strong id="resCorrect" style="color: var(--success);">0</strong></div>
+        <div class="stat-box"><span>Wrong Answers</span><strong id="resWrong" style="color: var(--danger);">0</strong></div>
+        <div class="stat-box"><span>Skipped</span><strong id="resSkipped" style="color: var(--gold);">0</strong></div>
+        <div class="stat-box"><span>Accuracy</span><strong id="resAccuracy" style="color: var(--accent);">0%</strong></div>
+        <div class="stat-box"><span>Section A (Discount)</span><strong id="resSecA">0/5</strong></div>
+        <div class="stat-box"><span>Section B (Simple Int.)</span><strong id="resSecB">0/15</strong></div>
+      </div>
+
+      <div class="filter-bar no-print">
+        <button class="btn btn-primary" onclick="filterSolutions('all', this)">All Questions (20)</button>
+        <button class="btn btn-outline" onclick="filterSolutions('correct', this)">✔ Correct Only</button>
+        <button class="btn btn-outline" onclick="filterSolutions('wrong', this)">✘ Incorrect Only</button>
+        <button class="btn btn-outline" onclick="filterSolutions('skipped', this)">⚠ Skipped Only</button>
+      </div>
+
+      <div id="solutionsContainer"></div>
+
+      <div class="pdf-action-bar no-print">
+        <div>
+          <strong style="font-size: 1rem; color: var(--primary);">Save Complete Scorecard &amp; Bilingual Solutions</strong>
+          <p style="font-size: 0.85rem; color: var(--muted);">Exports all 20 questions, your marked answers, and step-by-step short tricks as an A4 PDF.</p>
+        </div>
+        <button class="btn btn-pdf" style="padding: 12px 20px; font-size: 0.95rem;" onclick="downloadResultPDF()">
+          📄 Download Result &amp; Solutions PDF
+        </button>
+      </div>
+    </section>
+  </main>
+    <script>
+    const questions = [
+      {
+        id: 1,
+        section: "SECTION A – DISCOUNT (Q1–Q5)",
+        en: "An article is marked 60% above its cost price. Two successive discounts of 20% and 15% are given. Find the profit percentage.",
+        hi: "एक वस्तु का अंकित मूल्य उसके क्रय मूल्य से 60% अधिक है। उस पर क्रमशः 20% और 15% की छूट दी जाती है। लाभ प्रतिशत ज्ञात कीजिए।",
+        options: ["8.8%", "9.2%", "10%", "12%"],
+        ans: 0,
+        sol: "Let CP = 100. MP = 160. After 20% and 15% discounts: SP = 160 × 0.80 × 0.85 = 108.8. Profit% = 108.8 - 100 = 8.8%."
+      },
+      {
+        id: 2,
+        section: "SECTION A – DISCOUNT (Q1–Q5)",
+        en: "A shopkeeper allows a discount of 20% and still earns 25% profit. If the marked price is ₹1500, find the cost price.",
+        hi: "एक दुकानदार 20% की छूट देने के बाद भी 25% लाभ कमाता है। यदि अंकित मूल्य ₹1500 है, तो क्रय मूल्य ज्ञात कीजिए।",
+        options: ["₹900", "₹960", "₹1000", "₹1050"],
+        ans: 1,
+        sol: "CP / MP = (100 - D%) / (100 + P%) = (100 - 20) / (100 + 25) = 80 / 125 = 16 / 25. Since 25 units = ₹1500 → 1 unit = ₹60. CP = 16 × 60 = ₹960."
+      },
+      {
+        id: 3,
+        section: "SECTION A – DISCOUNT (Q1–Q5)",
+        en: "Two successive discounts of 25% and x% are equivalent to a single discount of 40%. Find x.",
+        hi: "25% तथा x% की दो क्रमिक छूट एकल 40% की छूट के बराबर हैं। x का मान ज्ञात कीजिए।",
+        options: ["15%", "18%", "20%", "25%"],
+        ans: 2,
+        sol: "Remaining price factor: (1 - 0.25) × (1 - x/100) = (1 - 0.40) → 0.75 × (1 - x/100) = 0.60 → 1 - x/100 = 0.60 / 0.75 = 4/5 = 0.80 → x = 20%."
+      },
+      {
+        id: 4,
+        section: "SECTION A – DISCOUNT (Q1–Q5)",
+        en: "An article is sold for ₹1632 after allowing a discount of 15%. If the shopkeeper earns 20% profit, find the marked price as a percentage of cost price.",
+        hi: "एक वस्तु को 15% छूट देने के बाद ₹1632 में बेचा जाता है। यदि दुकानदार को 20% लाभ होता है, तो अंकित मूल्य क्रय मूल्य का कितना प्रतिशत है?",
+        options: ["138.24%", "140%", "141.176%", "145%"],
+        ans: 2,
+        sol: "MP / CP = (100 + P%) / (100 - D%) = 120 / 85 = 24 / 17. Required % = (24 / 17) × 100 = 141.176%."
+      },
+      {
+        id: 5,
+        section: "SECTION A – DISCOUNT (Q1–Q5)",
+        en: "A trader marks his goods 80% above cost price and allows two successive discounts of 20% and 10%. Find his profit percentage.",
+        hi: "एक व्यापारी वस्तु का अंकित मूल्य क्रय मूल्य से 80% अधिक रखता है तथा 20% और 10% की क्रमिक छूट देता है। उसका लाभ प्रतिशत ज्ञात कीजिए।",
+        options: ["26.4%", "29.6%", "30%", "32.4%"],
+        ans: 1,
+        sol: "Let CP = 100 → MP = 180. SP = 180 × 0.80 × 0.90 = 180 × 0.72 = 129.6. Profit% = 129.6 - 100 = 29.6%."
+      },
+      {
+        id: 6,
+        section: "SECTION B – SIMPLE INTEREST (Q6–Q20)",
+        en: "A sum of money becomes ₹7200 in 4 years and ₹8400 in 7 years at simple interest. Find the principal.",
+        hi: "एक धनराशि साधारण ब्याज पर 4 वर्षों में ₹7200 तथा 7 वर्षों में ₹8400 हो जाती है। मूलधन ज्ञात कीजिए।",
+        options: ["₹5400", "₹5600", "₹5800", "₹6000"],
+        ans: 1,
+        sol: "SI for (7 - 4) = 3 years = 8400 - 7200 = ₹1200 → 1 year SI = ₹400. 4 years SI = 4 × 400 = ₹1600. Principal = 7200 - 1600 = ₹5600."
+      },
+      {
+        id: 7,
+        section: "SECTION B – SIMPLE INTEREST (Q6–Q20)",
+        en: "At a certain rate of simple interest, a sum becomes 3 times itself in 20 years. In how many years will it become 7 times itself?",
+        hi: "साधारण ब्याज की एक निश्चित दर पर कोई धनराशि 20 वर्षों में अपनी 3 गुनी हो जाती है। वह कितने वर्षों में अपनी 7 गुनी हो जाएगी?",
+        options: ["50 years", "55 years", "60 years", "65 years"],
+        ans: 2,
+        sol: "Formula: (n₁ - 1) / t₁ = (n₂ - 1) / t₂ → (3 - 1) / 20 = (7 - 1) / t₂ → 2 / 20 = 6 / t₂ → t₂ = 60 years."
+      },
+      {
+        id: 8,
+        section: "SECTION B – SIMPLE INTEREST (Q6–Q20)",
+        en: "A sum amounts to ₹9600 in 5 years and ₹11040 in 8 years at simple interest. Find the rate of interest per annum.",
+        hi: "एक धनराशि साधारण ब्याज पर 5 वर्षों में ₹9600 तथा 8 वर्षों में ₹11040 हो जाती है। वार्षिक ब्याज दर ज्ञात कीजिए।",
+        options: ["6%", "6⅔%", "7.5%", "8%"],
+        ans: 1,
+        sol: "3 years SI = 11040 - 9600 = ₹1440 → 1 year SI = ₹480. 5 years SI = 5 × 480 = ₹2400. Principal = 9600 - 2400 = ₹7200. Rate = (480 / 7200) × 100 = 6⅔%."
+      },
+      {
+        id: 9,
+        section: "SECTION B – SIMPLE INTEREST (Q6–Q20)",
+        en: "The simple interest on a sum for 8 years is 60% of the principal. Find the rate of interest per annum.",
+        hi: "किसी धनराशि पर 8 वर्षों का साधारण ब्याज मूलधन का 60% है। वार्षिक ब्याज दर ज्ञात कीजिए।",
+        options: ["6.5%", "7%", "7.5%", "8%"],
+        ans: 2,
+        sol: "Total SI% = R × T → 60% = R × 8 → R = 60 / 8 = 7.5%."
+      },
+      {
+        id: 10,
+        section: "SECTION B – SIMPLE INTEREST (Q6–Q20)",
+        en: "A sum of ₹12000 is divided into two parts and lent at 8% and 10% simple interest respectively. If the total annual interest is ₹1080, find the amount lent at 10%.",
+        hi: "₹12000 को दो भागों में बाँटकर क्रमशः 8% और 10% वार्षिक साधारण ब्याज पर उधार दिया जाता है। यदि कुल वार्षिक ब्याज ₹1080 है, तो 10% पर दी गई धनराशि ज्ञात कीजिए।",
+        options: ["₹5000", "₹5400", "₹6000", "₹6500"],
+        ans: 2,
+        sol: "Overall Rate = (1080 / 12000) × 100 = 9%. By Alligation: (10 - 9) : (9 - 8) = 1 : 1. Equal split → 12000 / 2 = ₹6000."
+      },
+      {
+        id: 11,
+        section: "SECTION B – SIMPLE INTEREST (Q6–Q20)",
+        en: "The difference between simple interest earned at 12% and 8% per annum for 5 years is ₹1600. Find the principal.",
+        hi: "5 वर्षों के लिए 12% तथा 8% वार्षिक साधारण ब्याज के बीच का अंतर ₹1600 है। मूलधन ज्ञात कीजिए।",
+        options: ["₹7000", "₹8000", "₹9000", "₹10000"],
+        ans: 1,
+        sol: "Effective difference% = (12% - 8%) × 5 = 20% of P = ₹1600 → P = 1600 × 5 = ₹8000."
+      },
+      {
+        id: 12,
+        section: "SECTION B – SIMPLE INTEREST (Q6–Q20)",
+        en: "A sum becomes ₹5400 in 3 years and ₹6600 in 7 years at simple interest. Find the rate of interest.",
+        hi: "एक धनराशि साधारण ब्याज पर 3 वर्षों में ₹5400 तथा 7 वर्षों में ₹6600 हो जाती है। ब्याज दर ज्ञात कीजिए।",
+        options: ["6%", "6⅔%", "8%", "10%"],
+        ans: 1,
+        sol: "4 years SI = 6600 - 5400 = ₹1200 → 1 year SI = ₹300. 3 years SI = ₹900 → P = 5400 - 900 = ₹4500. Rate = (300 / 4500) × 100 = 6⅔%."
+      },
+      {
+        id: 13,
+        section: "SECTION B – SIMPLE INTEREST (Q6–Q20)",
+        en: "A certain sum amounts to ₹15600 in 4 years and ₹18000 in 7 years at simple interest. Find the principal.",
+        hi: "एक धनराशि साधारण ब्याज पर 4 वर्षों में ₹15600 तथा 7 वर्षों में ₹18000 हो जाती है। मूलधन ज्ञात कीजिए।",
+        options: ["₹12000", "₹12400", "₹12800", "₹13000"],
+        ans: 1,
+        sol: "3 years SI = 18000 - 15600 = ₹2400 → 1 year SI = ₹800. 4 years SI = ₹3200. Principal = 15600 - 3200 = ₹12400."
+      },
+      {
+        id: 14,
+        section: "SECTION B – SIMPLE INTEREST (Q6–Q20)",
+        en: "A sum of money at simple interest becomes 4 times itself in 15 years. Find the rate of interest.",
+        hi: "साधारण ब्याज पर कोई धनराशि 15 वर्षों में अपनी 4 गुनी हो जाती है। ब्याज दर ज्ञात कीजिए।",
+        options: ["15%", "18%", "20%", "25%"],
+        ans: 2,
+        sol: "4 times means SI = 300% of Principal. R = 300% / 15 = 20%."
+      },
+      {
+        id: 15,
+        section: "SECTION B – SIMPLE INTEREST (Q6–Q20)",
+        en: "A man lends ₹8000 at 10% simple interest for 3 years and another sum at 12% for 2 years. If the total interest received is ₹4080, find the second sum.",
+        hi: "एक व्यक्ति ₹8000 को 10% वार्षिक साधारण ब्याज पर 3 वर्षों के लिए तथा दूसरी धनराशि को 12% वार्षिक ब्याज पर 2 वर्षों के लिए उधार देता है। यदि कुल ब्याज ₹4080 है, तो दूसरी धनराशि ज्ञात कीजिए।",
+        options: ["₹7000", "₹8000", "₹9000", "₹10000"],
+        ans: 0,
+        sol: "SI₁ = 8000 × 30% = ₹2400. Remaining SI₂ = 4080 - 2400 = ₹1680. Since 24% of P₂ = 1680 → P₂ = 1680 / 0.24 = ₹7000."
+      },
+      {
+        id: 16,
+        section: "SECTION B – SIMPLE INTEREST (Q6–Q20)",
+        en: "The simple interest on a certain sum at 9% per annum for 5 years is ₹1350 less than the principal. Find the principal.",
+        hi: "किसी धनराशि पर 9% वार्षिक दर से 5 वर्षों का साधारण ब्याज मूलधन से ₹1350 कम है। मूलधन ज्ञात कीजिए।",
+        options: ["₹2400", "₹2454.55", "₹3000", "₹4000"],
+        ans: 1,
+        sol: "SI = 9% × 5 = 45% of P. Difference = 100% - 45% = 55% of P = ₹1350 → P = (1350 × 100) / 55 = ₹2454.55."
+      },
+      {
+        id: 17,
+        section: "SECTION B – SIMPLE INTEREST (Q6–Q20)",
+        en: "A sum of money is invested at 8% simple interest for 5 years. If the rate had been 12%, the interest would have been ₹2400 more. Find the principal.",
+        hi: "एक धनराशि को 8% वार्षिक साधारण ब्याज पर 5 वर्षों के लिए निवेश किया जाता है। यदि ब्याज दर 12% होती, तो ब्याज ₹2400 अधिक होता। मूलधन ज्ञात कीजिए।",
+        options: ["₹10000", "₹12000", "₹15000", "₹18000"],
+        ans: 1,
+        sol: "Extra SI% = (12% - 8%) × 5 = 20% of P = ₹2400 → P = 2400 × 5 = ₹12000."
+      },
+      {
+        id: 18,
+        section: "SECTION B – SIMPLE INTEREST (Q6–Q20)",
+        en: "A sum amounts to ₹13200 in 4 years and ₹15600 in 8 years at simple interest. What will be the amount after 12 years?",
+        hi: "एक धनराशि साधारण ब्याज पर 4 वर्षों में ₹13200 तथा 8 वर्षों में ₹15600 हो जाती है। 12 वर्षों बाद मिश्रधन कितना होगा?",
+        options: ["₹16800", "₹17400", "₹18000", "₹18600"],
+        ans: 2,
+        sol: "Every 4 years adds 15600 - 13200 = ₹2400 in SI. Amount after 12 years = 15600 + 2400 = ₹18000."
+      },
+      {
+        id: 19,
+        section: "SECTION B – SIMPLE INTEREST (Q6–Q20)",
+        en: "A person borrows ₹20000 at 10% simple interest. At the end of 2 years, he repays ₹8000. The remaining principal continues to earn simple interest at the same rate for the next 3 years. How much must he pay at the end of 5 years to clear the debt?",
+        hi: "एक व्यक्ति ₹20000 को 10% वार्षिक साधारण ब्याज पर उधार लेता है। 2 वर्षों के अंत में वह ₹8000 वापस कर देता है। शेष मूलधन पर अगले 3 वर्षों तक उसी दर से साधारण ब्याज लगता है। 5 वर्षों के अंत में ऋण चुकाने के लिए उसे कितनी राशि देनी होगी?",
+        options: ["₹19000", "₹20000", "₹20800", "₹21000"],
+        ans: 2,
+        sol: "SI for first 2 yrs on ₹20000 = 20000 × 20% = ₹4000. Remaining principal = 20000 - 8000 = ₹12000. SI for next 3 yrs on ₹12000 = 12000 × 30% = ₹3600. Final payment = 12000 + 4000 + 3600 = ₹20800."
+      },
+      {
+        id: 20,
+        section: "SECTION B – SIMPLE INTEREST (Q6–Q20)",
+        en: "The simple interest on a sum at 5% per annum for a certain period is equal to 40% of the sum. If the rate is increased by 3%, in how many years will the same interest be earned?",
+        hi: "किसी धनराशि पर 5% वार्षिक साधारण ब्याज से एक निश्चित अवधि का ब्याज मूलधन का 40% है। यदि ब्याज दर 3% बढ़ा दी जाए, तो उतना ही ब्याज कितने वर्षों में प्राप्त होगा?",
+        options: ["4 years", "5 years", "6 years", "8 years"],
+        ans: 1,
+        sol: "Target SI = 40% of P. New Rate = 5% + 3% = 8%. Time = 40% / 8% = 5 years."
+      }
+    ];
+
+    const optionLetters = ['a', 'b', 'c', 'd'];
+    let currentIdx = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    let markedReview = new Array(questions.length).fill(false);
+    let timeLeft = 30 * 60;
+    let timerInterval = null;
+    let isAllView = false;
+
+    function startTest() {
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('examScreen').classList.remove('hidden');
+      document.getElementById('examHeaderControls').classList.remove('hidden');
+      buildPalette();
+      renderQuestion(0);
+      renderAllQuestionsView();
+      startTimer();
+    }
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        if (timeLeft <= 0) {
+          timeLeft = 0;
+          updateTimerUI();
+          clearInterval(timerInterval);
+          submitTest();
+          return;
+        }
+        updateTimerUI();
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const mins = Math.floor(timeLeft / 60);
+      const secs = timeLeft % 60;
+      document.getElementById('timerDisplay').textContent =
+        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      if (timeLeft <= 300) {
+        document.getElementById('timerBox').classList.add('warning');
+      }
+    }
+
+    function buildPalette() {
+      const secA = document.getElementById('paletteSecA');
+      const secB = document.getElementById('paletteSecB');
+      secA.innerHTML = '';
+      secB.innerHTML = '';
+
+      questions.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'p-btn';
+        btn.textContent = q.id;
+        btn.id = `p-btn-${idx}`;
+        btn.onclick = () => {
+          if (isAllView) {
+            document.getElementById(`all-q-${idx}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+          } else {
+            renderQuestion(idx);
+          }
+        };
+        if (idx < 5) secA.appendChild(btn);
+        else secB.appendChild(btn);
+      });
+      updatePaletteStatus();
+    }
+
+    function updatePaletteStatus() {
+      let answeredCount = 0;
+      questions.forEach((_, idx) => {
+        const btn = document.getElementById(`p-btn-${idx}`);
+        if (!btn) return;
+        btn.className = 'p-btn';
+        const hasAns = userAnswers[idx] !== null;
+        const isRev = markedReview[idx];
+
+        if (hasAns) answeredCount++;
+        if (hasAns && isRev) btn.classList.add('ans-rev');
+        else if (isRev) btn.classList.add('rev');
+        else if (hasAns) btn.classList.add('ans');
+
+        if (!isAllView && idx === currentIdx) btn.classList.add('current');
+      });
+      document.getElementById('answeredCountBadge').textContent = `${answeredCount}/20`;
+    }
+
+    function renderQuestion(idx) {
+      currentIdx = idx;
+      const q = questions[idx];
+      document.getElementById('qSectionLabel').textContent = q.section;
+      document.getElementById('qNumberLabel').textContent = `Question ${q.id} of ${questions.length}`;
+      document.getElementById('qEnText').textContent = `Q${q.id}. ${q.en}`;
+      document.getElementById('qHiText').textContent = q.hi;
+
+      const optBox = document.getElementById('optionsContainer');
+      optBox.innerHTML = '';
+
+      q.options.forEach((opt, optIdx) => {
+        const card = document.createElement('div');
+        card.className = 'option-card' + (userAnswers[idx] === optIdx ? ' selected' : '');
+        card.onclick = () => selectOption(idx, optIdx);
+        card.innerHTML = `
+          <span class="opt-key">${optionLetters[optIdx]}</span>
+          <span>${opt}</span>
+        `;
+        optBox.appendChild(card);
+      });
+
+      document.getElementById('prevBtn').disabled = idx === 0;
+      document.getElementById('nextBtn').textContent =
+        idx === questions.length - 1 ? 'Save & Review First →' : 'Save & Next →';
+
+      updatePaletteStatus();
+    }
+
+    function selectOption(qIdx, optIdx) {
+      userAnswers[qIdx] = optIdx;
+      if (!isAllView) {
+        renderQuestion(qIdx);
+      } else {
+        renderAllQuestionsView();
+        updatePaletteStatus();
+      }
+    }
+
+    function clearResponse() {
+      userAnswers[currentIdx] = null;
+      renderQuestion(currentIdx);
+      renderAllQuestionsView();
+    }
+
+    function toggleMarkReview() {
+      markedReview[currentIdx] = !markedReview[currentIdx];
+      updatePaletteStatus();
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) renderQuestion(currentIdx - 1);
+    }
+
+    function saveAndNext() {
+      if (currentIdx < questions.length - 1) renderQuestion(currentIdx + 1);
+      else renderQuestion(0);
+    }
+
+    function toggleViewMode() {
+      isAllView = !isAllView;
+      const singlePanel = document.getElementById('singleViewPanel');
+      const allPanel = document.getElementById('allViewPanel');
+      const toggleBtn = document.getElementById('toggleViewBtn');
+
+      if (isAllView) {
+        singlePanel.classList.add('hidden');
+        allPanel.classList.remove('hidden');
+        toggleBtn.textContent = '🖥 CBT Single Question View';
+        renderAllQuestionsView();
+      } else {
+        allPanel.classList.add('hidden');
+        singlePanel.classList.remove('hidden');
+        toggleBtn.textContent = '📋 All Questions View';
+        renderQuestion(currentIdx);
+      }
+      updatePaletteStatus();
+    }
+
+    function renderAllQuestionsView() {
+      const container = document.getElementById('allViewPanel');
+      container.innerHTML = '';
+      questions.forEach((q, idx) => {
+        const card = document.createElement('div');
+        card.className = 'all-q-card';
+        card.id = `all-q-${idx}`;
+
+        let optsHTML = '';
+        q.options.forEach((opt, optIdx) => {
+          const sel = userAnswers[idx] === optIdx ? 'selected' : '';
+          optsHTML += `
+            <div class="option-card ${sel}" onclick="selectOption(${idx}, ${optIdx})">
+              <span class="opt-key">${optionLetters[optIdx]}</span>
+              <span>${opt}</span>
+            </div>
+          `;
+        });
+
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+            <span class="section-pill">${q.section}</span>
+            <span class="q-number">Q${q.id} of 20</span>
+          </div>
+          <div class="q-en">Q${q.id}. ${q.en}</div>
+          <div class="q-hi">${q.hi}</div>
+          <div class="options-list">${optsHTML}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function confirmSubmit() {
+      const attempted = userAnswers.filter(a => a !== null).length;
+      const unattempted = questions.length - attempted;
+      const msg = `Are you sure you want to submit?\n\nAttempted: ${attempted}\nUnattempted: ${unattempted}`;
+      if (confirm(msg)) {
+        submitTest();
+      }
+    }
+
+    function submitTest() {
+      clearInterval(timerInterval);
+      document.getElementById('examScreen').classList.add('hidden');
+      document.getElementById('examHeaderControls').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+
+      const name = document.getElementById('candidateName').value.trim();
+      document.getElementById('resCandidateTitle').textContent =
+        name ? `${name} — Performance Scorecard` : 'Candidate Performance Scorecard';
+
+      const elapsed = (30 * 60) - timeLeft;
+      const eMins = Math.floor(elapsed / 60);
+      const eSecs = elapsed % 60;
+      document.getElementById('resTimeTaken').textContent =
+        `Time Taken: ${eMins}m ${eSecs}s out of 30m 00s`;
+
+      let correct = 0, wrong = 0, skipped = 0;
+      let secACorrect = 0, secBCorrect = 0;
+
+      questions.forEach((q, idx) => {
+        const uAns = userAnswers[idx];
+        if (uAns === null) {
+          skipped++;
+        } else if (uAns === q.ans) {
+          correct++;
+          if (idx < 5) secACorrect++;
+          else secBCorrect++;
+        } else {
+          wrong++;
+        }
+      });
+
+      const score = (correct * 2) - (wrong * 0.5);
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('resTotalScore').textContent = `${score} / 40`;
+      document.getElementById('resCorrect').textContent = correct;
+      document.getElementById('resWrong').textContent = wrong;
+      document.getElementById('resSkipped').textContent = skipped;
+      document.getElementById('resAccuracy').textContent = `${accuracy}%`;
+      document.getElementById('resSecA').textContent = `${secACorrect} / 5`;
+      document.getElementById('resSecB').textContent = `${secBCorrect} / 15`;
+
+      renderSolutions('all');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterSolutions(type, btnEl) {
+      document.querySelectorAll('.filter-bar .btn').forEach(b => {
+        b.className = 'btn btn-outline';
+      });
+      if (btnEl) btnEl.className = 'btn btn-primary';
+      renderSolutions(type);
+    }
+
+    function renderSolutions(filterType) {
+      const container = document.getElementById('solutionsContainer');
+      container.innerHTML = '';
+
+      questions.forEach((q, idx) => {
+        const uAns = userAnswers[idx];
+        let status = 'skipped';
+        let statusText = 'Skipped (0)';
+        if (uAns !== null) {
+          if (uAns === q.ans) {
+            status = 'correct';
+            statusText = 'Correct (+2.0)';
+          } else {
+            status = 'wrong';
+            statusText = 'Incorrect (-0.5)';
+          }
+        }
+
+        if (filterType !== 'all' && filterType !== status) return;
+
+        const card = document.createElement('div');
+        card.className = `review-card ${status}`;
+
+        let optsHTML = '';
+        q.options.forEach((opt, optIdx) => {
+          let cls = 'rev-opt';
+          let tag = '';
+          if (optIdx === q.ans) {
+            cls += ' is-correct';
+            tag = '<span>✔ Correct Answer</span>';
+          } else if (uAns === optIdx && uAns !== q.ans) {
+            cls += ' is-wrong';
+            tag = '<span>✘ Your Answer</span>';
+          }
+          optsHTML += `
+            <div class="${cls}">
+              <span><strong>(${optionLetters[optIdx]})</strong> ${opt}</span>
+              ${tag}
+            </div>
+          `;
+        });
+
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <span class="section-pill">${q.section}</span>
+            <span class="status-badge ${status}">${statusText}</span>
+          </div>
+          <div class="q-en">Q${q.id}. ${q.en}</div>
+          <div class="q-hi">${q.hi}</div>
+          <div>${optsHTML}</div>
+          <div class="solution-box">
+            <strong>💡 Short Trick &amp; Step-by-Step Solution:</strong> ${q.sol}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function downloadResultPDF() {
+      const firstFilterBtn = document.querySelector('.filter-bar .btn');
+      filterSolutions('all', firstFilterBtn);
+
+      const originalTitle = document.title;
+      const rawName = document.getElementById('candidateName').value.trim();
+      const safeName = rawName ? rawName.replace(/[^a-zA-Z0-9_-]/g, '_') : 'Candidate';
+      document.title = `Bhawani_Academy_SSC_Math_Result_${safeName}`;
+
+      setTimeout(() => {
+        window.print();
+        document.title = originalTitle;
+      }, 150);
+    }
+  </script>
+</body>
+</html>
