@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BHAWANI ACADEMY DHALIARA - HP Police Constable Test</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+  body { background-color: #f1f5f9; color: #1e293b; padding-bottom: 40px; }
+
+  /* Permanent Conducted By Strip */
+  .tg-strip {
+    background: #0f172a; color: #f8fafc; text-align: center; padding: 6px 10px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.4px; border-bottom: 1px solid #334155;
+  }
+  .tg-strip span { color: #38bdf8; }
+
+  /* Top Header */
+  .topbar {
+    background: #142850; color: #fff; padding: 12px 16px;
+    position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .brand-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .logo-box {
+    background: #f59e0b; color: #142850; font-weight: 800; font-size: 16px;
+    width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .brand-title h1 { font-size: 15px; font-weight: 800; letter-spacing: 0.3px; }
+  .brand-title p { font-size: 11px; color: #cbd5e1; margin-top: 2px; font-weight: 600; }
+
+  .controls-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn-top {
+    border: none; border-radius: 6px; padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .btn-view { background: #27496d; color: #fff; }
+  .timer-box { background: #27496d; color: #fff; padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+  .btn-submit-top { background: #dc2626; color: #fff; margin-left: auto; }
+
+  /* Academy Promo Banner (First & Last Page) */
+  .academy-banner {
+    background: linear-gradient(135deg, #142850 0%, #1e3a8a 60%, #0f172a 100%);
+    color: #fff; border-radius: 12px; padding: 16px; margin-bottom: 14px;
+    border: 2px solid #f59e0b; box-shadow: 0 4px 12px rgba(20, 40, 80, 0.25);
+    text-align: center;
+  }
+  .banner-badge {
+    display: inline-block; background: #f59e0b; color: #142850; font-size: 10px;
+    font-weight: 800; padding: 3px 10px; border-radius: 20px; text-transform: uppercase; margin-bottom: 6px;
+  }
+  .academy-banner h2 { font-size: 18px; font-weight: 800; color: #ffffff; letter-spacing: 0.5px; }
+  .academy-banner .sub-ad { font-size: 13px; font-weight: 700; color: #fde047; margin: 4px 0; }
+  .academy-banner .ad-desc { font-size: 11.5px; color: #e2e8f0; line-height: 1.4; margin-bottom: 10px; }
+  .contact-pill {
+    display: inline-block; background: #16a34a; color: #fff; font-size: 12.5px; font-weight: 800;
+    padding: 6px 14px; border-radius: 8px; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .banner-footer-note { font-size: 11px; color: #93c5fd; margin-top: 8px; font-weight: 600; }
+
+  /* Start Modal */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.92); z-index: 999;
+    display: flex; align-items: center; justify-content: center; padding: 14px; overflow-y: auto;
+  }
+  .modal-box {
+    background: #fff; border-radius: 14px; padding: 18px; width: 100%; max-width: 430px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  }
+  .input-group { margin-bottom: 12px; }
+  .input-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #1e293b; }
+  .input-group input {
+    width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px;
+  }
+  .input-group input:focus { outline: none; border-color: #142850; }
+  .btn-start {
+    width: 100%; background: #142850; color: #fff; border: none; padding: 13px;
+    border-radius: 8px; font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 4px;
+  }
+
+  /* Main Container */
+  .container { max-width: 720px; margin: 14px auto; padding: 0 12px; }
+  .card {
+    background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 14px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08); border: 1px solid #e2e8f0;
+  }
+
+  /* Section & Marks Bar */
+  .sec-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; margin-bottom: 12px; flex-wrap: wrap; gap: 6px;
+  }
+  .sec-badge {
+    background: #e0f2fe; color: #0369a1; font-size: 11px; font-weight: 700;
+    padding: 5px 10px; border-radius: 6px;
+  }
+  .marks-info { font-size: 11px; color: #475569; font-weight: 700; }
+  .marks-pos { color: #16a34a; }
+  .marks-neg { color: #0284c7; }
+
+  .q-count { color: #2563eb; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+  .q-eng { font-size: 15px; font-weight: 600; color: #0f172a; line-height: 1.5; margin-bottom: 10px; }
+  .q-hin {
+    background: #f8fafc; border-left: 3px solid #94a3b8; padding: 10px 12px;
+    font-size: 14px; color: #334155; border-radius: 6px; margin-bottom: 16px; line-height: 1.5;
+  }
+
+  /* Options */
+  .options-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+  .option-item {
+    display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+    border: 1.5px solid #e2e8f0; border-radius: 8px; cursor: pointer; transition: 0.15s;
+  }
+  .option-item:hover { background: #f8fafc; }
+  .option-item.selected { border-color: #2563eb; background: #eff6ff; }
+  .opt-circle {
+    width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid #94a3b8;
+    display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #475569; flex-shrink: 0;
+  }
+  .option-item.selected .opt-circle { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .opt-text { font-size: 14px; font-weight: 500; color: #1e293b; }
+
+  /* Action Buttons */
+  .nav-buttons {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding-top: 12px; border-top: 1px solid #e2e8f0; flex-wrap: wrap;
+  }
+  .btn-act {
+    border: none; border-radius: 6px; padding: 9px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .btn-prev { background: #e2e8f0; color: #334155; }
+  .btn-review { background: #7c3aed; color: #fff; }
+  .btn-clear { background: #fff; border: 1px solid #cbd5e1; color: #475569; }
+  .btn-next { background: #2563eb; color: #fff; margin-left: auto; }
+
+  /* Palette */
+  .palette-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .palette-header h3 { font-size: 14px; font-weight: 700; }
+  .palette-count { color: #2563eb; font-weight: 700; font-size: 13px; }
+  .legend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 11px; color: #475569; margin-bottom: 14px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .dot-ans { background: #16a34a; }
+  .dot-not { background: #e2e8f0; border: 1px solid #cbd5e1; }
+  .dot-rev { background: #7c3aed; }
+  .dot-ansrev { background: #2563eb; }
+
+  .palette-sec-title { font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 8px; text-transform: uppercase; }
+  .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; }
+  .p-btn {
+    padding: 9px 0; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc;
+    font-size: 13px; font-weight: 700; color: #1e293b; cursor: pointer; text-align: center;
+  }
+  .p-btn.current { border: 2px solid #2563eb; }
+  .p-btn.answered { background: #16a34a; color: #fff; border-color: #16a34a; }
+  .p-btn.review { background: #7c3aed; color: #fff; border-color: #7c3aed; }
+  .p-btn.ans-review { background: #2563eb; color: #fff; border-color: #2563eb; }
+
+  .btn-final-submit {
+    width: 100%; background: #16a34a; color: #fff; border: none; padding: 13px;
+    border-radius: 8px; font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+
+  /* Highlighted PDF Download Button */
+  .btn-pdf-highlight {
+    width: 100%;
+    background: linear-gradient(135deg, #dc2626, #ea580c);
+    color: #ffffff;
+    border: 3px solid #fde047;
+    padding: 16px 14px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 18px rgba(220, 38, 38, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-transform: uppercase;
+  }
+  .btn-pdf-highlight:active { transform: scale(0.98); }
+
+  /* All Questions View & Result View */
+  .hidden { display: none !important; }
+  .all-q-item { border-bottom: 1px solid #e2e8f0; padding: 12px 0; }
+  .result-banner {
+    background: linear-gradient(135deg, #142850, #27496d); color: #fff;
+    padding: 18px; border-radius: 12px; text-align: center; margin-bottom: 14px;
+  }
+  .score-big { font-size: 34px; font-weight: 800; color: #fbbf24; margin: 6px 0; }
+  .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .stat-box { background: rgba(255,255,255,0.12); padding: 8px; border-radius: 8px; font-size: 12px; }
+  .ans-tag { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; margin-top: 6px; }
+  .tag-correct { background: #dcfce7; color: #166534; }
+  .tag-wrong { background: #fee2e2; color: #991b1b; }
+  .tag-skip { background: #f1f5f9; color: #475569; }
+
+  /* Print / PDF Styles */
+  @media print {
+    body { background: #fff; padding: 0; }
+    .topbar, .btn-pdf-highlight, .no-print { display: none !important; }
+    .container { max-width: 100%; margin: 0; padding: 0; }
+    .card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+    .result-banner, .academy-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Permanent Conducted By Top Strip -->
+<div class="tg-strip">
+  Conducted & Organised By: <span>Telegram @Ashudhh</span> | Bhawani Academy Dhaliara
+</div>
+
+<!-- First Page Start Modal with Academy Banner -->
+<div class="modal-overlay" id="startModal">
+  <div class="modal-box">
+    <div class="academy-banner">
+      <div class="banner-badge">★ HIMACHAL PRADESH POLICE SPECIAL BATCH ★</div>
+      <h2>BHAWANI ACADEMY DHALIARA</h2>
+      <div class="sub-ad">HP POLICE CONSTABLE MISSION 2026</div>
+      <div class="ad-desc">
+        Written Exam + Physical Ground Preparation • Weekly Mock Tests • Expert Faculty<br>
+        <strong>Organised By: Telegram @Ashudhh</strong>
+      </div>
+      <a href="tel:9816116846" class="contact-pill">📞 Bhawani Sir: 9816116846</a>
+    </div>
+
+    <div class="input-group">
+      <label>Candidate Name / विद्यार्थी का नाम *</label>
+      <input type="text" id="stuName" placeholder="अपना पूरा नाम लिखें (Enter Full Name)">
+    </div>
+    <div class="input-group">
+      <label>Contact Number / मोबाइल नंबर *</label>
+      <input type="tel" id="stuPhone" maxlength="10" placeholder="10-Digit Mobile Number">
+    </div>
+    <button class="btn-start" onclick="startTest()">Start HP Police Test (20 Qs | 20 Min)</button>
+  </div>
+</div>
+
+<!-- Sticky Top Bar -->
+<div class="topbar">
+  <div class="brand-row">
+    <div class="logo-box">BA</div>
+    <div class="brand-title">
+      <h1>BHAWANI ACADEMY DHALIARA</h1>
+      <p>HP POLICE CONSTABLE – NUMBER SYSTEM TEST</p>
+    </div>
+  </div>
+  <div class="controls-row">
+    <button class="btn-top btn-view" id="toggleViewBtn" onclick="toggleAllQuestions()">☰ All Questions View</button>
+    <div class="timer-box">⏱ <span id="timerDisplay">20:00</span></div>
+    <button class="btn-top btn-submit-top" onclick="confirmSubmit()">Submit Test</button>
+  </div>
+</div>
+
+<!-- Single Question Test View -->
+<div class="container" id="testContainer">
+  <div class="card">
+    <div class="sec-header">
+      <span class="sec-badge">HP POLICE – NUMBER SYSTEM (Q1–Q20)</span>
+      <span class="marks-info">Marks: <span class="marks-pos">+1.0</span> | <span class="marks-neg">No Negative Marking</span></span>
+    </div>
+
+    <div class="q-count" id="qCountText">Question 1 of 20</div>
+    <div class="q-eng" id="qEngText"></div>
+    <div class="q-hin" id="qHinText"></div>
+
+    <div class="options-list" id="optionsBox"></div>
+
+    <div class="nav-buttons">
+      <button class="btn-act btn-prev" onclick="prevQuestion()">← Previous</button>
+      <button class="btn-act btn-review" onclick="markForReview()">★ Mark for Review</button>
+      <button class="btn-act btn-clear" onclick="clearResponse()">Clear Response</button>
+      <button class="btn-act btn-next" onclick="saveAndNext()">Save & Next →</button>
+    </div>
+  </div>
+
+  <!-- Question Palette -->
+  <div class="card">
+    <div class="palette-header">
+      <h3>Question Palette</h3>
+      <span class="palette-count" id="answeredCount">0/20</span>
+    </div>
+    <div class="legend-grid">
+      <div class="legend-item"><span class="dot dot-ans"></span> Answered</div>
+      <div class="legend-item"><span class="dot dot-not"></span> Not Answered</div>
+      <div class="legend-item"><span class="dot dot-rev"></span> Marked Review</div>
+      <div class="legend-item"><span class="dot dot-ansrev"></span> Ans & Marked</div>
+    </div>
+    <div class="palette-sec-title">HP POLICE CONSTABLE – NUMBER SYSTEM (Q1–Q20)</div>
+    <div class="palette-grid" id="paletteGrid"></div>
+    <button class="btn-final-submit" onclick="confirmSubmit()">✔ Final Submit Test</button>
+  </div>
+</div>
+
+<!-- All Questions Overview -->
+<div class="container hidden" id="allQuestionsContainer">
+  <div class="card">
+    <div class="sec-header">
+      <span class="sec-badge">ALL QUESTIONS VIEW (Q1–Q20)</span>
+      <button class="btn-act btn-next" onclick="toggleAllQuestions()">Back to Test</button>
+    </div>
+    <div id="allQuestionsList"></div>
+  </div>
+</div>
+
+<!-- Last Page Result Scorecard + Highlighted PDF Button + Academy Banner -->
+<div class="container hidden" id="resultContainer">
+  <!-- Highlighted PDF Download Button -->
+  <button class="btn-pdf-highlight" onclick="downloadResultPDF()">
+    📥 DOWNLOAD FULL RESULT & ANSWER KEY (PDF)
+  </button>
+
+  <div class="result-banner">
+    <div style="font-size:12px; letter-spacing:1px; opacity:0.95; font-weight:700;">BHAWANI ACADEMY DHALIARA</div>
+    <div style="font-size:11px; color:#93c5fd; margin-top:2px;">Conducted By: Telegram @Ashudhh</div>
+    <h2 id="resStudentName" style="margin-top:8px; font-size:19px;">Candidate Name</h2>
+    <div style="font-size:13px; color:#fde047; font-weight:700; margin-top:2px;" id="resPhone">Contact: 0000000000</div>
+    <div class="score-big" id="resScore">0 / 20</div>
+    <div style="font-size:12px;">HP Police Constable – Number System Test (No Negative Marking)</div>
+    <div class="stat-row">
+      <div class="stat-box"><strong id="resCorrect">0</strong><br>Correct (+1)</div>
+      <div class="stat-box"><strong id="resWrong">0</strong><br>Wrong (0)</div>
+      <div class="stat-box"><strong id="resSkip">0</strong><br>Unattempted</div>
+    </div>
+  </div>
+
+  <!-- Last Page Academy Advertisement Banner -->
+  <div class="academy-banner">
+    <div class="banner-badge">★ JOIN NEW OFFLINE / ONLINE BATCHES ★</div>
+    <h2>BHAWANI ACADEMY DHALIARA</h2>
+    <div class="sub-ad">HIMACHAL PRADESH POLICE CONSTABLE SPECIAL PREPARATION</div>
+    <div class="ad-desc">
+      Complete Syllabus Coverage (Maths, Reasoning, GK, Hindi, English) • Daily Practice Sets & Physical Trials
+    </div>
+    <a href="tel:9816116846" class="contact-pill">📞 Contact Bhawani Sir: 9816116846</a>
+    <div class="banner-footer-note">Test Organised By: Telegram @Ashudhh</div>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:15px; margin-bottom:12px; color:#142850;">Complete Response Sheet & Answer Key</h3>
+    <div id="reviewList"></div>
+  </div>
+
+  <!-- Bottom Highlighted PDF Button -->
+  <button class="btn-pdf-highlight" onclick="downloadResultPDF()">
+    📥 SAVE / PRINT RESULT AS PDF
+  </button>
+</div>
+<script>
+const questions = [
+  { q: 1, eng: "What is the unit digit of 7⁸³?", hin: "7⁸³ का इकाई अंक क्या होगा?", opts: ["1", "3", "7", "9"], ans: 1 },
+  { q: 2, eng: "Find the unit digit of 3⁵⁶ × 7²³.", hin: "3⁵⁶ × 7²³ का इकाई अंक ज्ञात कीजिए।", opts: ["1", "3", "7", "9"], ans: 1 },
+  { q: 3, eng: "Which smallest digit should replace * in 5*34 so that the number is divisible by 9?", hin: "5*34 में * के स्थान पर कौन-सा सबसे छोटा अंक रखने पर संख्या 9 से विभाज्य होगी?", opts: ["3", "4", "6", "8"], ans: 2 },
+  { q: 4, eng: "Which of the following numbers is divisible by 11?", hin: "निम्नलिखित में से कौन-सी संख्या 11 से विभाज्य है?", opts: ["583462", "729634", "814572", "625341"], ans: 2 },
+  { q: 5, eng: "What is the place value of 7 in 8,76,543?", hin: "8,76,543 में 7 का स्थानीय मान क्या है?", opts: ["700", "7,000", "70,000", "7,00,000"], ans: 2 },
+  { q: 6, eng: "What is the difference between the place value and face value of 8 in 4,83,621?", hin: "4,83,621 में 8 के स्थानीय मान और अंकित मान का अंतर कितना है?", opts: ["79,992", "79,998", "80,008", "79,991"], ans: 0 },
+  { q: 7, eng: "Which is the smallest whole number?", hin: "सबसे छोटी पूर्ण संख्या कौन-सी है?", opts: ["0", "1", "-1", "2"], ans: 0 },
+  { q: 8, eng: "How many natural numbers are there strictly between 35 and 75?", hin: "35 और 75 के बीच कितनी प्राकृतिक संख्याएँ हैं?", opts: ["38", "39", "40", "41"], ans: 1 },
+  { q: 9, eng: "Which of the following is a prime number?", hin: "निम्नलिखित में से कौन-सी अभाज्य संख्या है?", opts: ["91", "97", "111", "121"], ans: 1 },
+  { q: 10, eng: "How many factors does 36 have?", hin: "36 के कुल कितने गुणनखंड हैं?", opts: ["6", "8", "9", "12"], ans: 2 },
+  { q: 11, eng: "Which of the following is an even prime number?", hin: "निम्नलिखित में से कौन-सी सम अभाज्य संख्या है?", opts: ["2", "4", "6", "8"], ans: 0 },
+  { q: 12, eng: "What is the sum of the first 15 natural numbers?", hin: "प्रथम 15 प्राकृतिक संख्याओं का योग कितना है?", opts: ["100", "110", "120", "125"], ans: 2 },
+  { q: 13, eng: "Which pair consists of co-prime numbers?", hin: "निम्नलिखित में से कौन-सी सह-अभाज्य संख्याओं की जोड़ी है?", opts: ["14, 21", "18, 35", "24, 36", "27, 45"], ans: 1 },
+  { q: 14, eng: "Which is the smallest composite number?", hin: "सबसे छोटी भाज्य संख्या कौन-सी है?", opts: ["1", "2", "3", "4"], ans: 3 },
+  { q: 15, eng: "What is the remainder when 347 is divided by 9?", hin: "347 को 9 से विभाजित करने पर शेषफल कितना होगा?", opts: ["5", "6", "7", "8"], ans: 0 },
+  { q: 16, eng: "How many digits are required to write all natural numbers from 1 to 100?", hin: "1 से 100 तक सभी प्राकृतिक संख्याएँ लिखने के लिए कुल कितने अंकों की आवश्यकता होगी?", opts: ["189", "191", "192", "198"], ans: 2 },
+  { q: 17, eng: "Which of the following numbers is divisible by both 8 and 12?", hin: "निम्नलिखित में से कौन-सी संख्या 8 और 12 दोनों से विभाज्य है?", opts: ["144", "132", "130", "108"], ans: 0 },
+  { q: 18, eng: "Every prime number is an odd number.", hin: "प्रत्येक अभाज्य संख्या एक विषम संख्या होती है।", opts: ["True", "False"], ans: 1 },
+  { q: 19, eng: "The product of two consecutive natural numbers is always even.", hin: "दो क्रमागत प्राकृतिक संख्याओं का गुणनफल हमेशा सम होता है।", opts: ["True", "False"], ans: 0 },
+  { q: 20, eng: "What is the smallest number divisible by 2, 3, 4, 5 and 6?", hin: "2, 3, 4, 5 और 6 से विभाजित होने वाली सबसे छोटी संख्या कौन-सी है?", opts: ["30", "40", "60", "120"], ans: 2 }
+];
+
+let currentIdx = 0;
+let userAnswers = new Array(questions.length).fill(null);
+let reviewStatus = new Array(questions.length).fill(false);
+let timeLeft = 20 * 60; // 20 Minutes
+let timerInterval = null;
+let isSubmitted = false;
+
+function startTest() {
+  const name = document.getElementById('stuName').value.trim();
+  const phone = document.getElementById('stuPhone').value.trim();
+  if (!name) {
+    alert("कृपया अपना नाम दर्ज करें (Please enter your name).");
+    return;
+  }
+  if (!/^\d{10}$/.test(phone)) {
+    alert("कृपया अपना सही 10-अंकों का मोबाइल नंबर दर्ज करें (Please enter a valid 10-digit contact number).");
+    return;
+  }
+  document.getElementById('startModal').classList.add('hidden');
+  renderQuestion();
+  renderPalette();
+  timerInterval = setInterval(updateTimer, 1000);
+}
+
+function updateTimer() {
+  if (timeLeft <= 0) {
+    clearInterval(timerInterval);
+    submitTest();
+    return;
+  }
+  timeLeft--;
+  const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+  const s = String(timeLeft % 60).padStart(2, '0');
+  document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+}
+
+function renderQuestion() {
+  const item = questions[currentIdx];
+  document.getElementById('qCountText').textContent = `Question ${currentIdx + 1} of ${questions.length}`;
+  document.getElementById('qEngText').textContent = `Q${item.q}. ${item.eng}`;
+  document.getElementById('qHinText').textContent = item.hin;
+
+  const optBox = document.getElementById('optionsBox');
+  optBox.innerHTML = '';
+  const letters = ['a', 'b', 'c', 'd'];
+
+  item.opts.forEach((opt, idx) => {
+    const div = document.createElement('div');
+    div.className = 'option-item' + (userAnswers[currentIdx] === idx ? ' selected' : '');
+    div.onclick = () => selectOption(idx);
+    div.innerHTML = `<div class="opt-circle">${letters[idx]}</div><div class="opt-text">${opt}</div>`;
+    optBox.appendChild(div);
+  });
+  renderPalette();
+}
+
+function selectOption(idx) {
+  userAnswers[currentIdx] = idx;
+  renderQuestion();
+}
+
+function clearResponse() {
+  userAnswers[currentIdx] = null;
+  reviewStatus[currentIdx] = false;
+  renderQuestion();
+}
+
+function markForReview() {
+  reviewStatus[currentIdx] = true;
+  if (currentIdx < questions.length - 1) currentIdx++;
+  renderQuestion();
+}
+
+function saveAndNext() {
+  if (currentIdx < questions.length - 1) currentIdx++;
+  renderQuestion();
+}
+
+function prevQuestion() {
+  if (currentIdx > 0) currentIdx--;
+  renderQuestion();
+}
+
+function jumpTo(idx) {
+  currentIdx = idx;
+  document.getElementById('allQuestionsContainer').classList.add('hidden');
+  document.getElementById('testContainer').classList.remove('hidden');
+  renderQuestion();
+}
+
+function renderPalette() {
+  const grid = document.getElementById('paletteGrid');
+  grid.innerHTML = '';
+  let ansCount = 0;
+
+  questions.forEach((_, idx) => {
+    if (userAnswers[idx] !== null) ansCount++;
+    const btn = document.createElement('button');
+    btn.className = 'p-btn';
+    if (idx === currentIdx) btn.classList.add('current');
+
+    if (userAnswers[idx] !== null && reviewStatus[idx]) btn.classList.add('ans-review');
+    else if (reviewStatus[idx]) btn.classList.add('review');
+    else if (userAnswers[idx] !== null) btn.classList.add('answered');
+
+    btn.textContent = idx + 1;
+    btn.onclick = () => jumpTo(idx);
+    grid.appendChild(btn);
+  });
+  document.getElementById('answeredCount').textContent = `${ansCount}/${questions.length}`;
+}
+
+function toggleAllQuestions() {
+  const allBox = document.getElementById('allQuestionsContainer');
+  const testBox = document.getElementById('testContainer');
+  if (allBox.classList.contains('hidden')) {
+    const list = document.getElementById('allQuestionsList');
+    list.innerHTML = questions.map((item, idx) => `
+      <div class="all-q-item" onclick="jumpTo(${idx})" style="cursor:pointer;">
+        <div style="font-size:13px; font-weight:700; color:#142850;">Q${item.q}. ${item.eng}</div>
+        <div style="font-size:12px; color:#475569; margin-top:2px;">${item.hin}</div>
+        <div style="font-size:11px; color:#2563eb; margin-top:4px; font-weight:600;">
+          Status: ${userAnswers[idx] !== null ? 'Answered (' + ['a','b','c','d'][userAnswers[idx]] + ')' : 'Not Answered'}
+        </div>
+      </div>
+    `).join('');
+    testBox.classList.add('hidden');
+    allBox.classList.remove('hidden');
+  } else {
+    allBox.classList.add('hidden');
+    testBox.classList.remove('hidden');
+  }
+}
+
+function confirmSubmit() {
+  if (confirm("क्या आप वाकई HP Police टेस्ट सबमिट करना चाहते हैं? (Are you sure you want to submit?)")) {
+    submitTest();
+  }
+}
+
+function submitTest() {
+  if (isSubmitted) return;
+  isSubmitted = true;
+  clearInterval(timerInterval);
+
+  let correct = 0, wrong = 0, skip = 0;
+  const letters = ['(a)', '(b)', '(c)', '(d)'];
+
+  const reviewHTML = questions.map((item, idx) => {
+    const uAns = userAnswers[idx];
+    let tag = '';
+    if (uAns === null) {
+      skip++;
+      tag = `<span class="ans-tag tag-skip">Skipped | Correct Answer: ${letters[item.ans]} ${item.opts[item.ans]}</span>`;
+    } else if (uAns === item.ans) {
+      correct++;
+      tag = `<span class="ans-tag tag-correct">✔ Correct: ${letters[item.ans]} ${item.opts[item.ans]}</span>`;
+    } else {
+      wrong++;
+      tag = `<span class="ans-tag tag-wrong">✘ Your Ans: ${letters[uAns]} ${item.opts[uAns]} | Correct Answer: ${letters[item.ans]} ${item.opts[item.ans]}</span>`;
+    }
+    return `
+      <div class="all-q-item">
+        <div style="font-size:13px; font-weight:700;">Q${item.q}. ${item.eng}</div>
+        <div style="font-size:12px; color:#475569; margin-top:2px;">${item.hin}</div>
+        ${tag}
+      </div>
+    `;
+  }).join('');
+
+  const totalScore = correct * 1;
+  const stuName = document.getElementById('stuName').value.trim();
+  const stuPhone = document.getElementById('stuPhone').value.trim();
+
+  document.title = `Result_${stuName}_HP_Police_Bhawani_Academy`;
+  document.getElementById('resStudentName').textContent = stuName;
+  document.getElementById('resPhone').textContent = `Contact: +91 ${stuPhone}`;
+  document.getElementById('resScore').textContent = `${totalScore} / 20`;
+  document.getElementById('resCorrect').textContent = correct;
+  document.getElementById('resWrong').textContent = wrong;
+  document.getElementById('resSkip').textContent = skip;
+  document.getElementById('reviewList').innerHTML = reviewHTML;
+
+  document.getElementById('testContainer').classList.add('hidden');
+  document.getElementById('allQuestionsContainer').classList.add('hidden');
+  document.getElementById('resultContainer').classList.remove('hidden');
+  window.scrollTo(0, 0);
+}
+
+function downloadResultPDF() {
+  window.print();
+}
+</script>
+</body>
+</html>
