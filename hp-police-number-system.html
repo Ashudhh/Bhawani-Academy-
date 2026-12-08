@@ -230,11 +230,11 @@
 
     <div class="input-group">
       <label>Candidate Name / विद्यार्थी का नाम *</label>
-      <input type="text" id="stuName" placeholder="अपना पूरा नाम लिखें (Enter Full Name)">
+      <input type="text" id="stuName" minlength="2" maxlength="80" placeholder="अपना पूरा नाम लिखें (Enter Full Name)" required>
     </div>
     <div class="input-group">
       <label>Contact Number / मोबाइल नंबर *</label>
-      <input type="tel" id="stuPhone" maxlength="10" placeholder="10-Digit Mobile Number">
+      <input type="tel" id="stuPhone" inputmode="tel" maxlength="16" placeholder="10-Digit Mobile Number or +91 format" required>
     </div>
     <button class="btn-start" onclick="startTest()">Start HP Police Test (20 Qs | 20 Min)</button>
   </div>
@@ -393,18 +393,39 @@ let timerInterval = null;
 let isSubmitted = false;
 let testStartedAt = null;
 
+function normalizeIndianPhone(rawPhone) {
+  let phone = String(rawPhone || '').trim().replace(/[\s()-]/g, '');
+  if (phone.startsWith('+91')) phone = phone.slice(3);
+  else if (phone.startsWith('91') && phone.length === 12) phone = phone.slice(2);
+  else if (phone.startsWith('0') && phone.length === 11) phone = phone.slice(1);
+  return phone;
+}
+
+function validateCandidateDetails(name, rawPhone) {
+  const cleanName = String(name || '').trim();
+  const phone = normalizeIndianPhone(rawPhone);
+  if (cleanName.length < 2 || cleanName.length > 80) {
+    alert("नाम 2 से 80 अक्षरों के बीच होना चाहिए (Name must be 2–80 characters).");
+    document.getElementById('stuName').focus();
+    return null;
+  }
+  if (!/^[6-9]\d{9}$/.test(phone)) {
+    alert("कृपया वैध भारतीय मोबाइल नंबर दर्ज करें (10 digits, starting 6–9). +91 या शुरुआती 0 भी लिख सकते हैं।");
+    document.getElementById('stuPhone').focus();
+    return null;
+  }
+  return { name: cleanName, phone };
+}
+
 function startTest() {
-  const name = document.getElementById('stuName').value.trim();
-  const phone = document.getElementById('stuPhone').value.trim();
-  if (!name) {
-    alert("कृपया अपना नाम दर्ज करें (Please enter your name).");
-    return;
-  }
-  if (!/^\d{10}$/.test(phone)) {
-    alert("कृपया अपना सही 10-अंकों का मोबाइल नंबर दर्ज करें (Please enter a valid 10-digit contact number).");
-    return;
-  }
-  testStartedAt = Date.now();
+  const candidate = validateCandidateDetails(
+    document.getElementById('stuName').value,
+    document.getElementById('stuPhone').value
+  );
+  if (!candidate) return;
+  document.getElementById('stuName').value = candidate.name;
+  document.getElementById('stuPhone').value = candidate.phone;
+  testStartedAt = Date.now();  testStartedAt = Date.now();
   document.getElementById('startModal').classList.add('hidden');
   renderQuestion();
   renderPalette();
@@ -559,14 +580,14 @@ function submitTest() {
 
   const totalScore = correct * 1;
   const stuName = document.getElementById('stuName').value.trim();
-  const stuPhone = document.getElementById('stuPhone').value.trim();
+  const stuPhone = normalizeIndianPhone(document.getElementById('stuPhone').value);
   const attempted = correct + wrong;
   const accuracy = attempted > 0 ? Number(((correct / attempted) * 100).toFixed(1)) : 0;
   const timeTakenSeconds = Math.max(0, Math.round((20 * 60) - timeLeft));
   const responseSummary = questions.map((item, idx) => ({ question: item.q || idx + 1, selectedOption: userAnswers[idx], correctOption: item.ans }));
   sendResultToGoogleSheets({
-    testName: "HP Police – Number System Test",
-    candidateName: stuName, phoneNumber: stuPhone, score: totalScore, maximumMarks: 20,
+    testTitle: "HP Police – Number System Test",
+    name: stuName, phone: stuPhone, score: totalScore, maximumMarks: 20,
     correct, wrong, skipped: skip, accuracy,
     timeTaken: `${Math.floor(timeTakenSeconds / 60)}m ${timeTakenSeconds % 60}s`,
     answers: responseSummary
