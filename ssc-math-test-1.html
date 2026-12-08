@@ -948,7 +948,7 @@ function sendResultToGoogleSheets(payload) {
     let testStartedAt = null;
 
     function normalizeIndianPhone(rawPhone) {
-      let phone = String(rawPhone || '').trim().replace(/[\\s()-]/g, '');
+      let phone = String(rawPhone || '').trim().replace(/[\s()-]/g, '');
       if (phone.startsWith('+91')) phone = phone.slice(3);
       else if (phone.startsWith('91') && phone.length === 12) phone = phone.slice(2);
       else if (phone.startsWith('0') && phone.length === 11) phone = phone.slice(1);
@@ -963,7 +963,7 @@ function sendResultToGoogleSheets(payload) {
         document.getElementById('candidateName').focus();
         return null;
       }
-      if (!/^[6-9]\\d{9}$/.test(phone)) {
+      if (!/^[6-9]\d{9}$/.test(phone)) {
         alert("Enter a valid Indian mobile number (10 digits, starting 6–9). You may include +91 or a leading 0.");
         document.getElementById('candidatePhone').focus();
         return null;
