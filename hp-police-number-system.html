@@ -565,8 +565,8 @@ function submitTest() {
   const timeTakenSeconds = Math.max(0, Math.round((20 * 60) - timeLeft));
   const responseSummary = questions.map((item, idx) => ({ question: item.q || idx + 1, selectedOption: userAnswers[idx], correctOption: item.ans }));
   sendResultToGoogleSheets({
-    testName: "HP Police – Number System Test",
-    candidateName: stuName, phoneNumber: stuPhone, score: totalScore, maximumMarks: 20,
+    testTitle: "HP Police – Number System Test",
+    name: stuName, phone: stuPhone, score: totalScore, maximumMarks: 20,
     correct, wrong, skipped: skip, accuracy,
     timeTaken: `${Math.floor(timeTakenSeconds / 60)}m ${timeTakenSeconds % 60}s`,
     answers: responseSummary
