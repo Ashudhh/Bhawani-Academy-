@@ -35,7 +35,7 @@ body{font-family:'Segoe UI','Nirmala UI','DejaVu Sans',Arial,sans-serif;margin:0
 <body>
 <div class="toolbar no-print">
  <div class="toolbar-top"><div class="toolbar-title">🚔 HP POLICE • NUMBER SYSTEM (Q1–Q70)</div><div class="actions">
- <button class="btn pdf" onclick="downloadPDF()">📥 DOWNLOAD PDF</button><button class="btn reveal" onclick="toggleAnswers()">👁 SHOW / HIDE ANSWERS</button><button class="btn reset" onclick="resetGame()">↻ RESET GAME</button></div></div>
+ <button class="btn pdf" onclick="downloadPDF()">📥 SAVE / DOWNLOAD PDF</button><button class="btn reveal" onclick="toggleAnswers()">👁 SHOW / HIDE ANSWERS</button><button class="btn reset" onclick="resetGame()">↻ RESET GAME</button></div></div>
  <div class="stats"><div class="stat">⭐ Score: <span id="score">0</span>/70</div><div class="stat">✓ Correct: <span id="correct">0</span></div><div class="stat">✕ Wrong: <span id="wrong">0</span></div><div class="stat">Answered: <span id="answered">0</span>/70</div></div><div class="progress"><span id="progress"></span></div>
 </div>
 <div class="watermark">BHAWANI ACADEMY DHALIARA</div>
@@ -134,11 +134,11 @@ const letters=["a","b","c","d"];let responses={},showAnswers=false;
 let allQuestions=[],qNo=0;
 sections.forEach((s,si)=>s[2].forEach((q)=>{qNo++;allQuestions.push({n:qNo,en:q[0],hi:q[1],opts:q[2],ans:q[3],tag:s[1],section:s[0]})}));
 function render(){const root=document.getElementById("questions");let html="",idx=0;sections.forEach(s=>{html+='<div class="section"><span>📘 '+s[0]+'</span><span>HP POLICE</span></div><div class="grid">';s[2].forEach(q=>{idx++;const answer=responses[idx];html+='<article class="q-card" id="card'+idx+'"><div><div class="q-head"><span class="q-no">Q'+idx+'</span><span class="topic-pill">'+s[1]+'</span></div><div class="en">'+q[0]+'</div><div class="hi">'+q[1]+'</div></div><div class="opts">'+q[2].map((o,i)=>{let cls='';if(answer!==undefined){if(i===q[3])cls=' correct';else if(i===answer)cls=' wrong'}else if(showAnswers&&i===q[3])cls=' correct';return '<button class="opt'+cls+'" '+(answer!==undefined?'disabled':'')+' onclick="choose('+idx+','+i+')"><b>('+letters[i]+')</b><span>'+o+'</span></button>'}).join('')+'</div><div class="feedback '+(answer===undefined?'':answer===q[3]?'good':'bad')+'" id="fb'+idx+'">'+(answer===undefined?(showAnswers?'Correct answer: ('+letters[q[3]]+') '+q[2][q[3]]:''):(answer===q[3]?'✓ Correct! Well done! 🎉':'✗ Incorrect. Correct answer: ('+letters[q[3]]+') '+q[2][q[3]]))+'</div></article>'});html+='</div>'});root.innerHTML=html;document.getElementById('answerGrid').innerHTML=allQuestions.map(q=>'<div class="answer-cell"><b>'+String(q.n).padStart(2,'0')+'.</b> <span>('+letters[q.ans]+')</span></div>').join('');updateStats()}
-function choose(n,i){if(responses[n]!==undefined)return;responses[n]=i;const q=allQuestions[n-1],card=document.getElementById('card'+n);if(i===q.ans){card.classList.add('pop');document.getElementById('celebrate').classList.remove('show');void document.getElementById('celebrate').offsetWidth;document.getElementById('celebrate').classList.add('show')}else{card.classList.add('shake')}render()}
+function choose(n,i){if(responses[n]!==undefined)return;responses[n]=i;const q=allQuestions[n-1];render();const card=document.getElementById('card'+n);if(i===q.ans){card.classList.add('pop');document.getElementById('celebrate').classList.remove('show');void document.getElementById('celebrate').offsetWidth;document.getElementById('celebrate').classList.add('show')}else{card.classList.add('shake')}}
 function updateStats(){let answered=Object.keys(responses).length,correct=allQuestions.filter(q=>responses[q.n]===q.ans).length,wrong=answered-correct;document.getElementById('score').textContent=correct;document.getElementById('correct').textContent=correct;document.getElementById('wrong').textContent=wrong;document.getElementById('answered').textContent=answered;document.getElementById('progress').style.width=(answered/70*100)+'%'}
 function toggleAnswers(){showAnswers=!showAnswers;document.getElementById('answerBox').style.display=showAnswers?'block':'none';render()}
 function resetGame(){if(!confirm('Reset all answers and score?'))return;responses={};showAnswers=false;document.getElementById('answerBox').style.display='block';render();window.scrollTo({top:0,behavior:'smooth'})}
 function downloadPDF(){document.getElementById('answerBox').style.display='block';window.print()}
-render();
+render();document.getElementById('answerBox').style.display='none';
 </script>
 </body></html>
