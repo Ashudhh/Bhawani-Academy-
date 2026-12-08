@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HP Police Number System Practice | Bhawani Academy Dhaliara</title>
+<style>
+@page{size:A4 portrait;margin:6mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+body{font-family:'Segoe UI','Nirmala UI','DejaVu Sans',Arial,sans-serif;margin:0;padding:10px;background:#eef2f6;color:#0f172a;line-height:1.3}
+.toolbar{position:sticky;top:6px;z-index:1000;max-width:210mm;margin:0 auto 12px;background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:10px 12px;border-radius:10px;box-shadow:0 8px 20px #0f172a30}
+.toolbar-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.toolbar-title{font-weight:900;color:#fef08a;font-size:12pt}
+.actions{display:flex;gap:7px;flex-wrap:wrap}.btn{border:0;border-radius:6px;padding:8px 11px;font-weight:800;font-size:9pt;cursor:pointer}.pdf{background:#22c55e;color:#fff}.reveal{background:#f59e0b;color:#111827}.reset{background:#e2e8f0;color:#111827}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.stat{background:#ffffff20;border:1px solid #ffffff30;border-radius:6px;padding:5px 9px;font-size:9pt;font-weight:800}.progress{height:7px;background:#ffffff35;border-radius:9px;margin-top:8px;overflow:hidden}.progress>span{display:block;height:100%;width:0;background:#facc15;transition:width .25s}
+.sheet{max-width:210mm;margin:auto;background:#fff;padding:7mm;border-radius:8px;box-shadow:0 10px 30px #0f172a1f;border:2pt solid #1e3a8a;position:relative}
+.watermark{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-36deg);font-size:30pt;font-weight:900;color:#1e3a8a0c;border:3pt dashed #1e3a8a12;padding:12px 28px;border-radius:16px;pointer-events:none;z-index:0;white-space:nowrap}
+.content{position:relative;z-index:1}.banner{background:linear-gradient(135deg,#0f172a,#1e3a8a 52%,#0284c7);color:white;text-align:center;padding:12px;border-radius:10px;border-bottom:4px solid #facc15;margin-bottom:9px;box-shadow:0 6px 14px #1e3a8a40}
+.banner h1{font-size:16pt;font-weight:900;letter-spacing:1px;color:#fef08a;margin:0}.topic{font-size:11pt;font-weight:800;margin:4px 0}.tag{display:inline-block;background:#ffffff25;border:1px solid #ffffff55;padding:3px 12px;border-radius:20px;font-size:8pt;font-weight:700}
+.section{background:linear-gradient(90deg,#0f766e,#0d9488);color:#fff;padding:5px 10px;border-radius:6px;font-size:8.5pt;font-weight:800;margin:9px 0 6px;display:flex;justify-content:space-between;gap:6px;break-after:avoid}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:stretch}.q-card{background:#fff;border:1px solid #cbd5e1;border-left:4px solid #2563eb;border-radius:7px;padding:6px 7px;break-inside:avoid;box-shadow:0 3px 6px #0f172a12;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.q-card:nth-child(4n+2){border-left-color:#059669}.q-card:nth-child(4n+3){border-left-color:#7c3aed}.q-card:nth-child(4n+4){border-left-color:#d97706}
+.q-head{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:4px}.q-no{background:#1e3a8a;color:white;font-size:7pt;font-weight:900;padding:2px 6px;border-radius:4px}.topic-pill{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;font-size:6pt;font-weight:800;padding:2px 5px;border-radius:4px}
+.en{font-size:8pt;font-weight:700;margin-bottom:3px;line-height:1.3}.hi{font-size:7.8pt;color:#334155;margin-bottom:6px;line-height:1.3}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:4px}.opt{background:#f8fafc;border:1px solid #cbd5e1;border-radius:4px;padding:4px;font-size:7.5pt;font-weight:600;display:flex;gap:5px;align-items:flex-start;cursor:pointer;text-align:left;min-width:0;color:#1e293b}
+.opt b{background:#dbeafe;color:#1e3a8a;padding:0 4px;border-radius:3px;flex:none}.opt span{overflow-wrap:anywhere}
+.opt:disabled{cursor:default;opacity:1}.opt.correct{background:#dcfce7!important;border-color:#16a34a!important;color:#14532d!important}.opt.correct b{background:#16a34a;color:#fff}.opt.wrong{background:#fee2e2!important;border-color:#ef4444!important;color:#991b1b!important}
+.feedback{font-size:7.5pt;font-weight:800;margin-top:5px;min-height:13px}.feedback.good{color:#15803d}.feedback.bad{color:#b91c1c}
+.q-card.shake{animation:shake .35s}.q-card.pop{animation:pop .35s}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}@keyframes pop{50%{transform:scale(1.015)}}
+.answer-box{margin-top:10px;background:#fdf2f8;border:1.5pt solid #db2777;border-radius:8px;padding:8px;break-inside:avoid}.answer-title{background:linear-gradient(90deg,#be185d,#db2777);color:#fff;text-align:center;font-weight:900;padding:5px;border-radius:5px;margin-bottom:6px;font-size:9pt}.answer-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.answer-cell{text-align:center;background:#fff;border:1px solid #f9a8d4;border-radius:4px;padding:3px 1px;font-size:7pt}.answer-cell b{color:#1e3a8a}.answer-cell span{color:#db2777;font-weight:900}
+.footer{margin-top:10px;border-top:1.5pt solid #1e3a8a;padding-top:5px;display:flex;justify-content:space-between;gap:5px;font-size:7pt;font-weight:800;color:#1e3a8a}.footer-mid{color:#dc2626;font-style:italic}
+#celebrate{position:fixed;inset:0;pointer-events:none;z-index:2000;display:none;align-items:center;justify-content:center;font-size:42px;text-shadow:0 3px 12px #0004}#celebrate.show{display:flex;animation:celebrate .85s ease-out}@keyframes celebrate{0%{opacity:0;transform:scale(.5)}30%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(1.6)}}
+@media(max-width:600px){body{padding:6px}.sheet{padding:4mm}.grid{grid-template-columns:1fr}.banner h1{font-size:14pt}.answer-grid{grid-template-columns:repeat(5,1fr)}.toolbar{position:relative;top:auto}}
+@media print{body{background:#fff;padding:0}.toolbar,#celebrate{display:none!important}.sheet{box-shadow:none;border:1.5pt solid #1e3a8a;padding:4mm;max-width:100%;border-radius:0}.opt{cursor:default}.feedback{display:none!important}.answer-box{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="toolbar no-print">
+ <div class="toolbar-top"><div class="toolbar-title">🚔 HP POLICE • NUMBER SYSTEM (Q1–Q70)</div><div class="actions">
+ <button class="btn pdf" onclick="downloadPDF()">📥 DOWNLOAD PDF</button><button class="btn reveal" onclick="toggleAnswers()">👁 SHOW / HIDE ANSWERS</button><button class="btn reset" onclick="resetGame()">↻ RESET GAME</button></div></div>
+ <div class="stats"><div class="stat">⭐ Score: <span id="score">0</span>/70</div><div class="stat">✓ Correct: <span id="correct">0</span></div><div class="stat">✕ Wrong: <span id="wrong">0</span></div><div class="stat">Answered: <span id="answered">0</span>/70</div></div><div class="progress"><span id="progress"></span></div>
+</div>
+<div class="watermark">BHAWANI ACADEMY DHALIARA</div>
+<div class="sheet"><div class="content">
+<header class="banner"><h1>BHAWANI ACADEMY DHALIARA</h1><div class="topic">HIMACHAL PRADESH POLICE — NUMBER SYSTEM (संख्या पद्धति)</div><div class="tag">🔥 TARGET: HP POLICE CONSTABLE | PATWARI | SSC GD | ALL HP STATE EXAMS 🔥</div></header>
+<div id="questions"></div>
+<div class="answer-box" id="answerBox"><div class="answer-title">⚡ GRAND ANSWER KEY (Q1–Q70) ⚡</div><div class="answer-grid" id="answerGrid"></div></div>
+<footer class="footer"><div>🎓 BHAWANI ACADEMY DHALIARA</div><div class="footer-mid">🔥 Your Success Our Priority • Keep Practicing</div><div>HP POLICE • NUMBER SYSTEM</div></footer>
+</div></div><div id="celebrate">🎉✨🎊</div>
+<script>
+const sections=[
+["TYPE 1: UNIT DIGIT (इकाई अंक)","UNIT DIGIT",[
+["What is the unit digit of 7^53?","7^53 का इकाई अंक क्या होगा?",["1","3","7","9"],2],
+["Find the unit digit of 3^47.","3^47 का इकाई अंक ज्ञात कीजिए?",["1","3","7","9"],2],
+["What is the unit digit of 2^68?","2^68 का इकाई अंक क्या होगा?",["2","4","6","8"],2],
+["Find the unit digit of 9^125.","9^125 का इकाई अंक ज्ञात कीजिए?",["1","3","7","9"],3],
+["What is the unit digit of 6^99?","6^99 का इकाई अंक क्या होगा?",["2","4","6","8"],2],
+["Find the unit digit of 4^37.","4^37 का इकाई अंक ज्ञात कीजिए?",["2","4","6","8"],1],
+["What is the unit digit of 8^42?","8^42 का इकाई अंक क्या होगा?",["2","4","6","8"],1],
+["Find the unit digit of 7^100.","7^100 का इकाई अंक ज्ञात कीजिए?",["1","3","7","9"],0],
+["What is the unit digit of 13^24?","13^24 का इकाई अंक क्या होगा?",["1","3","7","9"],0],
+["Find the unit digit of 17^31.","17^31 का इकाई अंक ज्ञात कीजिए?",["1","3","7","9"],1]
+]],
+["TYPE 2: DIVISIBILITY RULES (विभाज्यता के नियम)","DIVISIBILITY",[
+["Which of the following numbers is divisible by 3?","निम्नलिखित में से कौन-सी संख्या 3 से विभाज्य है?",["1245","1234","2347","4528"],0],
+["Which of the following numbers is divisible by 9?","निम्नलिखित में से कौन-सी संख्या 9 से विभाज्य है?",["2345","4329","5678","1234"],1],
+["Which number is divisible by 11?","कौन-सी संख्या 11 से विभाज्य है?",["121","123","125","127"],0],
+["Which of the following numbers is divisible by 4?","निम्नलिखित में से कौन-सी संख्या 4 से विभाज्य है?",["1236","1235","1237","1239"],0],
+["Which of the following numbers is divisible by 8?","निम्नलिखित में से कौन-सी संख्या 8 से विभाज्य है?",["1232","1234","1235","1237"],0],
+["Which number is divisible by both 2 and 5?","कौन-सी संख्या 2 और 5 दोनों से विभाज्य है?",["125","230","345","567"],1],
+["Which of the following is divisible by 6?","निम्नलिखित में से कौन-सी संख्या 6 से विभाज्य है?",["124","132","145","157"],1],
+["Which of the following numbers is divisible by 10?","निम्नलिखित में से कौन-सी संख्या 10 से विभाज्य है?",["1235","4560","7891","2347"],1],
+["What is the smallest digit that should replace * in 45*2 to make it divisible by 3?","45*2 में * के स्थान पर कौन-सा सबसे छोटा अंक रखने पर संख्या 3 से विभाज्य होगी?",["0","1","2","3"],1],
+["What is the smallest digit that should replace * in 72*4 to make it divisible by 9?","72*4 में * के स्थान पर कौन-सा सबसे छोटा अंक रखने पर संख्या 9 से विभाज्य होगी?",["3","4","5","6"],2]
+]],
+["TYPE 3: PLACE VALUE, FACE VALUE & DIGITS (स्थानीय व अंकित मान)","PLACE VALUE",[
+["What is the place value of 7 in 5,73,421?","5,73,421 में 7 का स्थानीय मान क्या है?",["700","7,000","70,000","7,00,000"],2],
+["What is the face value of 8 in 48,625?","48,625 में 8 का अंकित मान क्या है?",["8","800","8,000","80,000"],0],
+["What is the place value of 5 in 6,54,321?","6,54,321 में 5 का स्थानीय मान क्या है?",["500","5,000","50,000","5,00,000"],2],
+["What is the face value of 9 in 9,87,654?","9,87,654 में 9 का अंकित मान क्या है?",["9","90","9,000","9,00,000"],0],
+["What is the difference between the place value and face value of 6 in 46,321?","46,321 में 6 के स्थानीय मान और अंकित मान का अंतर कितना है?",["5,994","59,940","5,400","6,000"],0],
+["What is the sum of the place values of 3 and 5 in 3,45,678?","3,45,678 में 3 और 5 के स्थानीय मानों का योग कितना है?",["3,50,000","3,05,000","3,45,000","3,55,000"],1],
+["In the number 8,76,543, which digit is at the ten-thousands place?","संख्या 8,76,543 में दस हजार के स्थान पर कौन-सा अंक है?",["8","7","6","5"],1],
+["How many digits are there in the smallest 6-digit number?","सबसे छोटी 6 अंकों की संख्या में कितने अंक होते हैं?",["4","5","6","7"],2],
+["What is the expanded form of 5,08,306?","5,08,306 का विस्तारित रूप क्या है?",["5,00,000 + 8,000 + 300 + 6","5,00,000 + 800 + 30 + 6","50,000 + 8,000 + 300 + 6","5,00,000 + 80,000 + 300 + 6"],0],
+["What is the smallest 5-digit number?","सबसे छोटी 5 अंकों की संख्या कौन-सी है?",["9999","10000","10001","11111"],1]
+]],
+["TYPE 4: NATURAL, WHOLE, EVEN & ODD NUMBERS (संख्याओं के प्रकार)","NUMBER TYPES",[
+["Which of the following is a natural number?","निम्नलिखित में से कौन-सी प्राकृतिक संख्या है?",["0","-1","5","-5"],2],
+["What is the smallest natural number?","सबसे छोटी प्राकृतिक संख्या कौन-सी है?",["0","1","-1","2"],1],
+["Which of the following is a whole number?","निम्नलिखित में से कौन-सी पूर्ण संख्या है?",["-3","-1","0","-5"],2],
+["How many whole numbers are there between 1 and 10?","1 और 10 के बीच कितनी पूर्ण संख्याएँ हैं?",["7","8","9","10"],1],
+["What is the predecessor of 1000?","1000 का पूर्ववर्ती क्या है?",["999","1001","998","1002"],0],
+["What is the successor of 9999?","9999 का परवर्ती क्या है?",["9998","10000","10001","9990"],1],
+["Which of the following is not a whole number?","निम्नलिखित में से कौन-सी पूर्ण संख्या नहीं है?",["0","5","10","-2"],3],
+["What is the sum of the first 10 natural numbers?","प्रथम 10 प्राकृतिक संख्याओं का योग कितना है?",["45","50","55","60"],2],
+["What is the smallest even natural number?","सबसे छोटी सम प्राकृतिक संख्या कौन-सी है?",["0","1","2","4"],2],
+["Which of the following is an odd number?","निम्नलिखित में से कौन-सी विषम संख्या है?",["124","256","379","480"],2],
+["How many even numbers are there from 1 to 20?","1 से 20 तक कितनी सम संख्याएँ हैं?",["8","9","10","11"],2],
+["Which of the following numbers is divisible by 2?","निम्नलिखित में से कौन-सी संख्या 2 से विभाज्य है?",["135","247","368","579"],2],
+["What is the sum of two odd numbers?","दो विषम संख्याओं का योग कैसा होता है?",["Odd","Even","Prime","Composite"],1],
+["What is the product of two odd numbers?","दो विषम संख्याओं का गुणनफल कैसा होता है?",["Even","Odd","Zero","Cannot be determined"],1]
+]],
+["TYPE 5: PRIME, COMPOSITE & FACTORS (अभाज्य, भाज्य व गुणनखंड)","PRIME & FACTORS",[
+["Which of the following is the smallest prime number?","निम्नलिखित में से सबसे छोटी अभाज्य संख्या कौन-सी है?",["0","1","2","3"],2],
+["Which of the following is a prime number?","निम्नलिखित में से कौन-सी अभाज्य संख्या है?",["21","27","29","33"],2],
+["Which of the following is a composite number?","निम्नलिखित में से कौन-सी भाज्य संख्या है?",["2","3","5","9"],3],
+["How many factors does a prime number have?","एक अभाज्य संख्या के कितने गुणनखंड होते हैं?",["1","2","3","4"],1],
+["Which of the following is neither prime nor composite?","निम्नलिखित में से कौन-सी संख्या न तो अभाज्य है और न ही भाज्य?",["0","1","2","4"],1],
+["How many prime numbers are there between 1 and 20?","1 और 20 के बीच कितनी अभाज्य संख्याएँ हैं?",["6","7","8","9"],2],
+["Which of the following is an even prime number?","निम्नलिखित में से कौन-सी सम अभाज्य संख्या है?",["1","2","4","6"],1],
+["Which of the following is a pair of twin prime numbers?","निम्नलिखित में से कौन-सी जुड़वाँ अभाज्य संख्याओं की जोड़ी है?",["3, 5","5, 9","7, 13","11, 15"],0],
+["Which of the following is a co-prime pair?","निम्नलिखित में से कौन-सी सह-अभाज्य संख्याओं की जोड़ी है?",["4, 6","8, 12","9, 16","15, 25"],2],
+["What is the sum of the prime factors of 30?","30 के अभाज्य गुणनखंडों का योग कितना है?",["8","10","12","15"],1],
+["How many factors does 12 have?","12 के कुल कितने गुणनखंड हैं?",["4","5","6","8"],2],
+["Which of the following is a composite odd number?","निम्नलिखित में से कौन-सी विषम भाज्य संख्या है?",["11","13","15","17"],2],
+["What is the smallest composite number?","सबसे छोटी भाज्य संख्या कौन-सी है?",["1","2","3","4"],3],
+["Which of the following numbers has exactly three factors?","निम्नलिखित में से किस संख्या के ठीक तीन गुणनखंड हैं?",["4","6","8","10"],0],
+["Which of the following is not a prime number?","निम्नलिखित में से कौन-सी अभाज्य संख्या नहीं है?",["31","37","41","49"],3],
+["How many prime numbers are there between 20 and 40?","20 और 40 के बीच कितनी अभाज्य संख्याएँ हैं?",["3","4","5","6"],1]
+]],
+["TYPE 6: MISCELLANEOUS PRACTICE QUESTIONS (विविध प्रश्न)","MIXED SET",[
+["Which of the following numbers is divisible by both 3 and 5?","निम्नलिखित में से कौन-सी संख्या 3 और 5 दोनों से विभाज्य है?",["125","135","142","154"],1],
+["Which of the following numbers is divisible by 12?","निम्नलिखित में से कौन-सी संख्या 12 से विभाज्य है?",["124","132","145","157"],1],
+["What is the remainder when 125 is divided by 7?","125 को 7 से विभाजित करने पर शेषफल कितना होगा?",["4","5","6","3"],2],
+["Which of the following is the greatest 4-digit number?","निम्नलिखित में से सबसे बड़ी 4 अंकों की संख्या कौन-सी है?",["9990","9998","9999","1000"],2],
+["What is the difference between the greatest 3-digit number and the smallest 3-digit number?","सबसे बड़ी 3 अंकों की संख्या और सबसे छोटी 3 अंकों की संख्या का अंतर कितना है?",["899","900","998","999"],0],
+["How many digits are required to write all natural numbers from 1 to 99?","1 से 99 तक सभी प्राकृतिक संख्याएँ लिखने के लिए कुल कितने अंकों की आवश्यकता होगी?",["180","189","190","198"],1],
+["What is the unit digit of the product 23 × 34 × 45?","23 × 34 × 45 के गुणनफल का इकाई अंक क्या होगा?",["0","2","4","6"],0],
+["Which of the following numbers is divisible by 15?","निम्नलिखित में से कौन-सी संख्या 15 से विभाज्य है?",["225","232","241","254"],0],
+["How many natural numbers are there between 25 and 50?","25 और 50 के बीच कितनी प्राकृतिक संख्याएँ हैं?",["24","25","26","23"],0],
+["What is the smallest number which is divisible by all numbers from 1 to 5?","1 से 5 तक की सभी संख्याओं से विभाजित होने वाली सबसे छोटी संख्या कौन-सी है?",["30","40","60","120"],2]
+]]
+];
+const letters=["a","b","c","d"];let responses={},showAnswers=false;
+let allQuestions=[],qNo=0;
+sections.forEach((s,si)=>s[2].forEach((q)=>{qNo++;allQuestions.push({n:qNo,en:q[0],hi:q[1],opts:q[2],ans:q[3],tag:s[1],section:s[0]})}));
+function render(){const root=document.getElementById("questions");let html="",idx=0;sections.forEach(s=>{html+='<div class="section"><span>📘 '+s[0]+'</span><span>HP POLICE</span></div><div class="grid">';s[2].forEach(q=>{idx++;const answer=responses[idx];html+='<article class="q-card" id="card'+idx+'"><div><div class="q-head"><span class="q-no">Q'+idx+'</span><span class="topic-pill">'+s[1]+'</span></div><div class="en">'+q[0]+'</div><div class="hi">'+q[1]+'</div></div><div class="opts">'+q[2].map((o,i)=>{let cls='';if(answer!==undefined){if(i===q[3])cls=' correct';else if(i===answer)cls=' wrong'}else if(showAnswers&&i===q[3])cls=' correct';return '<button class="opt'+cls+'" '+(answer!==undefined?'disabled':'')+' onclick="choose('+idx+','+i+')"><b>('+letters[i]+')</b><span>'+o+'</span></button>'}).join('')+'</div><div class="feedback '+(answer===undefined?'':answer===q[3]?'good':'bad')+'" id="fb'+idx+'">'+(answer===undefined?(showAnswers?'Correct answer: ('+letters[q[3]]+') '+q[2][q[3]]:''):(answer===q[3]?'✓ Correct! Well done! 🎉':'✗ Incorrect. Correct answer: ('+letters[q[3]]+') '+q[2][q[3]]))+'</div></article>'});html+='</div>'});root.innerHTML=html;document.getElementById('answerGrid').innerHTML=allQuestions.map(q=>'<div class="answer-cell"><b>'+String(q.n).padStart(2,'0')+'.</b> <span>('+letters[q.ans]+')</span></div>').join('');updateStats()}
+function choose(n,i){if(responses[n]!==undefined)return;responses[n]=i;const q=allQuestions[n-1],card=document.getElementById('card'+n);if(i===q.ans){card.classList.add('pop');document.getElementById('celebrate').classList.remove('show');void document.getElementById('celebrate').offsetWidth;document.getElementById('celebrate').classList.add('show')}else{card.classList.add('shake')}render()}
+function updateStats(){let answered=Object.keys(responses).length,correct=allQuestions.filter(q=>responses[q.n]===q.ans).length,wrong=answered-correct;document.getElementById('score').textContent=correct;document.getElementById('correct').textContent=correct;document.getElementById('wrong').textContent=wrong;document.getElementById('answered').textContent=answered;document.getElementById('progress').style.width=(answered/70*100)+'%'}
+function toggleAnswers(){showAnswers=!showAnswers;document.getElementById('answerBox').style.display=showAnswers?'block':'none';render()}
+function resetGame(){if(!confirm('Reset all answers and score?'))return;responses={};showAnswers=false;document.getElementById('answerBox').style.display='block';render();window.scrollTo({top:0,behavior:'smooth'})}
+function downloadPDF(){document.getElementById('answerBox').style.display='block';window.print()}
+render();
+</script>
+</body></html>
