@@ -394,7 +394,7 @@ let isSubmitted = false;
 let testStartedAt = null;
 
 function normalizeIndianPhone(rawPhone) {
-  let phone = String(rawPhone || '').trim().replace(/[\\s()-]/g, '');
+  let phone = String(rawPhone || '').trim().replace(/[\s()-]/g, '');
   if (phone.startsWith('+91')) phone = phone.slice(3);
   else if (phone.startsWith('91') && phone.length === 12) phone = phone.slice(2);
   else if (phone.startsWith('0') && phone.length === 11) phone = phone.slice(1);
@@ -409,7 +409,7 @@ function validateCandidateDetails(name, rawPhone) {
     document.getElementById('stuName').focus();
     return null;
   }
-  if (!/^[6-9]\\d{9}$/.test(phone)) {
+  if (!/^[6-9]\d{9}$/.test(phone)) {
     alert("कृपया वैध भारतीय मोबाइल नंबर दर्ज करें (10 digits, starting 6–9). +91 या शुरुआती 0 भी लिख सकते हैं।");
     document.getElementById('stuPhone').focus();
     return null;
