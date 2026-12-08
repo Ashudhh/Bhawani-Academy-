@@ -621,8 +621,12 @@
       </div>
 
       <div class="candidate-input">
-        <label for="candidateName">Candidate Name (Optional):</label>
-        <input type="text" id="candidateName" placeholder="Enter your name (e.g., Ashish Rajpoot)" />
+        <label for="candidateName">Candidate Name / विद्यार्थी का नाम *</label>
+        <input type="text" id="candidateName" placeholder="Enter your full name" required />
+      </div>
+      <div class="candidate-input">
+        <label for="candidatePhone">Mobile Number / मोबाइल नंबर *</label>
+        <input type="tel" id="candidatePhone" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="10-digit mobile number" required />
       </div>
 
       <button class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 1rem;" onclick="startTest()">
@@ -923,6 +927,17 @@
       }
     ];
 
+
+const GOOGLE_SHEETS_ENDPOINT = "https://script.google.com/macros/s/AKfycbxj8mxum2FyZXlSd-wjPsDahpIfuCh2ssOZKSLxG2-jM7TO2ZqDgtDyJKQTUTZYTN7uHg/exec";
+function sendResultToGoogleSheets(payload) {
+  const data = { ...payload, submittedAt: new Date().toISOString(), source: "Bhawani Academy Website" };
+  fetch(GOOGLE_SHEETS_ENDPOINT, {
+    method: "POST", mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(data)
+  }).catch(error => console.error("Google Sheets submission failed:", error));
+}
+
     const optionLetters = ['a', 'b', 'c', 'd'];
     let currentIdx = 0;
     let userAnswers = new Array(questions.length).fill(null);
@@ -930,8 +945,14 @@
     let timeLeft = 30 * 60;
     let timerInterval = null;
     let isAllView = false;
+    let testStartedAt = null;
 
     function startTest() {
+      const candidateName = document.getElementById('candidateName').value.trim();
+      const candidatePhone = document.getElementById('candidatePhone').value.trim();
+      if (!candidateName) { alert("Please enter your full name."); document.getElementById('candidateName').focus(); return; }
+      if (!/^\d{10}$/.test(candidatePhone)) { alert("Please enter a valid 10-digit mobile number."); document.getElementById('candidatePhone').focus(); return; }
+      testStartedAt = Date.now();
       document.getElementById('startScreen').classList.add('hidden');
       document.getElementById('examScreen').classList.remove('hidden');
       document.getElementById('examHeaderControls').classList.remove('hidden');
@@ -1163,6 +1184,17 @@
       const score = (correct * 2) - (wrong * 0.5);
       const attempted = correct + wrong;
       const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : '0.0';
+      const candidateName = document.getElementById('candidateName').value.trim();
+      const candidatePhone = document.getElementById('candidatePhone').value.trim();
+      const timeTakenSeconds = Math.max(0, Math.round((30 * 60) - timeLeft));
+      const responseSummary = questions.map((q, idx) => ({ question: idx + 1, selectedOption: userAnswers[idx], correctOption: q.ans }));
+      sendResultToGoogleSheets({
+        testName: "SSC Mathematics – Advanced Practice Set",
+        candidateName, phoneNumber: candidatePhone, score, maximumMarks: 40,
+        correct, wrong, skipped, accuracy: Number(accuracy),
+        timeTaken: `${Math.floor(timeTakenSeconds / 60)}m ${timeTakenSeconds % 60}s`,
+        answers: responseSummary
+      });
 
       document.getElementById('resTotalScore').textContent = `${score} / 40`;
       document.getElementById('resCorrect').textContent = correct;
