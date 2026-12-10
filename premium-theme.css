@@ -1,0 +1,87 @@
+/* BHAWANI ACADEMY DHALIARA — Premium UI system
+   Screen-only overrides. Print layouts remain unchanged. */
+:root{
+  --ba-ink:#14213b;--ba-navy:#101b35;--ba-blue:#2458b8;--ba-blue-2:#3478df;
+  --ba-gold:#e7b04b;--ba-gold-soft:#fff5df;--ba-bg:#f4f6fb;--ba-paper:#fff;
+  --ba-muted:#64748b;--ba-line:#dce4ef;--ba-shadow:0 14px 36px rgba(16,27,53,.08);
+  --ba-radius:18px;
+}
+@media screen{
+  html{scroll-behavior:smooth}
+  body{background:radial-gradient(ellipse at 90% 0%,rgba(224,235,255,.72),transparent 34%),var(--ba-bg)!important;color:var(--ba-ink)!important;font-family:'Plus Jakarta Sans','Noto Sans Devanagari',Inter,system-ui,sans-serif!important;line-height:1.65}
+  ::selection{background:#dce9ff;color:#10234b}
+  a{transition:color .18s ease,background .18s ease,border-color .18s ease,transform .18s ease}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid rgba(231,176,75,.72)!important;outline-offset:3px}
+  .hero,header.hero,.academy-banner,.topbar,.main-banner,.banner{
+    background:linear-gradient(118deg,#0b1630 0%,#17386f 58%,#2459a8 100%)!important;
+    color:#fff!important;position:relative;isolation:isolate;overflow:hidden;
+    box-shadow:0 12px 34px rgba(10,25,55,.16)
+  }
+  .hero:before,header.hero:before,.academy-banner:before,.topbar:before,.main-banner:before,.banner:before{
+    content:"";position:absolute;z-index:-1;width:360px;height:360px;right:-120px;top:-245px;border:1px solid rgba(241,194,105,.32);border-radius:50%;box-shadow:0 0 0 34px rgba(255,255,255,.025),0 0 0 72px rgba(255,255,255,.02)
+  }
+  .hero:after,header.hero:after,.academy-banner:after,.topbar:after,.main-banner:after,.banner:after{
+    content:"";position:absolute;z-index:-1;width:190px;height:190px;left:-105px;bottom:-145px;border:1px solid rgba(241,194,105,.24);border-radius:50%
+  }
+  .hero h1,.hero .brand,.hero .brandmark,.academy-banner h1,.banner-title,.main-banner h1{position:relative;z-index:1}
+  .brandmark,.banner-badge,.logo-box{border:2px solid rgba(246,207,135,.9)!important;box-shadow:0 0 0 6px rgba(255,255,255,.07),0 12px 26px rgba(0,0,0,.18)!important}
+  .brand,.tagline,.batch-tag,.tag,.chip,.banner-tag{letter-spacing:.08em}
+  .subtitle,.hero p,.hero .owner,.hero .muted{color:#dbe7fb!important}
+  .owner a,.hero a{color:#ffdf9c!important}
+  .wrap,.container,.main,.content-wrap{max-width:1120px}
+  .intro,.panel,.portal,.card,.item,.filter-card,.question,.q-card,.qcard,.question-card,.quiz-q,.palette-card,.concept-intro,.concept-note,.note,.formula-card,.example,.stats,.result-banner{
+    border:1px solid var(--ba-line)!important;border-radius:var(--ba-radius)!important;
+    box-shadow:0 5px 0 rgba(218,227,240,.55),var(--ba-shadow)!important
+  }
+  .intro,.panel,.portal,.card,.item,.filter-card,.question,.q-card,.qcard,.question-card,.quiz-q,.palette-card,.concept-intro,.concept-note,.example{
+    background:linear-gradient(145deg,#fff 0%,#fbfcff 100%)!important
+  }
+  .portal,.card,.item,.question,.q-card,.qcard,.question-card{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+  .portal:hover,.card:hover,.item:hover,.question:hover,.q-card:hover,.qcard:hover,.question-card:hover{
+    transform:translateY(-3px);border-color:#b7ccef!important;box-shadow:0 8px 0 rgba(218,227,240,.42),0 18px 38px rgba(16,27,53,.12)!important
+  }
+  h1,h2,h3,h4{color:inherit}
+  .panel h2,.section-title,.section-head,.intro h2,.portal h3,.card h3,.item h3{color:#17396f!important}
+  .muted,.placeholder,.meta,.desc,.small,.test-desc,.item p,.portal p{color:var(--ba-muted)!important}
+  .placeholder{background:#f7f9fd!important;border:1px dashed #cbd7e7!important;border-radius:12px!important}
+  .btn,.open,.start-btn,.submit,.submit-btn,.btn-primary,.btn-success,.btn-start,.btn-act,.btn-final-submit,.btn-pdf-highlight,.reveal,.nav.primary{
+    background:linear-gradient(115deg,#173c7b,#2d68c5)!important;color:#fff!important;border:1px solid #2455a0!important;
+    border-radius:10px!important;box-shadow:0 4px 0 #102e62!important;font-weight:800!important;text-decoration:none!important
+  }
+  .btn:hover,.open:hover,.start-btn:hover,.submit:hover,.btn-primary:hover,.btn-success:hover,.btn-start:hover,.btn-act:hover,.btn-final-submit:hover,.reveal:hover,.nav.primary:hover{
+    background:linear-gradient(115deg,#102f65,#2458ad)!important;transform:translateY(-1px)
+  }
+  .btn.disabled,.coming-soon{background:#e9eef6!important;color:#8390a5!important;border-color:#dce4ef!important;box-shadow:none!important}
+  .btn-ans,.btn-ans:hover,.ans,.btn-view{background:linear-gradient(115deg,#a56b17,#d39a35)!important;color:#fff!important;border-color:#b98026!important}
+  .btn-print,.pdf,.btn-pdf{background:linear-gradient(115deg,#a56b17,#d39a35)!important;color:#fff!important;border-color:#b98026!important}
+  input,select,textarea,.search-box,.candidate-input{border:1px solid #ccd7e6!important;border-radius:10px!important;background:#fff!important;color:var(--ba-ink)!important}
+  input:focus,select:focus,textarea:focus,.search-box:focus{border-color:#6c99dc!important;box-shadow:0 0 0 3px rgba(52,120,223,.13)!important;outline:none!important}
+  .features span,.batch-tag,.tag,.cat-badge,.new-badge,.section-pill,.marks-pill,.topic-pill{border-radius:999px!important}
+  .features span{background:#fff!important;border:1px solid #e0e7f1!important;color:#344766!important;box-shadow:0 3px 12px rgba(16,27,53,.04)}
+  .section-bar,.section-head .num,.num,.qno,.q-badge,.q-pill{background:linear-gradient(140deg,#173d7d,#2c69c7)!important;color:#fff!important}
+  .formula,.eq,.key,.ans-box,.answer-box,.answer,.opt-key{border-radius:10px!important}
+  .formula,.eq{background:#f0f5ff!important;border-color:#d3e1f5!important;color:#17427f!important}
+  .key,.ans-box,.answer-box,.answer{background:#edf8f1!important;border-color:#c9e8d4!important;color:#17623e!important}
+  footer,.footer,.footer-bar{background:linear-gradient(110deg,#0b1630,#17396f)!important;color:#c4d1e5!important}
+  footer strong,footer b,.footer strong{color:#fff!important}
+  .back,.nav a:not(.primary){color:#234c8d!important}
+  .nav a:not(.primary){background:#fff!important;border:1px solid var(--ba-line)!important;border-radius:10px!important;box-shadow:0 3px 0 #e2e9f3!important}
+  .hero,.academy-banner,.topbar,.main-banner,.banner{border-radius:0!important}
+  .grid,.qgrid,.tests-grid{gap:18px}
+  .portal,.card{min-height:unset}
+  .toolbar,.toolbar-top,.topbar{border-bottom:1px solid rgba(255,255,255,.12)}
+  .result-banner{background:linear-gradient(130deg,#12356d,#2673c9)!important;color:#fff!important}
+  .stat,.stat-box,.stat-box *{border-radius:12px}
+  .progress,.bar{border-radius:999px;overflow:hidden}
+}
+@media screen and (max-width:650px){
+  .hero,header.hero{padding-left:16px!important;padding-right:16px!important}
+  .wrap,.container{width:calc(100% - 24px)!important;padding-left:0!important;padding-right:0!important}
+  .portal,.panel,.card,.item,.intro,.question,.q-card,.qcard,.question-card{border-radius:14px!important}
+  .btn,.open,.start-btn,.btn-primary,.btn-start{min-height:44px}
+  .grid,.qgrid{gap:13px}
+}
+@media print{
+  /* Deliberately preserve each master sheet's existing A4 print palette and spacing. */
+  body{background:#fff!important}
+}
