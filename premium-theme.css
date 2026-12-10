@@ -329,3 +329,25 @@ main.wrap{padding-top:12px!important}
  body>footer,.ba-global-footer{min-height:82px!important;padding:15px 10px!important;font-size:11px!important;}
 }
 @media print{body{display:block!important;min-height:0!important}.ba-global-footer,body>footer{margin-top:0!important}}
+
+
+/* ===== HEADER REFINEMENT: full academy identity and clearer hero spacing ===== */
+@media screen{
+ .ba-site-header{min-height:98px!important;padding:12px clamp(14px,3vw,30px)!important;gap:12px!important;}
+ .ba-site-logo{width:70px!important;height:70px!important;flex:0 0 70px!important;}
+ .ba-site-copy{gap:4px!important;}
+ .ba-site-copy strong{font-size:clamp(15px,2.3vw,19px)!important;line-height:1.18!important;letter-spacing:.025em!important;}
+ .ba-site-copy small{font-size:12px!important;line-height:1.3!important;}
+ .ba-site-telegram{padding:7px 10px!important;font-size:10px!important;}
+}
+@media screen and (max-width:600px){
+ .ba-site-header{min-height:94px!important;padding:9px 10px!important;gap:8px!important;}
+ .ba-site-logo{width:66px!important;height:66px!important;flex-basis:66px!important;}
+ .ba-site-brand{gap:9px!important;}
+ .ba-site-copy{gap:4px!important;}
+ .ba-site-copy strong{font-size:13px!important;line-height:1.22!important;letter-spacing:0!important;}
+ .ba-site-copy small{font-size:9.5px!important;line-height:1.25!important;}
+ /* Keep Telegram control at its existing compact size. */
+ .ba-site-telegram{padding:7px 10px!important;font-size:10px!important;}
+ body>.wrap{margin:14px auto 42px!important;}
+}
