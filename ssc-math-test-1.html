@@ -666,6 +666,76 @@
 }
 }
 </style>
+
+<style id="ba-standard-ssc-mock-layout">
+@media screen{
+ .ba-site-header{position:sticky!important;top:0!important;z-index:1001!important;min-height:66px!important}
+ .topbar{position:sticky!important;top:66px!important;z-index:1000!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;padding:10px 14px!important}
+ .brand{gap:10px!important}.brand-badge{width:40px!important;height:40px!important;font-size:16px!important}
+ .brand h1{font-size:15px!important;line-height:1.2!important}.brand p{font-size:11px!important;line-height:1.3!important}
+ .exam-meta-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 10px;border-radius:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff}
+ .exam-meta-row.hidden{display:none!important}
+ .exam-meta-title{font-size:11px;font-weight:800}
+ .exam-meta-marks{font-size:10px;font-weight:700;color:#dbeafe}
+ .exam-meta-marks b{color:#86efac}
+ .header-controls{display:flex!important;align-items:center!important;gap:7px!important;flex-wrap:nowrap!important}
+ .header-controls.hidden{display:none!important}
+ .header-controls .btn,.timer-box{font-size:11px!important;padding:7px 10px!important;white-space:nowrap!important}
+ .container{max-width:1000px!important;margin:10px auto!important;padding:0 12px!important}
+ .exam-layout{grid-template-columns:minmax(0,1fr) 300px!important;gap:12px!important}
+ .question-panel,.palette-card{border-radius:13px!important;box-shadow:0 5px 0 rgba(15,35,70,.07),0 9px 20px rgba(15,35,70,.08)!important;border:1px solid #cbd5e1!important}
+ .q-body{padding:13px 15px!important}
+ .q-number{font-size:12px!important;margin-bottom:6px!important}
+ .q-en{font-size:15px!important;line-height:1.45!important;margin-bottom:8px!important}
+ .q-hi{font-size:13px!important;line-height:1.5!important;padding:8px 10px!important;margin-bottom:10px!important}
+ .options-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin-bottom:10px!important}
+ .option-card{min-height:44px!important;padding:8px 10px!important;box-shadow:0 3px 0 rgba(15,35,70,.07),0 4px 9px rgba(15,35,70,.06)!important}
+ .opt-key{width:25px!important;height:25px!important;font-size:11px!important}
+ .option-card .opt-text{font-size:13px!important;line-height:1.35!important}
+ .q-footer{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;padding:9px 10px!important}
+ .q-footer-group{display:contents!important}
+ .q-footer .btn{width:100%!important;min-width:0!important;padding:8px 4px!important;font-size:clamp(9px,2.25vw,11px)!important;white-space:nowrap!important;min-height:39px!important;box-shadow:0 3px 0 rgba(15,35,70,.22),0 5px 10px rgba(15,35,70,.1)!important}
+ .palette-card{padding:13px!important;top:145px!important}
+ .palette-title{font-size:13px!important;margin-bottom:8px!important}
+ .legend{font-size:10px!important;gap:6px!important;margin-bottom:9px!important}
+ .palette-sec-label{font-size:10px!important;margin:7px 0 6px!important}
+ .palette-grid{gap:6px!important}
+ .p-btn{height:34px!important;font-size:12px!important;box-shadow:0 2px 0 rgba(15,35,70,.08)!important}
+ .instructions,.meta-grid{display:none!important}
+ .start-card{margin:14px auto!important;padding:16px!important}
+}
+@media screen and (max-width:920px){
+ .exam-layout{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+ .palette-card{position:static!important;top:auto!important}
+}
+@media screen and (max-width:600px){
+ .ba-site-header{min-height:66px!important}
+ .topbar{top:66px!important;padding:9px 11px!important}
+ .brand-badge{width:38px!important;height:38px!important}
+ .brand h1{font-size:14px!important}.brand p{font-size:10px!important}
+ .exam-meta-row{padding:6px 8px!important;gap:5px!important}
+ .exam-meta-title{font-size:10px!important}.exam-meta-marks{font-size:9px!important}
+ .header-controls{gap:5px!important}
+ .header-controls .btn,.timer-box{font-size:10px!important;padding:6px 7px!important}
+ .container{width:calc(100% - 16px)!important;margin:8px auto!important;padding:0!important}
+ .q-body{padding:11px 12px!important}
+ .q-en{font-size:14px!important;line-height:1.42!important}
+ .q-hi{font-size:12.5px!important;line-height:1.45!important;padding:7px 9px!important}
+ .options-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+ .option-card{min-height:42px!important;padding:7px 8px!important;gap:7px!important}
+ .opt-key{width:23px!important;height:23px!important;font-size:10px!important}
+ .option-card .opt-text{font-size:12px!important;line-height:1.35!important}
+ .q-footer{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;padding:8px 6px!important}
+ .q-footer .btn{font-size:clamp(8px,2vw,10px)!important;padding:7px 2px!important;letter-spacing:-.2px!important}
+ .palette-card{padding:10px!important}
+ .palette-title{font-size:12px!important}
+ .legend{font-size:9px!important;gap:5px!important}
+ .palette-sec-label{font-size:9px!important}
+ .palette-grid{gap:5px!important}
+ .p-btn{height:31px!important;font-size:11px!important}
+ .start-card{margin:10px auto!important;padding:13px!important}
+}
+</style>
 </head>
 <body>
 <div class="ba-site-header" role="banner"><a class="ba-site-brand" href="index.html" aria-label="Bhawani Academy Dhaliara home"><svg class="ba-site-logo" viewBox="0 0 160 160" role="img" aria-label="BA Academy emblem"><circle cx="80" cy="80" r="75" fill="#102449" stroke="#dfb45f" stroke-width="5"/><circle cx="80" cy="80" r="63" fill="#fffaf0" stroke="#e8d7b2" stroke-width="2"/><text x="80" y="83" text-anchor="middle" font-family="Georgia,serif" font-size="49" font-weight="bold" fill="#9d2428" letter-spacing="-3">BA</text><path d="M43 103c12-5 24-5 37 3 13-8 25-8 37-3V119c-13-5-25-4-37 4-12-8-24-9-37-4Z" fill="#173967"/><path d="M80 106v17" stroke="#dfb45f" stroke-width="2"/></svg><span class="ba-site-copy"><strong>BHAWANI COMPETITION ACADEMY</strong><small>DHALIARA · Managed by Ashish Rajpoot</small></span></a><a class="ba-site-telegram" href="https://t.me/ASHUDHH" target="_blank" rel="noopener noreferrer" aria-label="Contact Bhawani Academy on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 3.3 18.5 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5l-4.9-1.6c-1.1-.3-1.1-1.1.2-1.6L20.5 2.5c.9-.3 1.6.2 1.2.8Z"/></svg><span>Telegram</span></a></div>
@@ -678,6 +748,10 @@
         <h1>BHAWANI ACADEMY DHALIARA</h1>
         <p>MATHEMATICS – ADVANCED PRACTICE SET • HARD LEVEL (SSC)</p>
       </div>
+    </div>
+    <div class="exam-meta-row hidden" id="examMetaRow">
+      <span class="exam-meta-title" id="qSectionLabel">SSC MATHEMATICS – MOCK TEST</span>
+      <span class="exam-meta-marks">Marks: <b>+2.0</b> · Negative: <b class="neg">-0.5</b></span>
     </div>
     <div class="header-controls hidden" id="examHeaderControls">
       <button class="btn btn-ghost" id="toggleViewBtn" onclick="toggleViewMode()">📋 All Questions View</button>
@@ -732,11 +806,6 @@
       <div>
         <!-- Single Question CBT Mode -->
         <div class="question-panel" id="singleViewPanel">
-          <div class="q-header">
-            <span class="section-pill" id="qSectionLabel">SECTION A – DISCOUNT</span>
-            <span class="marks-pill">Marks: <span class="pos">+2.0</span> | Negative: <span class="neg">-0.5</span></span>
-          </div>
-
           <div class="q-body">
             <div class="q-number" id="qNumberLabel">Question 1 of 20</div>
             <div class="q-en" id="qEnText"></div>
@@ -1075,6 +1144,7 @@ function sendResultToGoogleSheets(payload) {
       document.getElementById('startScreen').classList.add('hidden');
       document.getElementById('examScreen').classList.remove('hidden');
       document.getElementById('examHeaderControls').classList.remove('hidden');
+      document.getElementById('examMetaRow').classList.remove('hidden');
       buildPalette();
       renderQuestion(0);
       renderAllQuestionsView();
