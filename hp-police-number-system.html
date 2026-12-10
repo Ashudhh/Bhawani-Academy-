@@ -205,6 +205,27 @@
     .card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
     .result-banner, .academy-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
+/* Balanced exam typography and a two-level sticky header stack */
+@media screen{
+  .ba-site-header{position:sticky!important;top:0!important;z-index:10001!important}
+  .topbar{position:sticky!important;top:62px!important;z-index:10000!important}
+  .q-en,.q-eng{font-size:15px!important;line-height:1.5!important;font-weight:600!important}
+  .q-hi,.q-hin{font-size:14px!important;line-height:1.55!important}
+  .option-card,.opt-text,.option-item,.opt-text{font-size:13.5px!important;line-height:1.45!important}
+  .q-body{padding:17px 19px!important}
+  .options-list{gap:8px!important}
+}
+@media screen and (max-width:600px){
+  .ba-site-header{min-height:58px!important}
+  .topbar{top:58px!important;padding:10px 12px!important;gap:8px!important}
+  .brand h1{font-size:14px!important;line-height:1.25!important}
+  .brand p{font-size:10px!important;line-height:1.3!important}
+  .timer-box{font-size:13px!important;padding:6px 10px!important}
+  .q-en,.q-eng{font-size:14px!important;line-height:1.5!important}
+  .q-hi,.q-hin{font-size:13px!important;line-height:1.5!important;padding:9px 11px!important}
+  .option-card,.opt-text,.option-item{font-size:13px!important;padding:10px 12px!important}
+  .q-body{padding:14px!important}
+}
 </style>
 
 <link rel="stylesheet" href="premium-theme.css">
