@@ -36,10 +36,42 @@ body{font-family:'Segoe UI','Nirmala UI','DejaVu Sans',Arial,sans-serif;margin:0
 
 
 <link rel="stylesheet" href="premium-theme.css">
+
+<style id="ba-play-practice-sticky">
+@media screen{
+ body{padding-top:0!important}
+ .ba-site-header{position:sticky!important;top:0!important;z-index:10005!important}
+ .toolbar{position:sticky!important;top:66px!important;z-index:10004!important;max-width:100%!important;margin:0 auto 8px!important;border-radius:0 0 10px 10px!important;padding:8px 12px!important}
+ .toolbar-title,.row>b{font-size:12px!important}
+ .stats{gap:6px!important;margin-top:7px!important}
+ .stat{font-size:11px!important;padding:4px 7px!important}
+ .progress{margin-top:7px!important;height:6px!important}
+ .top{display:none!important}
+ .sheet{margin-top:8px!important}
+ .concept-intro{margin-top:8px!important}
+}
+@media screen and (max-width:600px){
+ body{padding:0!important}
+ .toolbar{top:58px!important;padding:7px 8px!important;margin-bottom:7px!important}
+ .toolbar-top,.row{gap:6px!important}
+ .toolbar-title,.row>b{font-size:10px!important}
+ .actions{gap:5px!important}
+ .btn{font-size:10px!important;padding:7px 8px!important}
+ .stats{gap:4px!important;margin-top:6px!important}
+ .stat{font-size:9px!important;padding:4px 6px!important}
+ .progress{height:5px!important;margin-top:6px!important}
+ .sheet{padding:3mm!important}
+ .concept-intro{padding:8px!important;margin:7px auto!important}
+}
+</style>
 </head>
 <body>
 <div class="ba-site-header" role="banner"><a class="ba-site-brand" href="index.html" aria-label="Bhawani Academy Dhaliara home"><svg class="ba-site-logo" viewBox="0 0 160 160" role="img" aria-label="BA Academy emblem"><circle cx="80" cy="80" r="75" fill="#102449" stroke="#dfb45f" stroke-width="5"/><circle cx="80" cy="80" r="63" fill="#fffaf0" stroke="#e8d7b2" stroke-width="2"/><text x="80" y="83" text-anchor="middle" font-family="Georgia,serif" font-size="49" font-weight="bold" fill="#9d2428" letter-spacing="-3">BA</text><path d="M43 103c12-5 24-5 37 3 13-8 25-8 37-3V119c-13-5-25-4-37 4-12-8-24-9-37-4Z" fill="#173967"/><path d="M80 106v17" stroke="#dfb45f" stroke-width="2"/></svg><span class="ba-site-copy"><strong>BHAWANI COMPETITION ACADEMY</strong><small>DHALIARA · Managed by Ashish Rajpoot</small></span></a><a class="ba-site-telegram" href="https://t.me/ASHUDHH" target="_blank" rel="noopener noreferrer" aria-label="Contact Bhawani Academy on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 3.3 18.5 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5l-4.9-1.6c-1.1-.3-1.1-1.1.2-1.6L20.5 2.5c.9-.3 1.6.2 1.2.8Z"/></svg><span>Telegram</span></a></div>
-
+<div class="toolbar no-print">
+ <div class="toolbar-top"><div class="toolbar-title">🚔 HP POLICE • NUMBER SYSTEM (Q1–Q70)</div><div class="actions">
+ <button class="btn pdf" onclick="downloadPDF()">📥 SAVE / DOWNLOAD PDF</button><button class="btn reveal" onclick="toggleAnswers()">👁 SHOW / HIDE ANSWERS</button><button class="btn reset" onclick="resetGame()">↻ RESET GAME</button></div></div>
+ <div class="stats"><div class="stat">⭐ Score: <span id="score">0</span>/70</div><div class="stat">✓ Right: <span id="correct">0</span></div><div class="stat">✕ Wrong: <span id="wrong">0</span></div><div class="stat">Attempted: <span id="answered">0</span>/70</div><div class="stat">Unattempted: <span id="unattempted">70</span></div></div><div class="progress"><span id="progress"></span></div>
+</div>
 <section class="concept-intro">
  <div class="concept-head"><span>CHAPTER 1</span><h2>NUMBER SYSTEM – QUICK CONCEPT NOTES</h2><p>Definitions • Number classification • Divisibility • Exam revision</p></div>
  <div class="concept-grid">
@@ -50,11 +82,10 @@ body{font-family:'Segoe UI','Nirmala UI','DejaVu Sans',Arial,sans-serif;margin:0
  <div class="flowchart"><div class="flow-node">NUMBERS</div><div class="flow-down">↓</div><div class="flow-row"><div class="flow-node">Real Numbers</div><div class="flow-node">Complex Numbers</div></div><div class="flow-down">↓</div><div class="flow-row"><div class="flow-node">Rational (p/q)</div><div class="flow-node">Irrational</div></div><div class="flow-down">↓</div><div class="flow-row"><div class="flow-node">Integers</div><div class="flow-node">Terminating / Recurring Decimals</div></div><div class="flow-down">↓</div><div class="flow-row"><div class="flow-node">Whole Numbers</div><div class="flow-node">Negative Integers</div></div><div class="flow-down">↓</div><div class="flow-row"><div class="flow-node">Natural Numbers + 0</div><div class="flow-node">Prime / Composite / 1</div></div></div>
  <div class="concept-note"><b>Exam reminder:</b> 1 is neither prime nor composite. 2 is the only even prime number. HCF × LCM = product of two positive integers (for a pair).</div>
 </section>
-<div class="toolbar no-print">
- <div class="toolbar-top"><div class="toolbar-title">🚔 HP POLICE • NUMBER SYSTEM (Q1–Q70)</div><div class="actions">
- <button class="btn pdf" onclick="downloadPDF()">📥 SAVE / DOWNLOAD PDF</button><button class="btn reveal" onclick="toggleAnswers()">👁 SHOW / HIDE ANSWERS</button><button class="btn reset" onclick="resetGame()">↻ RESET GAME</button></div></div>
- <div class="stats"><div class="stat">⭐ Score: <span id="score">0</span>/70</div><div class="stat">✓ Correct: <span id="correct">0</span></div><div class="stat">✕ Wrong: <span id="wrong">0</span></div><div class="stat">Answered: <span id="answered">0</span>/70</div></div><div class="progress"><span id="progress"></span></div>
-</div>
+
+
+
+
 <div class="watermark">BHAWANI ACADEMY DHALIARA</div>
 <div class="sheet"><div class="content">
 <header class="banner"><h1>BHAWANI ACADEMY DHALIARA</h1><div class="topic">HIMACHAL PRADESH POLICE — NUMBER SYSTEM (संख्या पद्धति)</div><div class="tag">🔥 TARGET: HP POLICE CONSTABLE | PATWARI | SSC GD | ALL HP STATE EXAMS 🔥</div></header>
@@ -152,7 +183,7 @@ let allQuestions=[],qNo=0;
 sections.forEach((s,si)=>s[2].forEach((q)=>{qNo++;allQuestions.push({n:qNo,en:q[0],hi:q[1],opts:q[2],ans:q[3],tag:s[1],section:s[0]})}));
 function render(){const root=document.getElementById("questions");let html="",idx=0;sections.forEach(s=>{html+='<div class="section"><span>📘 '+s[0]+'</span><span>HP POLICE</span></div><div class="grid">';s[2].forEach(q=>{idx++;const answer=responses[idx];html+='<article class="q-card" id="card'+idx+'"><div><div class="q-head"><span class="q-no">Q'+idx+'</span><span class="topic-pill">'+s[1]+'</span></div><div class="en">'+q[0]+'</div><div class="hi">'+q[1]+'</div></div><div class="opts">'+q[2].map((o,i)=>{let cls='';if(answer!==undefined){if(i===q[3])cls=' correct';else if(i===answer)cls=' wrong'}else if(showAnswers&&i===q[3])cls=' correct';return '<button class="opt'+cls+'" '+(answer!==undefined?'disabled':'')+' onclick="choose('+idx+','+i+')"><b>('+letters[i]+')</b><span>'+o+'</span></button>'}).join('')+'</div><div class="feedback '+(answer===undefined?'':answer===q[3]?'good':'bad')+'" id="fb'+idx+'">'+(answer===undefined?(showAnswers?'Correct answer: ('+letters[q[3]]+') '+q[2][q[3]]:''):(answer===q[3]?'✓ Correct! Well done! 🎉':'✗ Incorrect. Correct answer: ('+letters[q[3]]+') '+q[2][q[3]]))+'</div></article>'});html+='</div>'});root.innerHTML=html;document.getElementById('answerGrid').innerHTML=allQuestions.map(q=>'<div class="answer-cell"><b>'+String(q.n).padStart(2,'0')+'.</b> <span>('+letters[q.ans]+')</span></div>').join('');updateStats()}
 function choose(n,i){if(responses[n]!==undefined)return;responses[n]=i;const q=allQuestions[n-1];render();const card=document.getElementById('card'+n);if(i===q.ans){card.classList.add('pop');document.getElementById('celebrate').classList.remove('show');void document.getElementById('celebrate').offsetWidth;document.getElementById('celebrate').classList.add('show')}else{card.classList.add('shake')}}
-function updateStats(){let answered=Object.keys(responses).length,correct=allQuestions.filter(q=>responses[q.n]===q.ans).length,wrong=answered-correct;document.getElementById('score').textContent=correct;document.getElementById('correct').textContent=correct;document.getElementById('wrong').textContent=wrong;document.getElementById('answered').textContent=answered;document.getElementById('progress').style.width=(answered/70*100)+'%'}
+function updateStats(){let answered=Object.keys(responses).length,correct=allQuestions.filter(q=>responses[q.n]===q.ans).length,wrong=answered-correct;document.getElementById('score').textContent=correct;document.getElementById('correct').textContent=correct;document.getElementById('wrong').textContent=wrong;document.getElementById('answered').textContent=answered;document.getElementById('unattempted').textContent=70-answered;document.getElementById('progress').style.width=(answered/70*100)+'%'}
 function toggleAnswers(){showAnswers=!showAnswers;document.getElementById('answerBox').style.display=showAnswers?'block':'none';render()}
 function resetGame(){if(!confirm('Reset all answers and score?'))return;responses={};showAnswers=false;document.getElementById('answerBox').style.display='block';render();window.scrollTo({top:0,behavior:'smooth'})}
 function downloadPDF(){document.getElementById('answerBox').style.display='block';window.print()}
