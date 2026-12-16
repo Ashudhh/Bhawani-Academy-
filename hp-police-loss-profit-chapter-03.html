@@ -1926,3 +1926,64 @@ update();
 </script>
 </body>
 </html>
+
+/* Correct Android/Chrome print pagination: true side-by-side columns */
+@media print{
+  @page{size:A4 portrait;margin:6mm 6mm}
+  html,body{width:100%!important;background:#eaf6ff!important}
+  body{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .reader-toolbar,.pl-toolbar{display:none!important}
+  .page-wrapper{
+    display:block!important;width:100%!important;height:auto!important;min-height:0!important;
+    max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;
+    box-shadow:none!important;border-radius:0!important;animation:none!important;
+    page-break-after:auto!important;break-after:auto!important
+  }
+  .page-frame{display:block!important}
+  .watermark-container{display:block!important}
+  .top-content,.bottom-content{display:block!important;width:100%!important;position:relative!important}
+  .layout-table{
+    display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    gap:3.5mm!important;width:100%!important;table-layout:auto!important;border-collapse:separate!important
+  }
+  .layout-table tbody{display:contents!important}
+  .layout-table tr{display:contents!important}
+  .layout-table .col-td{
+    display:block!important;width:auto!important;min-width:0!important;
+    padding:0!important;columns:auto!important;column-count:1!important
+  }
+  .layout-table .right-col{margin:0!important}
+  .main-banner{padding:7px 10px!important;margin-bottom:6px!important;box-shadow:0 2px 0 #091124!important}
+  .academy-main{font-size:10pt!important}
+  .chapter-title{font-size:10pt!important}
+  .chapter-sub{font-size:7pt!important}
+  .formula-box{padding:6px 8px!important;margin-bottom:6px!important;box-shadow:none!important}
+  .formula-header{font-size:7.5pt!important}
+  .formula-table td{font-size:6.5pt!important;line-height:1.2!important;padding:2px 3px!important}
+  .section-strip{font-size:7pt!important;padding:3px 4px!important;margin:0 0 3px!important;break-after:avoid!important}
+  .q-card{
+    padding:4px 5px!important;margin:0 0 3px!important;border-radius:4px!important;
+    box-shadow:none!important;animation:none!important;transform:none!important;
+    break-inside:avoid!important;page-break-inside:avoid!important;background:#f4faff!important
+  }
+  .q-top{margin-bottom:2px!important}
+  .q-num-pill{font-size:6.5pt!important;padding:1px 4px!important}
+  .q-level-tag{font-size:5.5pt!important;padding:1px 3px!important}
+  .q-en{font-size:7pt!important;line-height:1.2!important}
+  .q-hi{font-size:6.5pt!important;line-height:1.2!important;margin:2px 0 3px!important}
+  .opts-grid{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:2px 4px!important;border-top:.4pt dashed #cbd5e1!important;padding-top:2px!important
+  }
+  .opt-item{display:block!important;font-size:6pt!important;white-space:normal!important}
+  .opt-badge{font-size:5.5pt!important}
+  .pl-solution{display:block!important;padding:4px 5px!important;margin-top:3px!important;box-shadow:none!important;break-inside:avoid!important}
+  .pl-solution h4{font-size:6pt!important;margin-bottom:2px!important}
+  .pl-solution pre{font-size:6pt!important;line-height:1.2!important}
+  .pl-feedback{display:none!important}
+  .pl-option{box-shadow:none!important}
+  .grand-ans-container{padding:5px!important;margin:5px 0!important;box-shadow:none!important}
+  .grand-ans-header{font-size:7pt!important;padding:3px!important}
+  .ans-cell{font-size:5.5pt!important;padding:1px!important}
+  .page-footer{font-size:6pt!important;padding:3px!important}
+}
