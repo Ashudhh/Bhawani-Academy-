@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102449"><title>Chapter 03 – Profit &amp; Loss | Bhawani Academy Dhaliara</title>
+<style>
+    @page {
+        size: A4 portrait;
+        margin: 5mm 6mm;
+    }
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+    body {
+        font-family: 'Noto Sans', 'Noto Sans Devanagari', 'DejaVu Sans', Arial, sans-serif;
+        color: #1e293b;
+        background: #ffffff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .page-wrapper {
+        position: relative;
+        display: block;
+        width: 198mm;
+        height: 285mm;
+        max-height: 285mm;
+        margin: 0 auto;
+        page-break-after: always;
+        overflow: hidden;
+        padding: 2.2mm 2.8mm;
+    }
+    .bottom-content {
+        position: absolute;
+        bottom: 2.2mm;
+        left: 2.8mm;
+        right: 2.8mm;
+        width: auto;
+    }
+    .page-wrapper.last-page {
+        page-break-after: auto;
+    }
+    .page-frame {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border: 1.5pt solid #1e3a8a;
+        border-radius: 5pt;
+        pointer-events: none;
+        z-index: 10;
+    }
+    .watermark-container {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        z-index: 0;
+    }
+    .top-content, .bottom-content {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+    }
+
+    /* 3D Styled Main Banner (Page 1 Only) */
+    .main-banner {
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%);
+        color: #ffffff;
+        border-radius: 5pt;
+        padding: 4.5pt 8pt;
+        margin-bottom: 3.5pt;
+        border: 1pt solid #0f172a;
+        box-shadow: 0 2.5pt 0 #091124, 0 4pt 6pt rgba(15, 23, 42, 0.25);
+    }
+    .banner-top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 0.6pt solid rgba(255, 255, 255, 0.22);
+        padding-bottom: 2.5pt;
+        margin-bottom: 2.5pt;
+    }
+    .tag-pill {
+        background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+        color: #0f172a;
+        font-size: 6pt;
+        font-weight: 800;
+        padding: 1.2pt 5pt;
+        border-radius: 2.5pt;
+        letter-spacing: 0.3pt;
+        box-shadow: 0 1pt 0 #92400e;
+    }
+    .academy-main {
+        font-size: 11.5pt;
+        font-weight: 900;
+        letter-spacing: 1pt;
+        color: #ffffff;
+        text-shadow: 0 1.2pt 2pt rgba(0, 0, 0, 0.45);
+    }
+    .banner-title-row {
+        text-align: center;
+    }
+    .chapter-title {
+        font-size: 9.2pt;
+        font-weight: 800;
+        color: #fde047;
+        letter-spacing: 0.4pt;
+    }
+    .chapter-sub {
+        font-size: 6.2pt;
+        color: #e2e8f0;
+        margin-top: 0.5pt;
+    }
+
+    /* 3D Formula & Concept Box (Page 1 Only) */
+    .formula-box {
+        background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+        border: 1pt solid #93c5fd;
+        border-left: 3pt solid #1d4ed8;
+        border-radius: 4pt;
+        padding: 3pt 5pt;
+        margin-bottom: 3.5pt;
+        box-shadow: 0 1.5pt 0 #bfdbfe;
+    }
+    .formula-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 6.5pt;
+        font-weight: 800;
+        color: #1e3a8a;
+        border-bottom: 0.6pt solid #cbd5e1;
+        padding-bottom: 1.5pt;
+        margin-bottom: 2pt;
+    }
+    .formula-badge {
+        background: #1e3a8a;
+        color: #ffffff;
+        font-size: 5.2pt;
+        padding: 0.8pt 4pt;
+        border-radius: 2pt;
+    }
+    .formula-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .formula-table td {
+        width: 50%;
+        font-size: 5.7pt;
+        line-height: 1.25;
+        padding: 1pt 3pt;
+        color: #1e293b;
+        vertical-align: top;
+    }
+    .f-hi {
+        color: #b91c1c;
+        font-weight: 700;
+        background: #fef2f2;
+        padding: 0 1.5pt;
+        border-radius: 1.5pt;
+    }
+
+    /* Mini Header (Pages 2-5) */
+    .mini-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 100%);
+        color: #ffffff;
+        padding: 3pt 7pt;
+        border-radius: 3.5pt;
+        margin-bottom: 4pt;
+        box-shadow: 0 1.5pt 0 #091124;
+    }
+    .mini-brand {
+        font-size: 7pt;
+        font-weight: 800;
+        color: #fde047;
+        letter-spacing: 0.4pt;
+    }
+    .mini-mid {
+        font-size: 6.8pt;
+        font-weight: 700;
+    }
+    .mini-right {
+        font-size: 5.8pt;
+        background: rgba(255,255,255,0.16);
+        padding: 1pt 4pt;
+        border-radius: 2pt;
+        font-weight: 700;
+    }
+
+    /* Strict 2-Column Table Layout */
+    .layout-table {
+        width: 100%;
+        table-layout: fixed;
+        border-collapse: collapse;
+    }
+    .col-td {
+        width: 50%;
+        vertical-align: top;
+    }
+    .left-col {
+        padding-right: 2.5pt;
+    }
+    .right-col {
+        padding-left: 2.5pt;
+    }
+
+    /* Section Divider Strip */
+    .section-strip {
+        font-size: 5.8pt;
+        font-weight: 800;
+        color: #ffffff;
+        padding: 1.5pt 4pt;
+        border-radius: 2.5pt;
+        margin-bottom: 2pt;
+        letter-spacing: 0.2pt;
+        text-align: center;
+        box-shadow: 0 1pt 0 rgba(0,0,0,0.2);
+    }
+    .sec-a { background: linear-gradient(90deg, #047857, #059669); }
+    .sec-b { background: linear-gradient(90deg, #1d4ed8, #2563eb); }
+    .sec-c { background: linear-gradient(90deg, #b91c1c, #dc2626); }
+
+    /* 3D Question Cards */
+    .q-card {
+        background: #ffffff;
+        border: 0.65pt solid #cbd5e1;
+        border-left: 2.2pt solid #1e3a8a;
+        border-radius: 3pt;
+        padding: 2pt 4pt;
+        margin-bottom: 2.1pt;
+        box-shadow: 0 1pt 0 #e2e8f0;
+        page-break-inside: avoid;
+    }
+    .page-wrapper:not(:first-child) .q-card {
+        padding: 2.8pt 4.5pt;
+        margin-bottom: 3pt;
+    }
+    .page-wrapper.last-page .q-card {
+        padding: 1.9pt 4pt;
+        margin-bottom: 2pt;
+    }
+    .page-wrapper.last-page .q-en {
+        font-size: 6pt;
+        line-height: 1.18;
+    }
+    .page-wrapper.last-page .q-hi {
+        font-size: 5.8pt;
+        line-height: 1.18;
+        margin-top: 0.5pt;
+        margin-bottom: 1.3pt;
+    }
+    .page-wrapper.last-page .opt-item {
+        font-size: 5.5pt;
+    }
+    .q-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1pt;
+    }
+    .q-num-pill {
+        background: linear-gradient(180deg, #1e3a8a 0%, #172554 100%);
+        color: #ffffff;
+        font-size: 5.6pt;
+        font-weight: 800;
+        padding: 0.5pt 3.5pt;
+        border-radius: 2pt;
+    }
+    .q-level-tag {
+        font-size: 5pt;
+        font-weight: 700;
+        color: #64748b;
+        background: #f1f5f9;
+        padding: 0.4pt 2.5pt;
+        border-radius: 1.5pt;
+        border: 0.4pt solid #cbd5e1;
+    }
+    .q-en {
+        font-size: 5.9pt;
+        font-weight: 600;
+        color: #0f172a;
+        line-height: 1.22;
+    }
+    .page-wrapper:not(:first-child) .q-en {
+        font-size: 6.45pt;
+        line-height: 1.24;
+    }
+    .q-hi {
+        font-size: 5.75pt;
+        font-weight: 500;
+        color: #334155;
+        line-height: 1.22;
+        margin-top: 0.6pt;
+        margin-bottom: 1.6pt;
+    }
+    .page-wrapper:not(:first-child) .q-hi {
+        font-size: 6.25pt;
+        line-height: 1.24;
+        margin-top: 1pt;
+        margin-bottom: 2pt;
+    }
+    .opts-grid {
+        display: table;
+        width: 100%;
+        table-layout: fixed;
+        border-top: 0.4pt dashed #e2e8f0;
+        padding-top: 1.3pt;
+    }
+    .opt-item {
+        display: table-cell;
+        font-size: 5.6pt;
+        color: #1e293b;
+        white-space: nowrap;
+    }
+    .page-wrapper:not(:first-child) .opt-item {
+        font-size: 6.1pt;
+    }
+    .opt-badge {
+        display: inline-block;
+        background: #e0e7ff;
+        color: #1e3a8a;
+        border: 0.4pt solid #93c5fd;
+        font-weight: 800;
+        font-size: 5pt;
+        padding: 0 2pt;
+        border-radius: 1.5pt;
+    }
+    .opt-val {
+        font-weight: 600;
+    }
+
+    /* Grand Answer Key (Page 5 Bottom) */
+    .grand-ans-container {
+        background: #f8fafc;
+        border: 1pt solid #1e3a8a;
+        border-radius: 3.5pt;
+        padding: 2.5pt 4pt;
+        margin-bottom: 2.5pt;
+        box-shadow: 0 1.5pt 0 #cbd5e1;
+    }
+    .grand-ans-header {
+        background: linear-gradient(90deg, #0f172a, #1e3a8a);
+        color: #fde047;
+        font-size: 6.2pt;
+        font-weight: 800;
+        text-align: center;
+        padding: 1.5pt 4pt;
+        border-radius: 2pt;
+        margin-bottom: 2pt;
+        letter-spacing: 0.4pt;
+    }
+    .grand-ans-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+    .ans-cell {
+        border: 0.4pt solid #cbd5e1;
+        padding: 0.45pt 1pt;
+        text-align: center;
+        font-size: 5pt;
+        line-height: 1.12;
+        background: #ffffff;
+    }
+    .ans-q {
+        color: #475569;
+        font-weight: 700;
+    }
+    .ans-v {
+        color: #b91c1c;
+        font-weight: 800;
+    }
+
+    /* Page Footer */
+    .page-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #f1f5f9;
+        border-top: 0.8pt solid #94a3b8;
+        padding: 1.8pt 5pt;
+        font-size: 5.4pt;
+        font-weight: 700;
+        color: #334155;
+        border-radius: 0 0 3pt 3pt;
+    }
+
+/* Chapter 03 interactive reader layer */
+body{background:#eaf0f8}
+.page-wrapper{box-shadow:0 14px 38px rgba(15,23,42,.13);animation:pageEnter .7s ease both}
+.q-card{animation:questionEnter .55s ease both;transition:transform .2s ease,box-shadow .2s ease}
+.q-card:hover{transform:translateY(-2px);box-shadow:0 5px 14px rgba(30,58,138,.13)}
+@keyframes pageEnter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes questionEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.page-wrapper .q-card:nth-of-type(3n){animation-delay:.08s}
+.page-wrapper .q-card:nth-of-type(3n + 1){animation-delay:.14s}
+.reader-toolbar{position:sticky;top:0;z-index:99;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:11px max(14px,calc((100vw - 900px)/2));background:rgba(15,27,53,.96);color:#fff;box-shadow:0 5px 18px rgba(15,23,42,.18);backdrop-filter:blur(10px)}
+.reader-brand{font-weight:900;letter-spacing:.6px;font-size:13px;color:#fde68a}
+.reader-sub{font-size:11px;color:#dbeafe}
+.reader-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.reader-btn{border:0;border-radius:8px;padding:10px 13px;font-weight:900;font-size:12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#172554;box-shadow:0 3px 0 #a16207}
+.reader-contact{color:#fff;font-size:12px;font-weight:800;text-decoration:none}
+@media(max-width:700px){
+ body{overflow-x:hidden}
+ .page-wrapper{width:calc(100% - 12px);height:auto;min-height:0;max-height:none;overflow:visible;margin:10px auto;padding:10px 8px;page-break-after:auto}
+ .layout-table,.layout-table tbody,.layout-table tr{display:block;width:100%}
+ .layout-table .col-td{display:block;width:100%;padding:0}
+ .layout-table .right-col{margin-top:6px}
+ .top-content,.bottom-content{width:100%}
+ .bottom-content{margin-top:8px}
+ .main-banner{padding:8px}
+ .banner-top-row{gap:5px;flex-wrap:wrap}
+ .academy-main{font-size:9pt}
+ .formula-table td{font-size:7pt}
+ .q-en,.page-wrapper:not(:first-child) .q-en{font-size:8pt;line-height:1.35}
+ .q-hi,.page-wrapper:not(:first-child) .q-hi{font-size:7.5pt;line-height:1.35}
+ .opt-item,.page-wrapper:not(:first-child) .opt-item{font-size:7pt}
+ .reader-toolbar{padding:9px 12px}
+ .reader-brand{font-size:11px}
+ .reader-sub{font-size:10px}
+ .reader-actions{width:100%}
+ .reader-btn{flex:1}
+}
+@media print{
+ @page{size:A4 portrait;margin:5mm 6mm}
+ body{background:#fff}
+ .reader-toolbar{display:none!important}
+ .page-wrapper{box-shadow:none!important;animation:none!important}
+ .q-card{animation:none!important;transform:none!important}
+}
+
+</style>
+</head>
+<body>
+<div class="reader-toolbar"><div><div class="reader-brand">BHAWANI COMPETITION ACADEMY DHALIARA</div><div class="reader-sub">CHAPTER 03 · PROFIT &amp; LOSS · 100 BILINGUAL QUESTIONS</div></div><div class="reader-actions"><button class="reader-btn" onclick="window.print()">⬇ Download / Save as PDF</button><a class="reader-contact" href="tel:9816116846">Bhawani Sir · 9816116846</a></div></div>
+
+    <div class="page-wrapper ">
+        <div class="page-frame"></div>
+        <div class="watermark-container">
+            <svg width="520" height="520" viewBox="0 0 520 520">
+                <g transform="rotate(-35 260 260)">
+                    <text x="260" y="245" text-anchor="middle" font-family="sans-serif" font-size="34" font-weight="900" fill="rgba(30, 58, 138, 0.045)" letter-spacing="4">BHAWANI ACADEMY</text>
+                    <text x="260" y="285" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="800" fill="rgba(30, 58, 138, 0.04)" letter-spacing="6">DHALIARA</text>
+                </g>
+            </svg>
+        </div>
+
+        <div class="top-content">
+            
+        <div class="main-banner">
+            <div class="banner-top-row">
+                <span class="tag-pill">QUANTITATIVE APTITUDE</span>
+                <span class="academy-main">BHAWANI ACADEMY DHALIARA</span>
+                <span class="tag-pill">TARGET: SSC | PATWARI | HP POLICE</span>
+            </div>
+            <div class="banner-title-row">
+                <div class="chapter-title">PROFIT &amp; LOSS (लाभ एवं हानि) — MASTER PRACTICE SET (100 QUESTIONS)</div>
+                <div class="chapter-sub">Bilingual Complete Concept Sheet, Shortcut Tricks &amp; Graded Practice Set (Basic to Very Hard)</div>
+            </div>
+        </div>
+
+        <div class="formula-box">
+            <div class="formula-header">
+                <span>⚡ IMPORTANT FORMULAS, SHORTCUT TRICKS &amp; CONCEPT TYPES (महत्वपूर्ण सूत्र एवं ट्रिक्स)</span>
+                <span class="formula-badge">PAGE 1 CONCEPT BOOSTER</span>
+            </div>
+            <table class="formula-table">
+                <tr>
+                    <td><b>1. Basic Profit / Loss %:</b> Profit% = <span class="f-hi">(SP − CP)/CP × 100</span> | Loss% = <span class="f-hi">(CP − SP)/CP × 100</span></td>
+                    <td><b>5. Article Equalization (m CP = n SP):</b> Profit/Loss% = <span class="f-hi">[(m − n) / n] × 100</span></td>
+                </tr>
+                <tr>
+                    <td><b>2. Direct SP &amp; CP:</b> SP = <span class="f-hi">CP × (100 ± P/L)%</span> | CP = <span class="f-hi">[SP × 100] / (100 ± P/L)</span></td>
+                    <td><b>6. Equal SP (±x% Gain &amp; Loss):</b> Always Loss = <span class="f-hi">(x² / 100)%</span> | Equal CP (±x%): <span class="f-hi">No Profit No Loss</span></td>
+                </tr>
+                <tr>
+                    <td><b>3. Marked Price &amp; Discount:</b> Discount% = <span class="f-hi">(D / MP) × 100</span> | Successive: <span class="f-hi">x + y − (xy/100)%</span></td>
+                    <td><b>7. Dishonest Dealer (Faulty Weight):</b> Profit% = <span class="f-hi">[(True Wt − False Wt) / False Wt] × 100</span></td>
+                </tr>
+                <tr>
+                    <td><b>4. CP to MP Golden Ratio:</b> <span class="f-hi">CP / MP = (100 − Discount%) / (100 + Profit%)</span></td>
+                    <td><b>8. SP Difference Trick:</b> <span class="f-hi">CP = (ΔSP × 100) / |%₁ ± %₂|</span> (Same sign: −, Opposite sign: +)</td>
+                </tr>
+            </table>
+        </div>
+        
+            <table class="layout-table">
+                <tr>
+                    <td class="col-td left-col">
+    <div class="section-strip sec-a">SECTION A – BASIC LEVEL (Q1 – Q20) | आधारभूत स्तर</div>
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q1</span>
+            <span class="q-level-tag">LVL-A</span>
+        </div>
+        <div class="q-en">A shopkeeper purchases an article for ₹500 and sells it for ₹600. Find the profit percentage.</div>
+        <div class="q-hi">एक दुकानदार एक वस्तु ₹500 में खरीदता है और ₹600 में बेचता है। लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">10%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">15%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">20%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">25%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q2</span>
+            <span class="q-level-tag">LVL-A</span>
+        </div>
+        <div class="q-en">An article is purchased for ₹800 and sold for ₹720. Find the loss percentage.</div>
+        <div class="q-hi">एक वस्तु ₹800 में खरीदकर ₹720 में बेची जाती है। हानि प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">5%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">10%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">12%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">15%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q3</span>
+            <span class="q-level-tag">LVL-A</span>
+        </div>
+        <div class="q-en">An article is sold for ₹750 at a profit of 25%. Find its cost price.</div>
+        <div class="q-hi">एक वस्तु को 25% लाभ पर ₹750 में बेचा जाता है। क्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹550</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹600</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹625</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹650</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q4</span>
+            <span class="q-level-tag">LVL-A</span>
+        </div>
+        <div class="q-en">An article is sold for ₹540 at a loss of 10%. Find its cost price.</div>
+        <div class="q-hi">एक वस्तु को 10% हानि पर ₹540 में बेचा जाता है। क्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹580</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹600</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹620</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹650</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q5</span>
+            <span class="q-level-tag">LVL-A</span>
+        </div>
+        <div class="q-en">Find the selling price of an article costing ₹1200 at a profit of 15%.</div>
+        <div class="q-hi">₹1200 की वस्तु को 15% लाभ पर बेचने का विक्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹1320</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹1360</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹1380</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹1400</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q6</span>
+            <span class="q-level-tag">LVL-A</span>
+        </div>
+        <div class="q-en">Find the selling price of an article costing ₹2000 at a loss of 12%.</div>
+        <div class="q-hi">₹2000 की वस्तु को 12% हानि पर बेचने का विक्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹1720</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹1760</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹1800</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹1840</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q7</span>
+            <span class="q-level-tag">LVL-A</span>
+        </div>
+        <div class="q-en">A shopkeeper marks an article at ₹1000 and allows a discount of 20%. Find the selling price.</div>
+        <div class="q-hi">एक दुकानदार ₹1000 अंकित मूल्य वाली वस्तु पर 20% छूट देता है। विक्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹750</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹780</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹800</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹850</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q8</span>
+            <span class="q-level-tag">LVL-A</span>
+        </div>
+        <div class="q-en">The marked price of an article is ₹1500 and its selling price is ₹1200. Find the discount percentage.</div>
+        <div class="q-hi">एक वस्तु का अंकित मूल्य ₹1500 तथा विक्रय मूल्य ₹1200 है। छूट प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">15%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">18%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">20%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">25%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q9</span>
+            <span class="q-level-tag">LVL-A</span>
+        </div>
+        <div class="q-en">An article costing ₹400 is sold at a profit of 10%. Find the profit.</div>
+        <div class="q-hi">₹400 की वस्तु को 10% लाभ पर बेचा जाता है। लाभ ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹30</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹40</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹50</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹60</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q10</span>
+            <span class="q-level-tag">LVL-A</span>
+        </div>
+        <div class="q-en">An article is sold for ₹900 at a profit of ₹150. Find its cost price.</div>
+        <div class="q-hi">एक वस्तु ₹150 के लाभ पर ₹900 में बेची जाती है। क्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹700</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹750</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹800</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹850</span></div></div>
+    </div>
+    </td>
+                    <td class="col-td right-col">
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q11</span>
+            <span class="q-level-tag">LVL-A</span>
+        </div>
+        <div class="q-en">An article costing ₹600 is sold at a loss of 15%. Find the selling price.</div>
+        <div class="q-hi">₹600 की वस्तु को 15% हानि पर बेचा जाता है। विक्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹490</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹500</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹510</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹520</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q12</span>
+            <span class="q-level-tag">LVL-A</span>
+        </div>
+        <div class="q-en">A man sells an article for ₹960 and gains 20%. Find the cost price.</div>
+        <div class="q-hi">एक व्यक्ति वस्तु को ₹960 में बेचकर 20% लाभ कमाता है। क्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹760</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹800</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹820</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹850</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q13</span>
+            <span class="q-level-tag">LVL-A</span>
+        </div>
+        <div class="q-en">A shopkeeper allows a discount of 10% on an article marked at ₹2000. Find the discount amount.</div>
+        <div class="q-hi">₹2000 अंकित मूल्य वाली वस्तु पर 10% छूट दी जाती है। छूट की राशि ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹100</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹150</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹200</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹250</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q14</span>
+            <span class="q-level-tag">LVL-A</span>
+        </div>
+        <div class="q-en">A person buys 10 pens for ₹100 and sells each pen for ₹12. Find his profit percentage.</div>
+        <div class="q-hi">एक व्यक्ति ₹100 में 10 पेन खरीदता है तथा प्रत्येक पेन ₹12 में बेचता है। लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">10%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">15%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">20%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">25%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q15</span>
+            <span class="q-level-tag">LVL-A</span>
+        </div>
+        <div class="q-en">A shopkeeper sells an article at 5% loss. If its cost price is ₹800, find the loss.</div>
+        <div class="q-hi">एक दुकानदार ₹800 की वस्तु को 5% हानि पर बेचता है। हानि ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹30</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹40</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹50</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹60</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q16</span>
+            <span class="q-level-tag">LVL-A</span>
+        </div>
+        <div class="q-en">An article is sold for ₹1320 at a profit of 10%. Find its cost price.</div>
+        <div class="q-hi">एक वस्तु को 10% लाभ पर ₹1320 में बेचा जाता है। क्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹1100</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹1150</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹1200</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹1250</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q17</span>
+            <span class="q-level-tag">LVL-A</span>
+        </div>
+        <div class="q-en">A shopkeeper allows two successive discounts of 10% and 20%. Find the equivalent discount.</div>
+        <div class="q-hi">एक दुकानदार क्रमशः 10% और 20% की दो छूट देता है। समतुल्य छूट ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">25%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">28%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">30%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">32%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q18</span>
+            <span class="q-level-tag">LVL-A</span>
+        </div>
+        <div class="q-en">A man buys an article for ₹1500 and sells it for ₹1800. Find the profit percentage.</div>
+        <div class="q-hi">एक व्यक्ति ₹1500 में वस्तु खरीदकर ₹1800 में बेचता है। लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">15%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">18%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">20%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">25%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q19</span>
+            <span class="q-level-tag">LVL-A</span>
+        </div>
+        <div class="q-en">A person sells an article for ₹680 at a loss of 15%. Find its cost price.</div>
+        <div class="q-hi">एक व्यक्ति वस्तु को 15% हानि पर ₹680 में बेचता है। क्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹750</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹780</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹800</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹850</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q20</span>
+            <span class="q-level-tag">LVL-A</span>
+        </div>
+        <div class="q-en">A shopkeeper marks an article 25% above its cost price and gives a discount of 10%. Find his profit percentage.</div>
+        <div class="q-hi">एक दुकानदार वस्तु का अंकित मूल्य क्रय मूल्य से 25% अधिक रखता है तथा 10% छूट देता है। लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">10%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">12.5%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">15%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">20%</span></div></div>
+    </div>
+    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="bottom-content">
+            
+            
+    <div class="page-footer">
+        <span>BHAWANI ACADEMY DHALIARA — Your Success, Our Priority</span>
+        <span>Keep Practicing • Target: SSC | Patwari | HP Police | Agniveer</span>
+        <span>Page 1 of 5</span>
+    </div>
+    
+        </div>
+    </div>
+    
+    <div class="page-wrapper ">
+        <div class="page-frame"></div>
+        <div class="watermark-container">
+            <svg width="520" height="520" viewBox="0 0 520 520">
+                <g transform="rotate(-35 260 260)">
+                    <text x="260" y="245" text-anchor="middle" font-family="sans-serif" font-size="34" font-weight="900" fill="rgba(30, 58, 138, 0.045)" letter-spacing="4">BHAWANI ACADEMY</text>
+                    <text x="260" y="285" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="800" fill="rgba(30, 58, 138, 0.04)" letter-spacing="6">DHALIARA</text>
+                </g>
+            </svg>
+        </div>
+
+        <div class="top-content">
+            
+        <div class="mini-header">
+            <span class="mini-brand">BHAWANI ACADEMY DHALIARA</span>
+            <span class="mini-mid">PROFIT &amp; LOSS (लाभ एवं हानि) — MASTER SET (Q21 – Q40)</span>
+            <span class="mini-right">SSC | PATWARI | HP POLICE</span>
+        </div>
+        
+            <table class="layout-table">
+                <tr>
+                    <td class="col-td left-col">
+    <div class="section-strip sec-b">SECTION B – MODERATE TO HARD LEVEL (Q21 – Q80) | मध्यम से कठिन स्तर</div>
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q21</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader sells an article at 15% profit. If he had sold it for ₹60 more, his profit would have been 25%. Find the cost price.</div>
+        <div class="q-hi">एक व्यापारी वस्तु को 15% लाभ पर बेचता है। यदि वह इसे ₹60 अधिक में बेचता, तो लाभ 25% होता। क्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹500</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹600</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹700</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹800</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q22</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A man sells an article at 12% loss. If he had sold it for ₹144 more, he would have gained 6%. Find the cost price.</div>
+        <div class="q-hi">एक व्यक्ति वस्तु को 12% हानि पर बेचता है। यदि वह इसे ₹144 अधिक में बेचता, तो उसे 6% लाभ होता। क्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹600</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹700</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹800</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹900</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q23</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A shopkeeper marks an article 40% above CP and gives a discount of 15%. Find his profit percentage.</div>
+        <div class="q-hi">एक दुकानदार वस्तु का अंकित मूल्य क्रय मूल्य से 40% अधिक रखता है और 15% छूट देता है। लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">17%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">19%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">21%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">25%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q24</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader marks his goods 60% above cost price and allows a discount of 25%. Find his profit percentage.</div>
+        <div class="q-hi">एक व्यापारी वस्तु का अंकित मूल्य क्रय मूल्य से 60% अधिक रखता है तथा 25% छूट देता है। लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">15%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">20%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">25%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">30%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q25</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A shopkeeper gives a discount of 20% and still earns 20% profit. If CP is ₹800, find the marked price.</div>
+        <div class="q-hi">एक दुकानदार 20% छूट देने के बाद भी 20% लाभ कमाता है। यदि क्रय मूल्य ₹800 है, तो अंकित मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹1000</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹1100</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹1200</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹1250</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q26</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader sells two articles for ₹1200 each. On one he gains 20% and on the other he loses 20%. Find the overall loss percentage.</div>
+        <div class="q-hi">एक व्यापारी दो वस्तुएँ प्रत्येक ₹1200 में बेचता है। एक पर 20% लाभ तथा दूसरी पर 20% हानि होती है। कुल हानि प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">2%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">4%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">5%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">No profit no loss</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q27</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A man buys 20 articles for ₹400 and sells 16 articles for ₹400. Find his profit percentage.</div>
+        <div class="q-hi">एक व्यक्ति ₹400 में 20 वस्तुएँ खरीदता है और ₹400 में 16 वस्तुएँ बेचता है। लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">20%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">25%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">30%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">35%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q28</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A dishonest dealer uses a 900 g weight instead of 1 kg and sells goods at the cost price. Find his profit percentage.</div>
+        <div class="q-hi">एक बेईमान दुकानदार 1 किलोग्राम के स्थान पर 900 ग्राम का बाट प्रयोग करता है और वस्तु को क्रय मूल्य पर बेचता है। लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">10%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">11 1/9%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">12.5%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">15%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q29</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader sells an article at 25% profit. If its selling price is increased by ₹100, the profit becomes 45%. Find the cost price.</div>
+        <div class="q-hi">एक व्यापारी वस्तु को 25% लाभ पर बेचता है। यदि विक्रय मूल्य ₹100 बढ़ा दिया जाए, तो लाभ 45% हो जाता है। क्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹400</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹450</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹500</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹600</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q30</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A shopkeeper marks an article 50% above CP and gives successive discounts of 20% and 10%. Find his profit percentage.</div>
+        <div class="q-hi">एक दुकानदार वस्तु का अंकित मूल्य क्रय मूल्य से 50% अधिक रखता है और क्रमशः 20% तथा 10% छूट देता है। लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">5%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">8%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">10%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">12%</span></div></div>
+    </div>
+    </td>
+                    <td class="col-td right-col">
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q31</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A shopkeeper marks an article 30% above CP and allows a discount of 10%. Find his profit percentage.</div>
+        <div class="q-hi">एक दुकानदार वस्तु का अंकित मूल्य क्रय मूल्य से 30% अधिक रखता है तथा 10% छूट देता है। लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">15%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">17%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">18%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">20%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q32</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader buys 50 articles at ₹40 each. He sells 40 articles at ₹50 each and the remaining at ₹30 each. Find his overall profit percentage.</div>
+        <div class="q-hi">एक व्यापारी 50 वस्तुएँ ₹40 प्रति वस्तु की दर से खरीदता है। वह 40 वस्तुएँ ₹50 प्रति वस्तु तथा शेष ₹30 प्रति वस्तु बेचता है। कुल लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">15%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">20%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">25%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">30%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q33</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader gains 25% by selling an article for ₹1500. At what price should he sell it to gain 40%?</div>
+        <div class="q-hi">एक व्यापारी वस्तु को ₹1500 में बेचकर 25% लाभ कमाता है। 40% लाभ प्राप्त करने के लिए उसे किस मूल्य पर बेचना चाहिए?</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹1600</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹1650</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹1680</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹1750</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q34</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A person sells an article for ₹720 at 10% loss. At what price should he sell it to gain 20%?</div>
+        <div class="q-hi">एक व्यक्ति वस्तु को ₹720 में बेचकर 10% हानि उठाता है। 20% लाभ प्राप्त करने के लिए उसे किस मूल्य पर बेचना चाहिए?</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹900</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹920</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹940</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹960</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q35</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A shopkeeper gives 10% discount on MP and earns 35% profit. If CP is ₹720, find MP.</div>
+        <div class="q-hi">एक दुकानदार 10% छूट देने के बाद 35% लाभ कमाता है। यदि क्रय मूल्य ₹720 है, तो अंकित मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹1000</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹1080</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹1100</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹1150</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q36</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader sells two articles at ₹990 each. On one he gains 10% and on the other he loses 10%. Find the overall loss percentage.</div>
+        <div class="q-hi">एक व्यापारी दो वस्तुएँ ₹990 प्रत्येक की दर से बेचता है। एक पर 10% लाभ और दूसरी पर 10% हानि होती है। कुल हानि प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">1% loss</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">1% profit</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">2% loss</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">No profit no loss</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q37</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A man buys 12 articles for ₹10 and sells 10 articles for ₹12. Find his profit percentage.</div>
+        <div class="q-hi">एक व्यक्ति ₹10 में 12 वस्तुएँ खरीदता है और ₹12 में 10 वस्तुएँ बेचता है। लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">40%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">44%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">46%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">50%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q38</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader sells an article at 8% profit. If he had sold it for ₹60 less, his profit would have been 2%. Find the cost price.</div>
+        <div class="q-hi">एक व्यापारी वस्तु को 8% लाभ पर बेचता है। यदि वह इसे ₹60 कम में बेचता, तो लाभ 2% होता। क्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹800</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹900</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹1000</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹1200</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q39</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A man sells an article at 10% loss. If he had sold it for ₹120 more, he would have gained 5%. Find the cost price.</div>
+        <div class="q-hi">एक व्यक्ति वस्तु को 10% हानि पर बेचता है। यदि वह इसे ₹120 अधिक में बेचता, तो उसे 5% लाभ होता। क्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹600</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹700</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹800</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹900</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q40</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader buys 100 kg of rice at ₹40 per kg. He sells 80 kg at ₹50 per kg and the remaining at ₹30 per kg. Find the overall profit percentage.</div>
+        <div class="q-hi">एक व्यापारी ₹40 प्रति किलोग्राम की दर से 100 किलोग्राम चावल खरीदता है। वह 80 किलोग्राम ₹50 प्रति किलोग्राम तथा शेष ₹30 प्रति किलोग्राम बेचता है। कुल लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">15%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">20%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">25%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">30%</span></div></div>
+    </div>
+    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="bottom-content">
+            
+            
+    <div class="page-footer">
+        <span>BHAWANI ACADEMY DHALIARA — Your Success, Our Priority</span>
+        <span>Keep Practicing • Target: SSC | Patwari | HP Police | Agniveer</span>
+        <span>Page 2 of 5</span>
+    </div>
+    
+        </div>
+    </div>
+    
+    <div class="page-wrapper ">
+        <div class="page-frame"></div>
+        <div class="watermark-container">
+            <svg width="520" height="520" viewBox="0 0 520 520">
+                <g transform="rotate(-35 260 260)">
+                    <text x="260" y="245" text-anchor="middle" font-family="sans-serif" font-size="34" font-weight="900" fill="rgba(30, 58, 138, 0.045)" letter-spacing="4">BHAWANI ACADEMY</text>
+                    <text x="260" y="285" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="800" fill="rgba(30, 58, 138, 0.04)" letter-spacing="6">DHALIARA</text>
+                </g>
+            </svg>
+        </div>
+
+        <div class="top-content">
+            
+        <div class="mini-header">
+            <span class="mini-brand">BHAWANI ACADEMY DHALIARA</span>
+            <span class="mini-mid">PROFIT &amp; LOSS (लाभ एवं हानि) — MASTER SET (Q41 – Q60)</span>
+            <span class="mini-right">SSC | PATWARI | HP POLICE</span>
+        </div>
+        
+            <table class="layout-table">
+                <tr>
+                    <td class="col-td left-col">
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q41</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader buys 100 articles for ₹8000. He sells 80 articles at 25% profit. At what profit percentage should he sell the remaining 20 articles to earn 30% overall profit?</div>
+        <div class="q-hi">एक व्यापारी ₹8000 में 100 वस्तुएँ खरीदता है। वह 80 वस्तुएँ 25% लाभ पर बेचता है। कुल 30% लाभ प्राप्त करने के लिए शेष 20 वस्तुएँ कितने प्रतिशत लाभ पर बेचनी चाहिए?</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">40%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">45%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">50%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">55%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q42</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader sells an article at 20% profit. If both CP and SP are reduced by ₹100, his profit becomes 25%. Find the original CP.</div>
+        <div class="q-hi">एक व्यापारी वस्तु को 20% लाभ पर बेचता है। यदि क्रय मूल्य तथा विक्रय मूल्य दोनों ₹100 कम कर दिए जाएँ, तो लाभ 25% हो जाता है। मूल क्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹400</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹500</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹600</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹800</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q43</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A shopkeeper sells an article at 10% profit after giving 20% discount. Find the percentage by which MP exceeds CP.</div>
+        <div class="q-hi">एक दुकानदार 20% छूट देने के बाद 10% लाभ कमाता है। अंकित मूल्य क्रय मूल्य से कितने प्रतिशत अधिक है?</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">30%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">35%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">37.5%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">40%</span></div></div>
+    </div>
+        
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q44</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader allows a discount of 25% and earns 20% profit. If MP is ₹1500, find CP.</div>
+        <div class="q-hi">एक व्यापारी 25% छूट देने के बाद 20% लाभ कमाता है। यदि अंकित मूल्य ₹1500 है, तो क्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹900</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹937.50</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹950</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹1000</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q45</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader gains 20% on the first article and loses 20% on the second. If their cost prices are equal, find the overall result.</div>
+        <div class="q-hi">एक व्यापारी पहली वस्तु पर 20% लाभ तथा दूसरी पर 20% हानि उठाता है। यदि दोनों के क्रय मूल्य समान हैं, तो कुल परिणाम ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">2% loss</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">4% loss</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">No profit no loss</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">4% profit</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q46</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader buys an article at 20% discount on its marked price and sells it at marked price. Find his profit percentage.</div>
+        <div class="q-hi">एक व्यापारी अंकित मूल्य पर 20% छूट से वस्तु खरीदता है और उसे अंकित मूल्य पर बेचता है। लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">20%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">25%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">30%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">35%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q47</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A shopkeeper marks an article 100% above CP and gives a discount of 40%. Find his profit percentage.</div>
+        <div class="q-hi">एक दुकानदार वस्तु का अंकित मूल्य क्रय मूल्य से 100% अधिक रखता है और 40% छूट देता है। लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">15%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">20%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">25%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">30%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q48</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader buys an article for ₹2400. He marks it 50% above CP and allows successive discounts of 20% and 10%. Find his profit.</div>
+        <div class="q-hi">एक व्यापारी ₹2400 में वस्तु खरीदता है। वह अंकित मूल्य क्रय मूल्य से 50% अधिक रखकर क्रमशः 20% तथा 10% छूट देता है। लाभ ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹150</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹192</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹240</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹300</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q49</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader sells 60% of his goods at 20% profit and the remaining at 10% loss. Find his overall profit percentage.</div>
+        <div class="q-hi">एक व्यापारी अपने माल का 60% भाग 20% लाभ तथा शेष 10% हानि पर बेचता है। कुल लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">6%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">8%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">10%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">12%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q50</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A shopkeeper sells an article at 12% profit. If its cost price increases by 20% while the selling price remains unchanged, find the new profit or loss percentage.</div>
+        <div class="q-hi">एक दुकानदार वस्तु को 12% लाभ पर बेचता है। यदि क्रय मूल्य 20% बढ़ जाए और विक्रय मूल्य समान रहे, तो नया लाभ या हानि प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">5% loss</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">6 2/3% loss</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">8% loss</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">10% loss</span></div></div>
+    </div>
+    </td>
+                    <td class="col-td right-col">
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q51</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader sells two articles at the same selling price. On one he gains 25% and on the other he loses 25%. Find his overall loss percentage.</div>
+        <div class="q-hi">एक व्यापारी दो वस्तुएँ समान विक्रय मूल्य पर बेचता है। एक पर 25% लाभ तथा दूसरी पर 25% हानि होती है। कुल हानि प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">5%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">6.25%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">8%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">10%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q52</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A shopkeeper marks an article 75% above CP. What discount should he allow to earn 40% profit?</div>
+        <div class="q-hi">एक दुकानदार वस्तु का अंकित मूल्य क्रय मूल्य से 75% अधिक रखता है। 40% लाभ प्राप्त करने के लिए कितनी छूट देनी चाहिए?</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">15%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">18%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">20%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">25%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q53</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader sells an article at 15% profit. If he sells it for ₹90 more, his profit becomes 30%. Find the CP.</div>
+        <div class="q-hi">एक व्यापारी वस्तु को 15% लाभ पर बेचता है। यदि वह इसे ₹90 अधिक में बेचता, तो लाभ 30% हो जाता। क्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹500</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹600</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹700</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹800</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q54</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader sells 75% of his goods at 20% profit and the remaining at 10% loss. Find the overall profit percentage.</div>
+        <div class="q-hi">एक व्यापारी अपने माल का 75% भाग 20% लाभ तथा शेष 10% हानि पर बेचता है। कुल लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">10%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">12.5%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">15%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">17.5%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q55</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A person sells an article at 25% profit. If the CP decreases by 20% and SP remains unchanged, find the new profit percentage.</div>
+        <div class="q-hi">एक व्यक्ति वस्तु को 25% लाभ पर बेचता है। यदि क्रय मूल्य 20% कम हो जाए और विक्रय मूल्य समान रहे, तो नया लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">50%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">56.25%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">60%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">62.5%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q56</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A person sells an article at 16% profit. If he had sold it for ₹60 less, his profit would have been 10%. Find the CP.</div>
+        <div class="q-hi">एक व्यक्ति वस्तु को 16% लाभ पर बेचता है। यदि वह इसे ₹60 कम में बेचता, तो लाभ 10% होता। क्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹800</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹900</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹1000</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹1200</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q57</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader gives two successive discounts of 15% and 10%. Find the equivalent discount.</div>
+        <div class="q-hi">एक व्यापारी क्रमशः 15% तथा 10% की दो छूट देता है। समतुल्य छूट ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">23%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">23.5%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">24%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">25%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q58</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader buys an article at 25% discount on MP and sells it at 20% discount on the same MP. Find his profit percentage.</div>
+        <div class="q-hi">एक व्यापारी अंकित मूल्य पर 25% छूट से वस्तु खरीदता है तथा उसी अंकित मूल्य पर 20% छूट देकर बेचता है। लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">5%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">6 2/3%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">8%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">10%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q59</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader sells an article at 20% profit. If he had purchased it for 10% less and sold it for ₹30 less, his profit would have been 25%. Find the original CP.</div>
+        <div class="q-hi">एक व्यापारी वस्तु को 20% लाभ पर बेचता है। यदि वह इसे 10% कम में खरीदता और ₹30 कम में बेचता, तो लाभ 25% होता। मूल क्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹300</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹400</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹500</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹600</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q60</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader sells an article for ₹1500 after allowing a discount of 25%. If he earns 20% profit, find the CP.</div>
+        <div class="q-hi">एक व्यापारी 25% छूट देने के बाद वस्तु को ₹1500 में बेचता है। यदि उसे 20% लाभ होता है, तो क्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹1200</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹1250</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹1300</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹1350</span></div></div>
+    </div>
+    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="bottom-content">
+            
+            
+    <div class="page-footer">
+        <span>BHAWANI ACADEMY DHALIARA — Your Success, Our Priority</span>
+        <span>Keep Practicing • Target: SSC | Patwari | HP Police | Agniveer</span>
+        <span>Page 3 of 5</span>
+    </div>
+    
+        </div>
+    </div>
+    
+    <div class="page-wrapper ">
+        <div class="page-frame"></div>
+        <div class="watermark-container">
+            <svg width="520" height="520" viewBox="0 0 520 520">
+                <g transform="rotate(-35 260 260)">
+                    <text x="260" y="245" text-anchor="middle" font-family="sans-serif" font-size="34" font-weight="900" fill="rgba(30, 58, 138, 0.045)" letter-spacing="4">BHAWANI ACADEMY</text>
+                    <text x="260" y="285" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="800" fill="rgba(30, 58, 138, 0.04)" letter-spacing="6">DHALIARA</text>
+                </g>
+            </svg>
+        </div>
+
+        <div class="top-content">
+            
+        <div class="mini-header">
+            <span class="mini-brand">BHAWANI ACADEMY DHALIARA</span>
+            <span class="mini-mid">PROFIT &amp; LOSS (लाभ एवं हानि) — MASTER SET (Q61 – Q80)</span>
+            <span class="mini-right">SSC | PATWARI | HP POLICE</span>
+        </div>
+        
+            <table class="layout-table">
+                <tr>
+                    <td class="col-td left-col">
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q61</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A shopkeeper sells 3/5 of his goods at 20% profit and the remaining at 10% loss. Find his overall profit percentage.</div>
+        <div class="q-hi">एक दुकानदार अपने माल का 3/5 भाग 20% लाभ तथा शेष 10% हानि पर बेचता है। कुल लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">6%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">8%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">10%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">12%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q62</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader marks an article 100% above CP and gives a discount of 40%. Find his profit percentage.</div>
+        <div class="q-hi">एक व्यापारी वस्तु का अंकित मूल्य क्रय मूल्य से 100% अधिक रखता है और 40% छूट देता है। लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">15%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">20%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">25%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">30%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q63</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader buys 5 articles for ₹4 and sells 4 articles for ₹5. Find his profit percentage.</div>
+        <div class="q-hi">एक व्यापारी ₹4 में 5 वस्तुएँ खरीदता है और ₹5 में 4 वस्तुएँ बेचता है। लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">50%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">55.25%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">56.25%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">60%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q64</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader sells 40% of his goods at 25% profit and the remaining at 10% loss. Find the overall profit percentage.</div>
+        <div class="q-hi">एक व्यापारी अपने माल का 40% भाग 25% लाभ तथा शेष 10% हानि पर बेचता है। कुल लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">2%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">4%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">6%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">8%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q65</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader sells an article at 10% profit. If the selling price is increased by ₹150, the profit becomes 25%. Find the CP.</div>
+        <div class="q-hi">एक व्यापारी वस्तु को 10% लाभ पर बेचता है। यदि विक्रय मूल्य ₹150 बढ़ा दिया जाए, तो लाभ 25% हो जाता है। क्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹800</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹900</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹1000</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹1200</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q66</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader marks an article 80% above CP. What discount should he allow to earn 20% profit?</div>
+        <div class="q-hi">एक व्यापारी वस्तु का अंकित मूल्य क्रय मूल्य से 80% अधिक रखता है। 20% लाभ प्राप्त करने के लिए कितनी छूट देनी चाहिए?</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">25%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">30%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">33 1/3%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">35%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q67</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A dishonest dealer uses 900 g instead of 1 kg and sells goods at 10% below the cost price per kg. Find his actual profit or loss percentage.</div>
+        <div class="q-hi">एक बेईमान व्यापारी 1 किलोग्राम के स्थान पर 900 ग्राम देता है तथा प्रति किलोग्राम क्रय मूल्य से 10% कम कीमत लेता है। वास्तविक लाभ या हानि प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">10% profit</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">11 1/9% profit</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">10% loss</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">No profit no loss</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q68</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader sells an article at 20% profit. If CP increases by 20% and SP increases by 10%, find the new profit percentage.</div>
+        <div class="q-hi">एक व्यापारी वस्तु को 20% लाभ पर बेचता है। यदि क्रय मूल्य में 20% तथा विक्रय मूल्य में 10% की वृद्धि हो जाए, तो नया लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">8%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">10%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">12%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">15%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q69</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader sells an article at 10% profit. If he sells it for ₹90 more, his profit becomes 25%. Find the CP.</div>
+        <div class="q-hi">एक व्यापारी वस्तु को 10% लाभ पर बेचता है। यदि वह इसे ₹90 अधिक में बेचे, तो लाभ 25% हो जाता है। क्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹500</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹600</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹700</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹800</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q70</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader buys 100 kg of rice at ₹40 per kg. He sells 80 kg at ₹50 per kg and the remaining at ₹30 per kg. Find his profit percentage.</div>
+        <div class="q-hi">एक व्यापारी ₹40 प्रति किलोग्राम की दर से 100 किलोग्राम चावल खरीदता है। वह 80 किलोग्राम ₹50 प्रति किलोग्राम तथा शेष ₹30 प्रति किलोग्राम बेचता है। लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">15%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">20%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">25%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">30%</span></div></div>
+    </div>
+    </td>
+                    <td class="col-td right-col">
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q71</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader sells an article at 20% profit. If he had purchased it for 25% less and sold it for ₹45 less, he would have gained 50%. Find the original CP.</div>
+        <div class="q-hi">एक व्यापारी वस्तु को 20% लाभ पर बेचता है। यदि वह इसे 25% कम में खरीदता और ₹45 कम में बेचता, तो उसे 50% लाभ होता। मूल क्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹400</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹500</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹600</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹800</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q72</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader marks an article 50% above CP, gives a discount of 10% and uses a weight of 800 g instead of 1 kg. Find his actual profit percentage.</div>
+        <div class="q-hi">एक व्यापारी वस्तु का अंकित मूल्य क्रय मूल्य से 50% अधिक रखता है। वह 10% छूट देता है तथा 1 किलोग्राम के स्थान पर 800 ग्राम देता है। वास्तविक लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">60%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">65%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">68.75%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">70%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q73</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader allows 20% discount on MP and still earns 25% profit. If CP is ₹1000, find MP.</div>
+        <div class="q-hi">एक व्यापारी अंकित मूल्य पर 20% छूट देने के बाद भी 25% लाभ कमाता है। यदि क्रय मूल्य ₹1000 है, तो अंकित मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹1400</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹1500</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹1562.50</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹1600</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q74</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader buys an article for ₹1600 and spends ₹200 on repairs. He marks it 50% above total cost and gives 20% discount. Find the profit percentage.</div>
+        <div class="q-hi">एक व्यापारी ₹1600 में वस्तु खरीदता है तथा मरम्मत पर ₹200 खर्च करता है। वह कुल लागत से 50% अधिक अंकित मूल्य रखकर 20% छूट देता है। लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">15%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">20%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">25%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">30%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q75</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader sells two articles at ₹2400 each. On the first he gains 20% and on the second he loses 20%. Find the total loss.</div>
+        <div class="q-hi">एक व्यापारी दो वस्तुएँ ₹2400 प्रत्येक की दर से बेचता है। पहली पर 20% लाभ तथा दूसरी पर 20% हानि होती है। कुल हानि ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹160</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹180</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹200</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹240</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q76</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A shopkeeper marks an article 75% above CP. What discount should he give to earn 40% profit?</div>
+        <div class="q-hi">एक दुकानदार वस्तु का अंकित मूल्य क्रय मूल्य से 75% अधिक रखता है। 40% लाभ प्राप्त करने के लिए कितनी छूट देनी चाहिए?</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">15%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">18%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">20%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">25%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q77</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader sells 75% of his stock at 20% profit and the remaining at 10% loss. Find his overall profit percentage.</div>
+        <div class="q-hi">एक व्यापारी अपने स्टॉक का 75% भाग 20% लाभ तथा शेष 10% हानि पर बेचता है। कुल लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">10%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">12.5%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">15%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">17.5%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q78</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A person sells an article at 25% profit. If the CP decreases by 20% and SP remains unchanged, find the new profit percentage.</div>
+        <div class="q-hi">एक व्यक्ति वस्तु को 25% लाभ पर बेचता है। यदि क्रय मूल्य 20% कम हो जाए तथा विक्रय मूल्य समान रहे, तो नया लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">50%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">56.25%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">60%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">62.5%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q79</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader allows a discount of 10% on MP and gains 35%. If CP is ₹1800, find MP.</div>
+        <div class="q-hi">एक व्यापारी अंकित मूल्य पर 10% छूट देकर 35% लाभ कमाता है। यदि क्रय मूल्य ₹1800 है, तो अंकित मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹2600</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹2700</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹2800</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹2900</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q80</span>
+            <span class="q-level-tag">LVL-B</span>
+        </div>
+        <div class="q-en">A trader buys 100 articles for ₹10,000. He sells 60 articles at 20% profit and 20 articles at 10% loss. At what profit percentage should he sell the remaining 20 articles to earn 15% overall profit?</div>
+        <div class="q-hi">एक व्यापारी ₹10,000 में 100 वस्तुएँ खरीदता है। वह 60 वस्तुएँ 20% लाभ तथा 20 वस्तुएँ 10% हानि पर बेचता है। कुल 15% लाभ प्राप्त करने के लिए शेष 20 वस्तुएँ कितने प्रतिशत लाभ पर बेचनी चाहिए?</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">20%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">25%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">30%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">35%</span></div></div>
+    </div>
+    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="bottom-content">
+            
+            
+    <div class="page-footer">
+        <span>BHAWANI ACADEMY DHALIARA — Your Success, Our Priority</span>
+        <span>Keep Practicing • Target: SSC | Patwari | HP Police | Agniveer</span>
+        <span>Page 4 of 5</span>
+    </div>
+    
+        </div>
+    </div>
+    
+    <div class="page-wrapper last-page">
+        <div class="page-frame"></div>
+        <div class="watermark-container">
+            <svg width="520" height="520" viewBox="0 0 520 520">
+                <g transform="rotate(-35 260 260)">
+                    <text x="260" y="245" text-anchor="middle" font-family="sans-serif" font-size="34" font-weight="900" fill="rgba(30, 58, 138, 0.045)" letter-spacing="4">BHAWANI ACADEMY</text>
+                    <text x="260" y="285" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="800" fill="rgba(30, 58, 138, 0.04)" letter-spacing="6">DHALIARA</text>
+                </g>
+            </svg>
+        </div>
+
+        <div class="top-content">
+            
+        <div class="mini-header">
+            <span class="mini-brand">BHAWANI ACADEMY DHALIARA</span>
+            <span class="mini-mid">PROFIT &amp; LOSS (लाभ एवं हानि) — MASTER SET (Q81 – Q100)</span>
+            <span class="mini-right">SSC | PATWARI | HP POLICE</span>
+        </div>
+        
+            <table class="layout-table">
+                <tr>
+                    <td class="col-td left-col">
+    <div class="section-strip sec-c">SECTION C – VERY VERY HARD LEVEL (Q81 – Q100) | अति कठिन स्तर (EXAM BOOSTER)</div>
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q81</span>
+            <span class="q-level-tag">LVL-C</span>
+        </div>
+        <div class="q-en">A trader marks an article 80% above its cost price. He allows successive discounts of 20% and 15%. If his profit is ₹1120, find the cost price.</div>
+        <div class="q-hi">एक व्यापारी वस्तु का अंकित मूल्य क्रय मूल्य से 80% अधिक रखता है। वह क्रमशः 20% तथा 15% की दो छूट देता है। यदि उसका लाभ ₹1120 है, तो क्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹4000</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹4500</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹5000</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹6000</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q82</span>
+            <span class="q-level-tag">LVL-C</span>
+        </div>
+        <div class="q-en">A dishonest dealer receives 1 kg of goods while paying for only 800 g. While selling, he gives only 900 g but charges 10% below the normal cost price per kg. Find his actual profit percentage.</div>
+        <div class="q-hi">एक बेईमान व्यापारी खरीदते समय 800 ग्राम का मूल्य देकर 1 किलोग्राम माल प्राप्त करता है। बेचते समय वह 900 ग्राम माल देता है लेकिन सामान्य क्रय मूल्य से 10% कम कीमत लेता है। वास्तविक लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">20%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">25%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">30%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">35%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q83</span>
+            <span class="q-level-tag">LVL-C</span>
+        </div>
+        <div class="q-en">A trader sells an article at 20% profit. If he had bought it for 10% less and sold it for ₹30 less, his profit would have been 25%. Find the original CP.</div>
+        <div class="q-hi">एक व्यापारी वस्तु को 20% लाभ पर बेचता है। यदि वह इसे 10% कम में खरीदता और ₹30 कम में बेचता, तो लाभ 25% होता। मूल क्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹300</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹400</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹500</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹600</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q84</span>
+            <span class="q-level-tag">LVL-C</span>
+        </div>
+        <div class="q-en">A trader marks an article 100% above CP and gives two successive discounts of 20% and 25%. If his profit is ₹200, find the CP.</div>
+        <div class="q-hi">एक व्यापारी वस्तु का अंकित मूल्य क्रय मूल्य से 100% अधिक रखता है तथा क्रमशः 20% और 25% छूट देता है। यदि उसका लाभ ₹200 है, तो क्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹800</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹900</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹1000</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹1200</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q85</span>
+            <span class="q-level-tag">LVL-C</span>
+        </div>
+        <div class="q-en">A person sells two articles at the same selling price. On the first he gains 40% and on the second he loses 20%. Find the overall profit percentage.</div>
+        <div class="q-hi">एक व्यक्ति दो वस्तुएँ समान विक्रय मूल्य पर बेचता है। पहली पर 40% लाभ तथा दूसरी पर 20% हानि होती है। कुल लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">1.82% profit</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">2% profit</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">2.5% loss</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">4% profit</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q86</span>
+            <span class="q-level-tag">LVL-C</span>
+        </div>
+        <div class="q-en">A trader buys 100 kg of rice at ₹50 per kg. He sells 80 kg at 25% profit and the remaining at 10% loss. Find his overall profit percentage.</div>
+        <div class="q-hi">एक व्यापारी ₹50 प्रति किलोग्राम की दर से 100 किलोग्राम चावल खरीदता है। वह 80 किलोग्राम चावल 25% लाभ तथा शेष 10% हानि पर बेचता है। कुल लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">15%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">18%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">20%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">22%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q87</span>
+            <span class="q-level-tag">LVL-C</span>
+        </div>
+        <div class="q-en">A shopkeeper marks an article 60% above CP. He gives a discount of 20% and uses a weight of 900 g instead of 1 kg. Find his actual profit percentage.</div>
+        <div class="q-hi">एक दुकानदार वस्तु का अंकित मूल्य क्रय मूल्य से 60% अधिक रखता है। वह 20% छूट देता है तथा 1 किलोग्राम के स्थान पर 900 ग्राम देता है। वास्तविक लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">35%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">40%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">42.22%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">45%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q88</span>
+            <span class="q-level-tag">LVL-C</span>
+        </div>
+        <div class="q-en">A trader sells an article at 25% profit. If both CP and SP are increased by ₹200, the profit percentage becomes 20%. Find the original CP.</div>
+        <div class="q-hi">एक व्यापारी वस्तु को 25% लाभ पर बेचता है। यदि क्रय मूल्य तथा विक्रय मूल्य दोनों में ₹200 की वृद्धि कर दी जाए, तो लाभ प्रतिशत 20% हो जाता है। मूल क्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹600</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹800</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹1000</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹1200</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q89</span>
+            <span class="q-level-tag">LVL-C</span>
+        </div>
+        <div class="q-en">A trader marks an article at ₹1050. He allows a discount of 20% and earns 5% profit. If he allows a discount of 30%, find his loss.</div>
+        <div class="q-hi">एक व्यापारी वस्तु का अंकित मूल्य ₹1050 रखता है। वह 20% छूट देकर 5% लाभ कमाता है। यदि वह 30% छूट देता है, तो उसकी हानि ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹50</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹60</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹65</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹75</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q90</span>
+            <span class="q-level-tag">LVL-C</span>
+        </div>
+        <div class="q-en">A trader sells 40% of his goods at 20% profit, 30% at 10% profit and the remaining at 15% loss. Find the overall profit percentage.</div>
+        <div class="q-hi">एक व्यापारी अपने माल का 40% भाग 20% लाभ, 30% भाग 10% लाभ तथा शेष 15% हानि पर बेचता है। कुल लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">5.5%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">6%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">6.5%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">7%</span></div></div>
+    </div>
+    </td>
+                    <td class="col-td right-col">
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q91</span>
+            <span class="q-level-tag">LVL-C</span>
+        </div>
+        <div class="q-en">A shopkeeper marks an article 50% above CP. He gives a discount of 20% and earns ₹240 profit. Find the marked price.</div>
+        <div class="q-hi">एक दुकानदार वस्तु का अंकित मूल्य क्रय मूल्य से 50% अधिक रखता है। वह 20% छूट देकर ₹240 लाभ कमाता है। अंकित मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹1800</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹2000</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹2250</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹2500</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q92</span>
+            <span class="q-level-tag">LVL-C</span>
+        </div>
+        <div class="q-en">A trader sells an article at 20% loss. If he had sold it for ₹300 more, he would have gained 10%. If he sells it for ₹100 more than the original selling price, find his result.</div>
+        <div class="q-hi">एक व्यापारी वस्तु को 20% हानि पर बेचता है। यदि वह इसे ₹300 अधिक में बेचता, तो उसे 10% लाभ होता। यदि वह मूल विक्रय मूल्य से ₹100 अधिक में बेचता, तो परिणाम ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">5% loss</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">10% loss</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">10% profit</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">No profit no loss</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q93</span>
+            <span class="q-level-tag">LVL-C</span>
+        </div>
+        <div class="q-en">A trader buys 80 articles for ₹6400. He sells 60 articles at 25% profit. At what profit percentage should he sell the remaining 20 articles to earn 30% overall profit?</div>
+        <div class="q-hi">एक व्यापारी 80 वस्तुएँ ₹6400 में खरीदता है। वह 60 वस्तुएँ 25% लाभ पर बेचता है। कुल 30% लाभ कमाने के लिए शेष 20 वस्तुएँ कितने प्रतिशत लाभ पर बेचनी चाहिए?</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">40%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">45%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">50%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">55%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q94</span>
+            <span class="q-level-tag">LVL-C</span>
+        </div>
+        <div class="q-en">An article is marked 40% above its cost price. After allowing a discount of 10%, the trader earns a profit of ₹260. Find the cost price.</div>
+        <div class="q-hi">एक वस्तु का अंकित मूल्य उसके क्रय मूल्य से 40% अधिक है। 10% की छूट देने के बाद व्यापारी को ₹260 का लाभ होता है। क्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹800</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹900</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹1000</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹1200</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q95</span>
+            <span class="q-level-tag">LVL-C</span>
+        </div>
+        <div class="q-en">The cost price of an article increases by 20% and its selling price decreases by 10%. If originally CP = ₹100 and SP = ₹120, find the new profit or loss percentage.</div>
+        <div class="q-hi">एक वस्तु का क्रय मूल्य 20% बढ़ जाता है तथा विक्रय मूल्य 10% घट जाता है। यदि मूल CP ₹100 और SP ₹120 है, तो नया लाभ या हानि प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">5% loss</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">10% loss</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">5% profit</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">10% profit</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q96</span>
+            <span class="q-level-tag">LVL-C</span>
+        </div>
+        <div class="q-en">A shopkeeper marks an article 50% above its cost price and allows a discount of 10%. He gives only 800 g instead of 1 kg. Find his actual profit percentage.</div>
+        <div class="q-hi">एक दुकानदार किसी वस्तु का अंकित मूल्य क्रय मूल्य से 50% अधिक रखता है और 10% की छूट देता है। वह 1 kg के स्थान पर केवल 800 g देता है। उसका वास्तविक लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">50%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">60%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">65%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">68.75%</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q97</span>
+            <span class="q-level-tag">LVL-C</span>
+        </div>
+        <div class="q-en">A trader earns 30% profit on an article. If he had purchased it for 20% less and sold it for ₹60 less, he would have earned 50% profit. Find the original cost price.</div>
+        <div class="q-hi">एक व्यापारी किसी वस्तु पर 30% लाभ कमाता है। यदि वह उसे 20% कम मूल्य पर खरीदता और ₹60 कम में बेचता, तो उसे 50% लाभ होता। मूल क्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹500</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹600</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹700</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹800</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q98</span>
+            <span class="q-level-tag">LVL-C</span>
+        </div>
+        <div class="q-en">A trader buys an article at 25% discount on its marked price and sells it at 10% discount on the same marked price. If his profit is ₹450, find the marked price.</div>
+        <div class="q-hi">एक व्यापारी किसी वस्तु को उसके अंकित मूल्य पर 25% छूट से खरीदता है और उसी अंकित मूल्य पर 10% छूट देकर बेचता है। यदि उसका लाभ ₹450 है, तो अंकित मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹2500</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹2800</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹3000</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹3500</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q99</span>
+            <span class="q-level-tag">LVL-C</span>
+        </div>
+        <div class="q-en">A trader sells an article at 15% profit. If he had purchased it for 10% less and sold it for ₹40 less, he would have earned 25% profit. Find the original cost price.</div>
+        <div class="q-hi">एक व्यापारी किसी वस्तु को 15% लाभ पर बेचता है। यदि वह उसे 10% कम मूल्य पर खरीदता और ₹40 कम में बेचता, तो उसे 25% लाभ होता। मूल क्रय मूल्य ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">₹1200</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">₹1400</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">₹1600</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">₹1800</span></div></div>
+    </div>
+    
+    
+    <div class="q-card">
+        <div class="q-top">
+            <span class="q-num-pill">Q100</span>
+            <span class="q-level-tag">LVL-C</span>
+        </div>
+        <div class="q-en">A shopkeeper marks an article 100% above its cost price and allows successive discounts of 20% and 10%. He gives only 900 g instead of 1 kg. Find his actual profit percentage.</div>
+        <div class="q-hi">एक दुकानदार किसी वस्तु का अंकित मूल्य क्रय मूल्य से 100% अधिक रखता है और क्रमशः 20% तथा 10% की छूट देता है। वह 1 kg के स्थान पर केवल 900 g देता है। उसका वास्तविक लाभ प्रतिशत ज्ञात कीजिए।</div>
+        <div class="opts-grid"><div class="opt-item"><span class="opt-badge">A</span> <span class="opt-val">50%</span></div><div class="opt-item"><span class="opt-badge">B</span> <span class="opt-val">55%</span></div><div class="opt-item"><span class="opt-badge">C</span> <span class="opt-val">60%</span></div><div class="opt-item"><span class="opt-badge">D</span> <span class="opt-val">65%</span></div></div>
+    </div>
+    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="bottom-content">
+            
+        <div class="grand-ans-container">
+            <div class="grand-ans-header">🏆 OFFICIAL GRAND ANSWER KEY (उत्तरमाला) — Q1 TO Q100</div>
+            <table class="grand-ans-table">
+                <tr><td class="ans-cell"><span class="ans-q">1.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">11.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">21.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">31.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">41.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">51.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">61.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">71.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">81.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">91.</span> <span class="ans-v">A</span></td></tr><tr><td class="ans-cell"><span class="ans-q">2.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">12.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">22.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">32.</span> <span class="ans-v">A</span></td><td class="ans-cell"><span class="ans-q">42.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">52.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">62.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">72.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">82.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">92.</span> <span class="ans-v">B</span></td></tr><tr><td class="ans-cell"><span class="ans-q">3.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">13.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">23.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">33.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">43.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">53.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">63.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">73.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">83.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">93.</span> <span class="ans-v">B</span></td></tr><tr><td class="ans-cell"><span class="ans-q">4.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">14.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">24.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">34.</span> <span class="ans-v">D</span></td><td class="ans-cell"><span class="ans-q">44.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">54.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">64.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">74.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">84.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">94.</span> <span class="ans-v">C</span></td></tr><tr><td class="ans-cell"><span class="ans-q">5.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">15.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">25.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">35.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">45.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">55.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">65.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">75.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">85.</span> <span class="ans-v">A</span></td><td class="ans-cell"><span class="ans-q">95.</span> <span class="ans-v">B</span></td></tr><tr><td class="ans-cell"><span class="ans-q">6.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">16.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">26.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">36.</span> <span class="ans-v">A</span></td><td class="ans-cell"><span class="ans-q">46.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">56.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">66.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">76.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">86.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">96.</span> <span class="ans-v">D</span></td></tr><tr><td class="ans-cell"><span class="ans-q">7.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">17.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">27.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">37.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">47.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">57.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">67.</span> <span class="ans-v">D</span></td><td class="ans-cell"><span class="ans-q">77.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">87.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">97.</span> <span class="ans-v">B</span></td></tr><tr><td class="ans-cell"><span class="ans-q">8.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">18.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">28.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">38.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">48.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">58.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">68.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">78.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">88.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">98.</span> <span class="ans-v">C</span></td></tr><tr><td class="ans-cell"><span class="ans-q">9.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">19.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">29.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">39.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">49.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">59.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">69.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">79.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">89.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">99.</span> <span class="ans-v">C</span></td></tr><tr><td class="ans-cell"><span class="ans-q">10.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">20.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">30.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">40.</span> <span class="ans-v">A</span></td><td class="ans-cell"><span class="ans-q">50.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">60.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">70.</span> <span class="ans-v">A</span></td><td class="ans-cell"><span class="ans-q">80.</span> <span class="ans-v">B</span></td><td class="ans-cell"><span class="ans-q">90.</span> <span class="ans-v">C</span></td><td class="ans-cell"><span class="ans-q">100.</span> <span class="ans-v">C</span></td></tr>
+            </table>
+        </div>
+        
+            
+    <div class="page-footer">
+        <span>BHAWANI ACADEMY DHALIARA — Your Success, Our Priority</span>
+        <span>Keep Practicing • Target: SSC | Patwari | HP Police | Agniveer</span>
+        <span>Page 5 of 5</span>
+    </div>
+    
+        </div>
+    </div>
+    
+</body>
+</html>
