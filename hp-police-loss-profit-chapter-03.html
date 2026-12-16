@@ -436,6 +436,85 @@ body{background:#eaf0f8}
  .q-card{animation:none!important;transform:none!important}
 }
 
+
+/* Final responsive practice + PDF layout refinements */
+@media screen{
+  body{background:linear-gradient(145deg,#eaf6ff 0%,#dceeff 48%,#edf7ff 100%)!important}
+  .page-wrapper{background:transparent!important}
+  .reader-toolbar{position:sticky!important;top:0!important;z-index:10020!important}
+  .pl-toolbar{
+    position:sticky!important;
+    top:74px!important;
+    z-index:10010!important;
+    margin:0 auto 12px!important;
+    border:1px solid rgba(255,255,255,.22)!important;
+    border-radius:0 0 14px 14px!important;
+    box-shadow:0 7px 18px rgba(15,38,76,.2)!important;
+    background:linear-gradient(110deg,#163b68,#23639a)!important
+  }
+  .page-wrapper{background:transparent!important}
+  .formula-box{background:linear-gradient(145deg,#f5fbff,#e6f4ff)!important;border-color:#9bcdf0!important}
+  .q-card{background:linear-gradient(150deg,#ffffff,#f0f8ff)!important;border-color:#c5def2!important}
+  .pl-solution{background:linear-gradient(135deg,#eff8ff,#dcefff)!important;border-color:#a8cfee!important}
+}
+@media screen and (max-width:650px){
+  .reader-toolbar{padding:8px 10px!important;gap:7px!important}
+  .reader-brand{font-size:10px!important;letter-spacing:.45px!important}
+  .reader-sub{font-size:9px!important}
+  .reader-actions{width:100%!important;gap:6px!important}
+  .reader-btn{flex:1!important;min-width:0!important;font-size:10px!important;padding:8px 6px!important}
+  .reader-contact{font-size:10px!important}
+  .pl-toolbar{
+    top:91px!important;
+    margin:0 6px 10px!important;
+    padding:9px!important;
+    border-radius:0 0 11px 11px!important;
+    gap:7px!important
+  }
+  .pl-toolbar>div:first-child{min-width:0!important}
+  .pl-toolbar>div:first-child>b{font-size:14px!important}
+  .pl-actions{width:100%!important}
+  .pl-action{flex:1!important;padding:8px 7px!important;font-size:11px!important}
+}
+@media print{
+  @page{size:A4 portrait;margin:7mm 7mm}
+  html,body{background:#eaf6ff!important;color:#172b45!important}
+  body{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .reader-toolbar,.pl-toolbar{display:none!important}
+  .page-wrapper{
+    width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+    overflow:visible!important;margin:0!important;padding:0!important;
+    box-shadow:none!important;border-radius:0!important;animation:none!important;
+    page-break-after:auto!important;background:transparent!important
+  }
+  .page-frame,.watermark-container{display:block!important}
+  .layout-table{display:block!important;width:100%!important;border-collapse:separate!important}
+  .layout-table tbody{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:5mm!important;width:100%!important
+  }
+  .layout-table tr{display:contents!important}
+  .layout-table .col-td{
+    display:block!important;width:auto!important;vertical-align:top!important;
+    padding:0!important;columns:auto!important;column-count:1!important
+  }
+  .layout-table .right-col{margin:0!important}
+  .section-strip,.q-card,.formula-box,.main-banner,.grand-ans-container{
+    -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important
+  }
+  .q-card{
+    background:#f4faff!important;border-color:#b9d8ef!important;
+    box-shadow:0 1px 0 #d7e9f7!important;animation:none!important;
+    transform:none!important;break-inside:avoid!important;page-break-inside:avoid!important
+  }
+  .formula-box{background:#eaf6ff!important;border-color:#9bcdf0!important;box-shadow:none!important}
+  .pl-solution{display:block!important;background:#eaf5ff!important;break-inside:avoid!important}
+  .pl-feedback{display:none!important}
+  .pl-option{box-shadow:none!important}
+  .opts-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:3px!important}
+  .opt-item{white-space:normal!important}
+  .page-footer{break-inside:avoid!important}
+}
 </style>
 </head>
 <body>
