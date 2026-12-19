@@ -196,6 +196,7 @@
   .tag-correct { background: #dcfce7; color: #166534; }
   .tag-wrong { background: #fee2e2; color: #991b1b; }
   .tag-skip { background: #f1f5f9; color: #475569; }
+  .solution-box { white-space: pre-line; }
 
   /* Print / PDF Styles */
   @media print {
@@ -566,7 +567,8 @@ const questions = [
       "3/7",
       "√5"
     ],
-    "ans": 2
+    "ans": 2,
+    "sol": "CP = ₹500; SP = ₹600. Profit = 600 − 500 = ₹100. Profit% = (100/500) × 100 = 20%."
   },
   {
     "q": 2,
@@ -578,7 +580,8 @@ const questions = [
       "13/8",
       "7/8"
     ],
-    "ans": 1
+    "ans": 1,
+    "sol": "= 3/4 + 5/8 = 6/8 + 5/8 = 11/8."
   },
   {
     "q": 3,
@@ -590,7 +593,8 @@ const questions = [
       "2/5",
       "7/8"
     ],
-    "ans": 0
+    "ans": 0,
+    "sol": "= 625/1000 = 5/8."
   },
   {
     "q": 4,
@@ -602,7 +606,8 @@ const questions = [
       "9/7",
       "-7/9"
     ],
-    "ans": 1
+    "ans": 1,
+    "sol": "Reciprocal means interchange numerator and denominator. Reciprocal of −7/9 = −9/7."
   },
   {
     "q": 5,
@@ -614,7 +619,8 @@ const questions = [
       "12%",
       "15%"
     ],
-    "ans": 1
+    "ans": 1,
+    "sol": "Loss = 800 − 720 = ₹80. Loss% = (80/800) × 100 = 10%."
   },
   {
     "q": 6,
@@ -626,7 +632,8 @@ const questions = [
       "-1/2",
       "1/2"
     ],
-    "ans": 0
+    "ans": 0,
+    "sol": "= (−5 × 3)/(6 × 10) = −15/60 = −1/4."
   },
   {
     "q": 7,
@@ -638,7 +645,8 @@ const questions = [
       "300 L",
       "350 L"
     ],
-    "ans": 2
+    "ans": 2,
+    "sol": "Water = 500 × 3/5 = 100 × 3 = 300 litres."
   },
   {
     "q": 8,
@@ -650,7 +658,8 @@ const questions = [
       "-1/2",
       "-1/4"
     ],
-    "ans": 1
+    "ans": 1,
+    "sol": "−2/3 = −0.666…; −3/4 = −0.75; −1/2 = −0.5; −1/4 = −0.25. Smallest = −3/4."
   },
   {
     "q": 9,
@@ -662,7 +671,8 @@ const questions = [
       "8",
       "9"
     ],
-    "ans": 2
+    "ans": 2,
+    "sol": "4.8 ÷ 0.6 = 48 ÷ 6 = 8."
   },
   {
     "q": 10,
@@ -674,7 +684,8 @@ const questions = [
       "₹825",
       "₹850"
     ],
-    "ans": 1
+    "ans": 1,
+    "sol": "CP = 1000 × 100/125 = ₹800."
   },
   {
     "q": 11,
@@ -686,7 +697,8 @@ const questions = [
       "20%",
       "25%"
     ],
-    "ans": 2
+    "ans": 2,
+    "sol": "Let CP of 1 article = ₹1. CP of 42 = ₹42, so SP of 35 = ₹42. SP of 1 = 42/35 = ₹1.20. Profit% = (0.20/1) × 100 = 20%."
   },
   {
     "q": 12,
@@ -698,7 +710,8 @@ const questions = [
       "₹10,000",
       "₹12,000"
     ],
-    "ans": 2
+    "ans": 2,
+    "sol": "Saved fraction = 1 − 2/5 = 3/5. 3/5 of income = 6000. Income = 6000 × 5/3 = ₹10,000."
   },
   {
     "q": 13,
@@ -710,7 +723,8 @@ const questions = [
       "5/6",
       "13/12"
     ],
-    "ans": 1
+    "ans": 1,
+    "sol": "LCM = 12. = 10/12 − 3/12 + 4/12 = 11/12."
   },
   {
     "q": 14,
@@ -722,7 +736,8 @@ const questions = [
       "₹650",
       "₹660"
     ],
-    "ans": 2
+    "ans": 2,
+    "sol": "CP = 600 × 100/120 = ₹500. New SP = 500 × 130/100 = ₹650."
   },
   {
     "q": 15,
@@ -734,7 +749,8 @@ const questions = [
       "-3/2",
       "3/2"
     ],
-    "ans": 0
+    "ans": 0,
+    "sol": "= (−3/5) × (10/9) = −30/45 = −2/3."
   },
   {
     "q": 16,
@@ -746,7 +762,8 @@ const questions = [
       "₹720",
       "₹750"
     ],
-    "ans": 1
+    "ans": 1,
+    "sol": "CP = 840 × 100/120 = ₹700."
   },
   {
     "q": 17,
@@ -758,7 +775,8 @@ const questions = [
       "6%",
       "8%"
     ],
-    "ans": 1
+    "ans": 1,
+    "sol": "CP of 40% = 2000 × 40/100 = ₹800. SP = 800 × 125/100 = ₹1,000. CP of remaining 60% = ₹1,200. SP = 1200 × 90/100 = ₹1,080. Total SP = ₹2,080. Profit = ₹80. Profit% = (80/2000) × 100 = 4%."
   },
   {
     "q": 18,
@@ -770,7 +788,8 @@ const questions = [
       "-5/4",
       "5/4"
     ],
-    "ans": 0
+    "ans": 0,
+    "sol": "Other number = product ÷ first number = (−12/25) × (5/3) = −4/5."
   },
   {
     "q": 19,
@@ -782,7 +801,8 @@ const questions = [
       "₹620",
       "₹650"
     ],
-    "ans": 1
+    "ans": 1,
+    "sol": "SP = 90% of CP. CP = 540 × 100/90 = ₹600."
   },
   {
     "q": 20,
@@ -794,7 +814,8 @@ const questions = [
       "0.4",
       "0.8"
     ],
-    "ans": 1
+    "ans": 1,
+    "sol": "= 0.08 × 0.5 = 0.04."
   },
   {
     "q": 21,
@@ -806,7 +827,8 @@ const questions = [
       "13/11",
       "-11/13"
     ],
-    "ans": 1
+    "ans": 1,
+    "sol": "Additive inverse means changing the sign. Additive inverse of −11/13 = +11/13."
   },
   {
     "q": 22,
@@ -818,7 +840,8 @@ const questions = [
       "₹360",
       "₹375"
     ],
-    "ans": 1
+    "ans": 1,
+    "sol": "12.5% = 1/8. SP = 400 × (1 − 1/8) = 400 × 7/8 = ₹350."
   },
   {
     "q": 23,
@@ -830,7 +853,8 @@ const questions = [
       "5.5",
       "6"
     ],
-    "ans": 1
+    "ans": 1,
+    "sol": "= 2.50 + 3.75 − 1.25 = 6.25 − 1.25 = 5."
   },
   {
     "q": 24,
@@ -842,7 +866,8 @@ const questions = [
       "₹220",
       "₹240"
     ],
-    "ans": 1
+    "ans": 1,
+    "sol": "CP = 1200 × 100/120 = ₹1,000. Profit = 1200 − 1000 = ₹200."
   },
   {
     "q": 25,
@@ -854,7 +879,8 @@ const questions = [
       "4/3",
       "5/9"
     ],
-    "ans": 0
+    "ans": 0,
+    "sol": "= 5/6 × 9/10 = 45/60 = 3/4."
   },
   {
     "q": 26,
@@ -866,7 +892,8 @@ const questions = [
       "₹510",
       "₹520"
     ],
-    "ans": 2
+    "ans": 2,
+    "sol": "SP = 600 × 85/100 = ₹510."
   },
   {
     "q": 27,
@@ -878,7 +905,8 @@ const questions = [
       "2/3",
       "3/2"
     ],
-    "ans": 0
+    "ans": 0,
+    "sol": "= (4/6 + 1/6) ÷ 5/6 = 5/6 × 6/5 = 1."
   },
   {
     "q": 28,
@@ -890,7 +918,8 @@ const questions = [
       "15%",
       "18%"
     ],
-    "ans": 2
+    "ans": 2,
+    "sol": "Profit = 1380 − 1200 = ₹180. Profit% = (180/1200) × 100 = 15%."
   },
   {
     "q": 29,
@@ -902,7 +931,8 @@ const questions = [
       "No profit no loss",
       "2% loss"
     ],
-    "ans": 1
+    "ans": 1,
+    "sol": "First article: CP = 600 × 100/120 = ₹500. Second article: CP = 600 × 100/80 = ₹750. Total CP = ₹1,250; total SP = ₹1,200. Loss = ₹50. Loss% = (50/1250) × 100 = 4% loss."
   },
   {
     "q": 30,
@@ -914,7 +944,8 @@ const questions = [
       "150",
       "175"
     ],
-    "ans": 2
+    "ans": 2,
+    "sol": "= 250 × 3/5 = 50 × 3 = 150."
   }
 ];
 
@@ -1107,6 +1138,7 @@ function submitTest() {
         <div style="font-size:13px; font-weight:700;">Q${item.q}. ${item.eng}</div>
         <div style="font-size:12px; color:#475569; margin-top:2px;">${item.hin}</div>
         ${tag}
+        <div class="solution-box" style="margin-top:8px;padding:10px 12px;background:#eff6ff;border-left:3px solid #2563eb;border-radius:6px;font-size:12px;line-height:1.55;color:#1e3a8a;"><strong>Solution:</strong><br>${item.sol || 'Solution not available.'}</div>
       </div>
     `;
   }).join('');
