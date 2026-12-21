@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhawani Academy Dhaliara — Chapter 12: Time and Work</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 5mm 5mm 5mm 5mm;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, "Noto Sans Devanagari", sans-serif;
+    background: radial-gradient(circle at top left, #e0e7ff 0%, #f1f5f9 45%, #fef3c7 100%);
+    color: #0f172a;
+    padding-top: 62px;
+    padding-bottom: 24px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ==================== FIXED 3D INTERACTIVE TOOLBAR ==================== */
+  .toolbar {
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.94);
+    backdrop-filter: blur(10px);
+    color: #ffffff;
+    padding: 8px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35), 0 4px 0 #1e293b, inset 0 1px 0 rgba(255,255,255,0.25);
+    max-width: 96vw;
+  }
+
+  .stat-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
+    white-space: nowrap;
+  }
+
+  .stat-pill.right { color: #86efac; border-color: rgba(134, 239, 172, 0.4); }
+  .stat-pill.wrong { color: #fca5a5; border-color: rgba(252, 165, 165, 0.4); }
+  .stat-pill.attempted { color: #fde68a; border-color: rgba(253, 230, 138, 0.4); }
+
+  .tb-btn {
+    border: none;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 8px;
+    color: #0f172a;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    white-space: nowrap;
+  }
+
+  .tb-btn:active { transform: translateY(2px); }
+
+  .btn-key {
+    background: linear-gradient(180deg, #fde68a 0%, #f59e0b 100%);
+    box-shadow: 0 3px 0 #b45309, inset 0 1px 0 rgba(255,255,255,0.6);
+  }
+  .btn-key:active { box-shadow: 0 1px 0 #b45309; }
+
+  .btn-reset {
+    background: linear-gradient(180deg, #f1f5f9 0%, #cbd5e1 100%);
+    box-shadow: 0 3px 0 #64748b, inset 0 1px 0 rgba(255,255,255,0.8);
+  }
+  .btn-reset:active { box-shadow: 0 1px 0 #64748b; }
+
+  .btn-print {
+    background: linear-gradient(180deg, #67e8f9 0%, #06b6d4 100%);
+    box-shadow: 0 3px 0 #0e7490, inset 0 1px 0 rgba(255,255,255,0.7);
+  }
+  .btn-print:active { box-shadow: 0 1px 0 #0e7490; }
+
+  /* ==================== STRICT A4 PAGE WRAPPER ==================== */
+  .page-wrapper {
+    position: relative;
+    width: 200mm;
+    min-height: 287mm;
+    margin: 0 auto 18px auto;
+    padding: 4mm 4.5mm 3.5mm 4.5mm;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 60%, #f1f5f9 100%);
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    overflow: hidden;
+    box-shadow:
+      0 20px 40px rgba(15, 23, 42, 0.16),
+      0 6px 0 #cbd5e1,
+      0 10px 15px rgba(15, 23, 42, 0.08);
+  }
+
+  .page-wrapper:last-child { page-break-after: auto; }
+
+  .page-frame {
+    position: absolute;
+    top: 1.8mm;
+    left: 1.8mm;
+    right: 1.8mm;
+    bottom: 1.8mm;
+    border: 1.8pt solid #1e3a8a;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1pt #f59e0b, inset 0 0 8px rgba(30, 58, 138, 0.08);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .watermark-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .watermark-container svg {
+    width: 170mm;
+    height: 170mm;
+    opacity: 0.045;
+  }
+
+  .content-layer {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+  }
+
+  /* ==================== PAGE 1: DEEP 3D HERO BANNER ==================== */
+  .main-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 38%, #3730a3 72%, #0f766e 100%);
+    color: #ffffff;
+    padding: 8px 12px 7px 12px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 5px;
+    border: 1pt solid rgba(255, 255, 255, 0.25);
+    border-bottom: 4pt solid #d97706;
+    box-shadow:
+      0 6px 14px rgba(15, 23, 42, 0.35),
+      0 2px 0 #78350f,
+      inset 0 2px 0 rgba(255, 255, 255, 0.28),
+      inset 0 -3px 8px rgba(0, 0, 0, 0.25);
+  }
+
+  .banner-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
+  }
+
+  .pill-badge {
+    font-size: 5.8pt;
+    font-weight: 800;
+    padding: 1.5px 8px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255,255,255,0.65);
+  }
+
+  .pill-gold { background: linear-gradient(180deg, #fef08a 0%, #f59e0b 100%); color: #0f172a; }
+  .pill-teal { background: linear-gradient(180deg, #99f6e4 0%, #14b8a6 100%); color: #0f172a; }
+
+  .main-banner h1 {
+    font-size: 15.5pt;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 0 #0f172a, 0 4px 10px rgba(0, 0, 0, 0.45);
+    margin: 1px 0;
+  }
+
+  .main-banner .sub-title {
+    font-size: 8.6pt;
+    font-weight: 800;
+    color: #fef08a;
+    margin-bottom: 3px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  }
+
+  .exam-strip {
+    display: inline-block;
+    background: linear-gradient(90deg, #f97316 0%, #ec4899 50%, #8b5cf6 100%);
+    color: #ffffff;
+    font-size: 5.9pt;
+    font-weight: 800;
+    padding: 2px 12px;
+    border-radius: 14px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border: 0.6pt solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 2px 0 rgba(88, 28, 135, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+
+  /* ==================== 3D FORMULA VAULT ==================== */
+  .formula-box {
+    background: linear-gradient(135deg, #ffffff 0%, #eef2ff 50%, #ecfeff 100%);
+    border: 0.8pt solid #c7d2fe;
+    border-left: 3.5pt solid #4f46e5;
+    border-bottom: 2.2pt solid #818cf8;
+    border-radius: 6px;
+    padding: 4px 7px;
+    margin-bottom: 5px;
+    box-shadow: 0 3px 6px rgba(79, 70, 229, 0.12), inset 0 1px 0 #ffffff;
+  }
+
+  .formula-box .f-title {
+    display: inline-block;
+    background: linear-gradient(90deg, #312e81 0%, #4f46e5 100%);
+    color: #fef08a;
+    font-weight: 800;
+    font-size: 6.1pt;
+    padding: 1.2px 8px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 3px;
+    box-shadow: 0 1.5px 0 #1e1b4b, inset 0 1px 0 rgba(255,255,255,0.25);
+  }
+
+  .formula-grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 5.9pt;
+    line-height: 1.36;
+  }
+
+  .formula-grid td {
+    width: 50%;
+    vertical-align: top;
+    padding-right: 6px;
+    padding-bottom: 2px;
+  }
+
+  .f-tag {
+    display: inline-block;
+    background: linear-gradient(180deg, #e0e7ff 0%, #c7d2fe 100%);
+    color: #1e3a8a;
+    font-weight: 800;
+    padding: 0 3px;
+    border-radius: 3px;
+    border: 0.4pt solid #a5b4fc;
+    box-shadow: 0 0.8px 0 #818cf8;
+    margin-right: 2px;
+  }
+
+  /* ==================== SUBSEQUENT PAGE MINI-HEADER ==================== */
+  .mini-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
+    color: #ffffff;
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-size: 6.6pt;
+    font-weight: 800;
+    margin-bottom: 4px;
+    border-bottom: 2pt solid #f59e0b;
+    box-shadow: 0 3px 6px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255,255,255,0.22);
+  }
+
+  .mini-header .mh-right {
+    background: linear-gradient(180deg, #fef08a 0%, #f59e0b 100%);
+    color: #0f172a;
+    font-size: 5.5pt;
+    padding: 1px 6px;
+    border-radius: 8px;
+    font-weight: 800;
+  }
+
+  /* ==================== STRICT 2-COLUMN TABLE ==================== */
+  table.layout-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  table.layout-table > tbody > tr > td.col {
+    width: 50%;
+    vertical-align: top;
+    padding: 0;
+  }
+
+  table.layout-table > tbody > tr > td.col-left { padding-right: 3.5px; }
+  table.layout-table > tbody > tr > td.col-right { padding-left: 3.5px; }
+
+  /* ==================== 3D AESTHETIC TYPE RIBBONS ==================== */
+  .type-header {
+    color: #ffffff;
+    font-size: 6pt;
+    font-weight: 800;
+    padding: 2px 6px;
+    margin: 1.5px 0 3.5px 0;
+    border-radius: 4.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    box-shadow:
+      0 2px 0 rgba(15, 23, 42, 0.28),
+      0 3px 5px rgba(15, 23, 42, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+
+  .t-indigo { background: linear-gradient(90deg, #3730a3 0%, #6366f1 100%); border-left: 3.5pt solid #fde047; }
+  .t-emerald { background: linear-gradient(90deg, #065f46 0%, #10b981 100%); border-left: 3.5pt solid #fef08a; }
+  .t-violet { background: linear-gradient(90deg, #5b21b6 0%, #a855f7 100%); border-left: 3.5pt solid #67e8f9; }
+  .t-amber { background: linear-gradient(90deg, #b45309 0%, #f59e0b 100%); border-left: 3.5pt solid #ffffff; }
+  .t-rose { background: linear-gradient(90deg, #9f1239 0%, #f43f5e 100%); border-left: 3.5pt solid #fde047; }
+  .t-teal { background: linear-gradient(90deg, #115e59 0%, #14b8a6 100%); border-left: 3.5pt solid #fef08a; }
+
+  /* ==================== TACTILE 3D QUESTION CARDS ==================== */
+  .q-block {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 0.6pt solid #cbd5e1;
+    border-left: 2.6pt solid #4f46e5;
+    border-bottom: 1.8pt solid #94a3b8;
+    border-radius: 4.5px;
+    padding: 2.8px 4.5px 2.5px 4.5px;
+    margin-bottom: 3.8px;
+    box-shadow: 0 1.5px 4px rgba(15, 23, 42, 0.07), inset 0 1px 0 #ffffff;
+    page-break-inside: avoid;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .q-block.c-emerald { border-left-color: #10b981; }
+  .q-block.c-violet  { border-left-color: #8b5cf6; }
+  .q-block.c-amber   { border-left-color: #f59e0b; }
+  .q-block.c-rose    { border-left-color: #f43f5e; }
+  .q-block.c-teal    { border-left-color: #14b8a6; }
+
+  .q-block:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 9px rgba(30, 58, 138, 0.12);
+  }
+
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5px;
+  }
+
+  .q-num {
+    background: linear-gradient(180deg, #3730a3 0%, #1e1b4b 100%);
+    color: #fef08a;
+    font-size: 5.7pt;
+    font-weight: 900;
+    padding: 0.6px 4.5px;
+    border-radius: 3px;
+    box-shadow: 0 1.2px 0 #0f172a, inset 0 1px 0 rgba(255,255,255,0.25);
+  }
+
+  .q-exam {
+    font-size: 4.9pt;
+    font-weight: 800;
+    color: #9f1239;
+    background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%);
+    border: 0.4pt solid #fda4af;
+    padding: 0.5px 4px;
+    border-radius: 8px;
+  }
+
+  .q-en {
+    font-size: 6.1pt;
+    font-weight: 700;
+    line-height: 1.22;
+    color: #0f172a;
+    margin-bottom: 0.8px;
+  }
+
+  .q-hi {
+    font-size: 5.8pt;
+    font-weight: 500;
+    line-height: 1.24;
+    color: #334155;
+    margin-bottom: 2px;
+  }
+
+  /* ==================== CLICKABLE 3D OPTION BUTTONS ==================== */
+  table.opts {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 2px 1px;
+    font-size: 5.8pt;
+    font-weight: 700;
+  }
+
+  table.opts td.opt-btn {
+    width: 50%;
+    cursor: pointer;
+    background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+    border: 0.5pt solid #bfdbfe;
+    border-bottom: 1.4pt solid #60a5fa;
+    border-radius: 3.5px;
+    padding: 1.2px 2.5px;
+    color: #0f172a;
+    box-shadow: 0 1px 2px rgba(30, 58, 138, 0.06), inset 0 1px 0 #ffffff;
+    transition: all 0.12s ease;
+    user-select: none;
+  }
+
+  table.opts td.opt-btn:hover {
+    background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 100%);
+  }
+
+  table.opts td.opt-btn.correct {
+    background: linear-gradient(180deg, #dcfce7 0%, #86efac 100%) !important;
+    border-color: #16a34a !important;
+    border-bottom-color: #14532d !important;
+    color: #14532d !important;
+  }
+
+  table.opts td.opt-btn.wrong {
+    background: linear-gradient(180deg, #fee2e2 0%, #fca5a5 100%) !important;
+    border-color: #dc2626 !important;
+    border-bottom-color: #7f1d1d !important;
+    color: #7f1d1d !important;
+  }
+
+  .opt-label {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    line-height: 9px;
+    text-align: center;
+    font-size: 5pt;
+    font-weight: 900;
+    background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+    color: #fde68a;
+    border-radius: 50%;
+    margin-right: 2px;
+    vertical-align: middle;
+  }
+
+  /* ==================== 3D GRAND ANSWER KEY ==================== */
+  .grand-ans-container {
+    margin-top: 6px;
+    border: 1.2pt solid #1e3a8a;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18), 0 2px 0 #1e1b4b;
+  }
+
+  .grand-ans-title {
+    background: linear-gradient(90deg, #0f172a 0%, #3730a3 50%, #0f766e 100%);
+    color: #fef08a;
+    font-size: 6.6pt;
+    font-weight: 900;
+    text-align: center;
+    padding: 2.5px 6px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-bottom: 1.5pt solid #f59e0b;
+  }
+
+  table.ans-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 5.9pt;
+    text-align: center;
+    background: #ffffff;
+  }
+
+  table.ans-table tr:nth-child(even) { background: #f8fafc; }
+
+  table.ans-table td {
+    border: 0.45pt solid #cbd5e1;
+    padding: 1.8px 1.5px;
+    width: 10%;
+    font-weight: 800;
+  }
+
+  .ak-q { color: #1e3a8a; }
+  .ak-a {
+    color: #ffffff;
+    background: linear-gradient(180deg, #10b981 0%, #047857 100%);
+    padding: 0 2.8px;
+    border-radius: 2px;
+    margin-left: 1px;
+  }
+
+  .hidden-key { display: none; }
+
+  /* ==================== 3D FOOTER ==================== */
+  .page-footer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 2px 9px;
+    border-radius: 4px;
+    font-size: 5.6pt;
+    font-weight: 700;
+    border-top: 1.5pt solid #f59e0b;
+    margin-top: 3px;
+  }
+
+  .page-footer .ft-mid { color: #fde68a; }
+
+  /* ==================== CLEAN A4 PRINT OVERRIDES ==================== */
+  @media print {
+    body { background: #ffffff !important; padding: 0 !important; }
+    .toolbar { display: none !important; }
+    .page-wrapper { margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; height: 287mm; }
+    .q-block:hover { transform: none !important; }
+    .hidden-key { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span class="stat-pill attempted">📝 Attempted: <span id="st-attempted">0</span>/93</span>
+  <span class="stat-pill right">✅ Right: <span id="st-right">0</span></span>
+  <span class="stat-pill wrong">❌ Wrong: <span id="st-wrong">0</span></span>
+  <button class="tb-btn btn-key" onclick="toggleAnswerKey()">🔑 Answer Key</button>
+  <button class="tb-btn btn-reset" onclick="resetQuiz()">🔄 Reset</button>
+  <button class="tb-btn btn-print" onclick="window.print()">🖨️ Save A4 PDF</button>
+</div>
+
+<div id="pages-root"></div>
+
+<script>
+const answerKey = {
+  1:'D',2:'A',3:'B',4:'A',5:'A',6:'D',7:'C',8:'B',9:'B',10:'B',
+  11:'C',12:'C',13:'A',14:'A',15:'B',16:'B',17:'D',18:'D',19:'A',20:'A',
+  21:'A',22:'A',23:'A',24:'C',25:'A',26:'D',27:'C',28:'B',29:'B',30:'D',
+  31:'C',32:'B',33:'A',34:'C',35:'C',36:'A',37:'D',38:'D',39:'D',40:'A',
+  41:'A',42:'C',43:'C',44:'D',45:'C',46:'C',47:'C',48:'B',49:'A',50:'D',
+  51:'B',52:'C',53:'D',54:'B',55:'A',56:'B',57:'C',58:'A',59:'C',60:'A',
+  61:'C',62:'D',63:'B',64:'C',65:'D',66:'D',67:'C',68:'D',69:'C',70:'A',
+  71:'B',72:'B',73:'B',74:'A',75:'A',76:'C',77:'C',78:'B',79:'D',80:'D',
+  81:'C',82:'C',83:'D',84:'D',85:'D',86:'A',87:'A',88:'A',89:'A',90:'B',
+  91:'D',92:'A',93:'D'
+};
+
+const questions = [
+  {n:1, t:"🚀 Type 1: Fundamental Questions", c:"t-indigo", a:"", ex:"SSC GD 26 Feb., 2024 Shift III",
+   en:"A alone can complete a work in 40 days and B alone can complete the same work in 60 days. In how many days will both of them together complete the same work?",
+   hi:"A अकेले किसी काम को 40 दिनों में पूरा कर सकता है और B अकेले उसी काम को 60 दिनों में पूरा कर सकता है। वे दोनों मिलकर उसी काम को कितने दिनों में पूरा करेंगे?",
+   o:["29 दिन","25 दिन","32 दिन","24 दिन"]},
+  {n:2, ex:"SSC GD 12 Feb., 2025 Shift II",
+   en:"Suraj completes 1/12th of a work in 9 days. At this rate, how many more days will he take to complete the work?",
+   hi:"सूरज एक कार्य का 1/12 भाग 9 दिनों में पूरा करता है। इस दर से उसे कार्य पूरा करने में कितने दिन और लगेंगे?",
+   o:["99","81","108","90"]},
+  {n:3, ex:"SSC GD 01 Feb., 2023 Shift-I",
+   en:"In one hour, A can paint 5 chairs and B can paint 3 chairs. Determine the time taken by them to paint 40 chairs when they work together.",
+   hi:"एक घंटे में A 5 कुर्सियों पर पेंट कर सकता है और B 3 कुर्सियों पर पेंट कर सकता है। निर्धारित कीजिए कि जब वे एक साथ मिलकर काम करेंगे तो उन्हें 40 कुर्सियों को पेंट करने में कितना समय लगेगा?",
+   o:["10 hours","5 hours","12 hours","8 hours"]},
+  {n:4, ex:"SSC GD 12 Feb., 2021 Shift-I",
+   en:"A alone can do a piece of work in 20 days and B alone can do the same work in 30 days. In how many days can A and B together complete the same work?",
+   hi:"A अकेला किसी कार्य को 20 दिनों में पूरा कर सकता है और B अकेला उसी कार्य को 30 दिनों में पूरा कर सकता है। A तथा B दोनों मिलकर उसी कार्य को कितने दिनों में पूरा करेंगे?",
+   o:["12 दिन","15 दिन","8 दिन","6 दिन"]},
+  {n:5, ex:"SSC GD 06 Feb., 2025 Shift I",
+   en:"Ravi can complete one-fourth of the total work in 15 days, Chhavi can complete one-third of the total work in 18 days, Dhani can complete half of the total work in 24 days. In how many days can Ravi, Chhavi and Dhani together complete three-fourth of the work?",
+   hi:"रवि कुल कार्य का एक-चौथाई कार्य 15 दिनों में पूरा कर सकता है, छवि कुल कार्य का एक-तिहाई कार्य 18 दिनों में पूरा कर सकती है और धनी कुल कार्य का आधा कार्य 24 दिनों में पूरा कर सकता है। रवि, छवि और धनी एक साथ मिलकर कार्य का तीन-चौथाई भाग कितने दिनों में पूरा कर सकते हैं?",
+   o:["13 47/121 दिन","11 19/78 दिन","12 23/103 दिन","10 25/31 दिन"]},
+  {n:6, ex:"SSC GD 04 Feb., 2025 Shift III",
+   en:"Ritu and Mona together can paint a house in 18 days. Ritu alone will take 27 days to complete the painting. How much time will Mona alone take to complete the painting?",
+   hi:"रितु और मोना मिलकर एक घर की पेंटिंग 18 दिनों में कर सकती हैं। रितु अकेले पेंटिंग पूरी करने में 27 दिन लेती है। मोना को अकेले पेंटिंग पूरी करने में कितना समय लगेगा?",
+   o:["65 दिन","60 दिन","44 दिन","54 दिन"]},
+  {n:7, ex:"SSC GD 23 Feb., 2024 Shift III",
+   en:"J, K and L together can read a book completely in 20 days. J and K together can read the same book completely in 25 days. In how many days can L alone completely read the same book?",
+   hi:"J, K और L मिलकर एक पुस्तक को 20 दिनों में पूरा पढ़ सकते हैं। J और K मिलकर उसी पुस्तक को 25 दिनों में पूरा पढ़ सकते हैं। L अकेले उसी पुस्तक को कितने दिनों में पूरा पढ़ सकता है?",
+   o:["140 दिन","110 दिन","100 दिन","125 दिन"]},
+  {n:8, ex:"SSC GD 22 Feb., 2024 Shift III",
+   en:"Dinesh alone can complete a work in 96 hours. Dinesh and Rahul together can do the same work in 48 hours. Rahul and Tarun together can do the same work in 16 hours. In how many hours can Tarun do the same work alone?",
+   hi:"दिनेश अकेले एक काम को 96 घंटे में पूरा कर सकता है। दिनेश और राहुल मिलकर उसी काम को 48 घंटे में कर सकते हैं। राहुल और तरुण मिलकर उसी काम को 16 घंटे में कर सकते हैं। तरुण अकेले उसी काम को कितने घंटों में कर सकता है?",
+   o:["30 घंटे","19.2 घंटे","28 घंटे","20 घंटे"]},
+
+  {n:9, t:"🤝 Type 2: Working Together, One Completes Whole", c:"t-emerald", a:"c-emerald", ex:"SSC GD 26 Feb., 2024 Shift II",
+   en:"Y and Z together can complete a work in 20 days. Z alone can complete the same work in 60 days. In how many days will Y alone complete the work?",
+   hi:"Y और Z मिलकर एक काम को 20 दिनों में पूरा कर सकते हैं। Z अकेले उसी काम को 60 दिनों में पूरा कर सकता है। Y अकेले उसी काम को कितने दिनों में पूरा करेगा?",
+   o:["37 दिन","30 दिन","42 दिन","35 दिन"]},
+  {n:10, a:"c-emerald", ex:"SSC GD 24 Feb., 2024 Shift IV",
+   en:"Tom and Jerry together can paint a house in 9 days. If Tom alone can paint the same house in 15 days, how much time will it take for Jerry alone to paint the same house?",
+   hi:"टॉम और जेरी मिलकर एक घर को 9 दिनों में पेंट कर सकते हैं। यदि टॉम अकेले उसी घर को 15 दिनों में पेंट कर सकता है, तो जेरी को अकेले उस घर को पेंट करने में कितना समय लगेगा?",
+   o:["41/5 दिन","45/2 दिन","45/7 दिन","41/3 दिन"]},
+  {n:11, a:"c-emerald", ex:"",
+   en:"A man can do a piece of work in 5 days, but with the help of his son, he can do it in 3 days. In what time can the son do it alone?",
+   hi:"एक व्यक्ति किसी कार्य को 5 दिनों में कर सकता है, लेकिन अपने पुत्र की सहायता से वह काम को 3 दिनों में कर सकता है। पुत्र अकेले उस काम को कितने दिनों में कर सकता है?",
+   o:["7 days","8 days","7 1/2 days","6 1/2 days"]},
+  {n:12, a:"c-emerald", ex:"SSC GD 22 Feb., 2024 Shift II",
+   en:"Rakesh, Mahesh and Puneesh together can make a chair in 20 minutes. Rakesh and Mahesh together can make it in 25 minutes. How much time will it take for Puneesh to make that chair alone?",
+   hi:"राकेश, महेश और पुनीश मिलकर 20 मिनट में एक कुर्सी बना सकते हैं। राकेश और महेश मिलकर इसे 25 मिनट में बना सकते हैं। पुनीश को अकेले उस कुर्सी को बनाने में कितना समय लगेगा?",
+   o:["110 मिनट","80 मिनट","100 मिनट","95 मिनट"]},
+  {n:13, a:"c-emerald", ex:"SSC GD 24 Feb., 2024 Shift III",
+   en:"B1 and B2 together can complete a work in 20 days. B2 alone can complete the same work in 60 days. In how many days can B1 alone complete the same work?",
+   hi:"B1 और B2 मिलकर एक काम को 20 दिनों में पूरा कर सकते हैं। B2 अकेले उसी काम को 60 दिनों में पूरा कर सकता है। B1 अकेले उसी काम को कितने दिनों में पूरा करेगा?",
+   o:["30 दिन","35 दिन","25 दिन","10 दिन"]},
+  {n:14, a:"c-emerald", ex:"SSC GD 26 Feb., 2024 Shift IV",
+   en:"E, F and G together can complete a work in 20 days. E and F together can complete the same work in 50 days. In how many days can G alone complete the same work?",
+   hi:"E, F और G मिलकर एक काम को 20 दिनों में पूरा कर सकते हैं। E और F मिलकर उसी काम को 50 दिनों में पूरा कर सकते हैं। G अकेले उसी काम को कितने दिनों में पूरा करेगा?",
+   o:["100/3 दिन","32 दिन","35 दिन","110/3 दिन"]},
+  {n:15, a:"c-emerald", ex:"SSC GD 24 Jan., 2023 Shift-I",
+   en:"Ram and Laxman can complete a piece of work in 15 and 20 days respectively. If Bharat, Ram and Laxman work together, they can complete the work in 5 days. How much time will Bharat take to complete the work?",
+   hi:"राम और लक्ष्मण एक कार्य को क्रमशः 15 और 20 दिनों में पूरा कर सकते हैं। यदि भरत, राम और लक्ष्मण साथ मिलकर कार्य करते हैं, तो वे कार्य को 5 दिनों में पूरा कर सकते हैं। भरत को कार्य समाप्त करने में कितना समय लगेगा?",
+   o:["20 days","12 days","10 days","15 days"]},
+  {n:16, a:"c-emerald", ex:"SSC GD 23 Feb., 2024 Shift I",
+   en:"M1 alone can complete a work in 14 days and M2 alone can complete the same work in 70 days. With the help of M3 they complete the same work in 7 days. In how many days can M3 alone complete the same work?",
+   hi:"M1 अकेले एक काम को 14 दिनों में पूरा कर सकता है और M2 अकेले उसी काम को 70 दिनों में पूरा कर सकता है। M3 की सहायता से वे उसी काम को 7 दिनों में पूरा करते हैं। M3 अकेले उसी काम को कितने दिनों में पूरा करेगा?",
+   o:["19 days","17.5 days","20 days","21 days"]},
+  {n:17, a:"c-emerald", ex:"SSC GD 16 Jan., 2023 Shift-II",
+   en:"A and B together can complete a piece of work in 26 days. A alone can do it in 52 days. If B works at 50% capacity, then in how many days will A and B together complete the work?",
+   hi:"A और B मिलकर एक कार्य को 26 दिनों में पूरा कर सकते हैं। A अकेले इसे 52 दिनों में पूरा कर सकता है। यदि B 50% क्षमता पर कार्य करता है, तो A और B मिलकर कार्य को कितने दिनों में पूरा करेंगे?",
+   o:["58/3 days","67/3 days","107/3 days","104/3 days"]},
+  {n:18, a:"c-emerald", ex:"SSC GD 31 Jan., 2023 Shift-II",
+   en:"P and Q together can complete a work in 21 days. Q alone can complete it in 84 days. If Q does twice the work a day, then in how many days will P and Q together complete the work?",
+   hi:"P और Q मिलकर एक कार्य को 21 दिनों में पूरा कर सकते हैं। Q अकेले इसे 84 दिनों में पूरा कर सकता है। यदि Q प्रतिदिन दो गुना कार्य करता है, तो P और Q मिलकर लगभग कितने दिनों में कार्य पूरा करेंगे?",
+   o:["37 days","40 days","33 days","17 days"]},
+
+  {n:19, t:"🔗 Type 3: Combination of Two-Two People", c:"t-violet", a:"c-violet", ex:"SSC GD 17 Feb., 2025 Shift II",
+   en:"A and B can do a piece of work in 18 days, B and C can do the same work in 32 days and A and C can do the same work in 52 days. How much time will A, B and C together take to finish the work?",
+   hi:"A और B एक कार्य को 18 दिनों में कर सकते हैं, B और C उसी कार्य को 32 दिनों में कर सकते हैं तथा A और C उसी कार्य को 52 दिनों में कर सकते हैं। A, B और C मिलकर कार्य पूरा करने में कितना समय लेंगे?",
+   o:["18 342/397 दिन","17 341/397 दिन","16 340/397 दिन","15 339/397 दिन"]},
+  {n:20, a:"c-violet", ex:"SSC GD 24 Feb., 2024 Shift I",
+   en:"Anil and Karan together can complete a work in 20 days. Karan and Himanshu together can complete the same work in 25 days. Himanshu and Anil together can complete the same work in 50 days. How many days will it take for Himanshu alone to complete the same work?",
+   hi:"अनिल और करण मिलकर एक काम को 20 दिनों में पूरा कर सकते हैं। करण और हिमांशु मिलकर उसी काम को 25 दिनों में पूरा कर सकते हैं। हिमांशु और अनिल मिलकर उसी काम को 50 दिनों में पूरा कर सकते हैं। हिमांशु अकेले उसी काम को कितने दिनों में पूरा करेगा?",
+   o:["200 दिन","240 दिन","180 दिन","250 दिन"]},
+  {n:21, a:"c-violet", ex:"SSC GD 17 Feb., 2019 Shift-II",
+   en:"A and C together can complete a work in 120 days, C and E together can do the same work in 80 days and A and E together can complete the work in 160 days. In how many days can A, C and E together complete the same work?",
+   hi:"A और C मिलकर एक कार्य को 120 दिनों में पूरा कर सकते हैं। C तथा E मिलकर समान कार्य को 80 दिनों में पूरा कर सकते हैं तथा A और E मिलकर समान कार्य को 160 दिनों में पूरा कर सकते हैं। A, C और E मिलकर समान कार्य को कितने दिनों में पूरा कर सकते हैं?",
+   o:["960/13 दिन","120/13 दिन","480/13 दिन","240/13 दिन"]},
+  {n:22, a:"c-violet", ex:"SSC GD 13 Feb., 2025 Shift I",
+   en:"A and B can complete a work in 28 days, B and C can complete the same work in 18 days and A, B and C together can complete the same work in 16 days. Find the number of days required for A and C to complete the work.",
+   hi:"A और B किसी कार्य को 28 दिनों में कर सकते हैं, B और C उसी कार्य को 18 दिनों में कर सकते हैं तथा A, B और C मिलकर उसी कार्य को 16 दिनों में पूरा कर सकते हैं। A और C द्वारा कार्य को पूरा करने में लगने वाले दिनों की संख्या ज्ञात कीजिए।",
+   o:["29 11/17 दिन","27 13/19 दिन","25 11/13 दिन","23 11/15 दिन"]},
+  {n:23, a:"c-violet", ex:"SSC GD 16 Jan., 2023 Shift-IV",
+   en:"Suman and Arun together can complete a work in 96 days, Arun and Rahul in 48 days and Rahul and Suman in 80 days. Then approximately how many days can Rahul, Suman and Arun together complete the same work?",
+   hi:"सुमन और अरुण मिलकर एक कार्य को 96 दिनों में, अरुण और राहुल 48 दिनों में तथा राहुल और सुमन 80 दिनों में पूरा कर सकते हैं। राहुल, सुमन और अरुण मिलकर उसी कार्य को लगभग कितने दिनों में पूरा कर सकते हैं?",
+   o:["46 days","55 days","44 days","54 days"]},
+  {n:24, a:"c-violet", ex:"SSC GD 01 Dec., 2021 Shift-III",
+   en:"A and B can complete a work in 14/3 days while B and C can complete the same work in 12/5 days and C and A can complete the same work in 16/3 days. If all three of them work together, how much of the same work can they complete in 2 days?",
+   hi:"A और B एक काम को 14/3 दिनों में पूरा कर सकते हैं जबकि B और C उसी काम को 12/5 दिनों में पूरा कर सकते हैं तथा C और A उसी काम को 16/3 दिनों में पूरा कर सकते हैं। यदि तीनों एक साथ मिलकर काम करते हैं, तो वे उसी काम का कितना भाग 2 दिनों में पूरा कर सकते हैं?",
+   o:["3/4","4/3","3/4","4/1"]},
+  {n:25, a:"c-violet", ex:"SSC GD 17 Jan., 2023 Shift-III",
+   en:"A and B together can do a work in 20 days, and B and C together can do the same work in 100 days. If B alone can do the same work in 140 days, then in how many days will A and C together do the same work?",
+   hi:"A और B मिलकर एक कार्य को 20 दिनों में कर सकते हैं तथा B और C मिलकर समान कार्य को 100 दिनों में कर सकते हैं। यदि B अकेले समान कार्य को 140 दिनों में कर सकता है, तो A और C मिलकर समान कार्य को कितने दिनों में पूरा करेंगे?",
+   o:["175/8 days","125/8 days","145/6 days","111/3 days"]},
+  {n:26, a:"c-violet", ex:"SSC GD 01 Dec., 2021 Shift-III",
+   en:"A can do a piece of work in 18 days. A and B working together can do the same work in 8 days, while B and C working together can do the same work in 6 days. In how many days can A, B and C working together do the same work?",
+   hi:"A एक कार्य को 18 दिनों में कर सकता है। A और B एक साथ कार्य करते हुए उसी कार्य को 8 दिनों में कर सकते हैं, जबकि B और C एक साथ कार्य करते हुए उसी कार्य को 6 दिनों में पूरा कर सकते हैं। A, B और C एक साथ कार्य करते हुए उसी कार्य को कितने दिनों में पूरा करेंगे?",
+   o:["3 1/2 दिन","3 4/5 दिन","3 3/4 दिन","4 1/2 दिन"]},
+
+  {n:27, t:"⏳ Type 4: Based on Remaining Works", c:"t-amber", a:"c-amber", ex:"SSC GD 04 Feb., 2025 Shift I",
+   en:"A can do a piece of work in 32 days and B can do the same work in 48 days. They work together for 8 days and then A leaves. In how much time will B complete 60% of the remaining work?",
+   hi:"A किसी कार्य को 32 दिनों में और B उसी कार्य को 48 दिनों में पूरा कर सकता है। वे 8 दिनों तक एक साथ कार्य करते हैं और फिर A काम करना छोड़ देता है। शेष कार्य का 60% भाग B कितने समय में पूरा करेगा?",
+   o:["18 2/5 दिन","17 3/7 दिन","16 4/5 दिन","19 3/4 दिन"]},
+  {n:28, a:"c-amber", ex:"SSC GD 04 Feb., 2025 Shift II",
+   en:"Rajeshwar can complete a work in 12 days, Vikram in 6 days and Tiger in 15 days. They all start working together, but Rajeshwar leaves after 2 days and Vikram leaves 3 days before the work is completed. How many days will the work be completed?",
+   hi:"राजेश्वर किसी कार्य को 12 दिनों में, विक्रम 6 दिनों में और टाइगर 15 दिनों में पूरा कर सकता है। वे सभी एक साथ कार्य करना शुरू करते हैं, लेकिन राजेश्वर 2 दिन बाद कार्य करना छोड़ देता है और विक्रम कार्य पूरा होने से 3 दिन पहले कार्य करना छोड़ देता है। कार्य कितने दिनों में पूरा होगा?",
+   o:["5 4/7 दिन","5 5/7 दिन","5 6/7 दिन","5 3/7 दिन"]},
+  {n:29, a:"c-amber", ex:"SSC GD 25 Jan., 2023 Shift-II",
+   en:"Ram, Ravi and Reena can complete a piece of work in 16, 20 and 24 days respectively. They started the work together but Ravi left 5 days before the completion of the work. In how many days did the other two together complete the work?",
+   hi:"राम, रवि और रीना किसी कार्य को क्रमशः 16, 20 और 24 दिनों में पूरा कर सकते हैं। उन्होंने साथ मिलकर कार्य शुरू किया लेकिन रवि ने कार्य पूरा होने से 5 दिन पहले कार्य करना छोड़ दिया। बाकी दोनों ने साथ मिलकर कार्य को कितने दिनों में पूरा किया?",
+   o:["10 5/34 दिन","8 4/37 दिन","12 5/48 दिन","11 6/37 दिन"]},
+  {n:30, a:"c-amber", ex:"SSC GD 19 Feb., 2025 Shift III",
+   en:"X can complete a task in 20 days, Y can complete the same task in 30 days, and Z can complete the same task in 36 days. Y and Z start the work, but they have to leave after 5 days. How many complete days will X take to finish the remaining work?",
+   hi:"X एक कार्य को 20 दिनों में, Y उसी कार्य को 30 दिनों में और Z उसी कार्य को 36 दिनों में पूरा कर सकता है। Y और Z कार्य शुरू करते हैं लेकिन 5 दिन बाद उन्हें कार्य छोड़ना पड़ता है। शेष कार्य को पूरा करने में X को कितने पूर्ण दिन लगेंगे?",
+   o:["15","12","13","14"]},
+
+  {n:31, t:"🔄 Type 5: Based on Alternate Days", c:"t-rose", a:"c-rose", ex:"SSC GD 25 Jan., 2023 Shift-III",
+   en:"A is three times as skilled a worker as B. A started the work and together they worked on alternate days and completed the work in 24 days. How many days will A alone take to complete the work?",
+   hi:"A, B से तीन गुना कुशल कारीगर है। A ने कार्य करना शुरू किया और दोनों ने मिलकर एकांतर दिनों में कार्य किया तथा 24 दिनों में कार्य पूरा कर दिया। A अकेले कार्य को पूरा करने में कितने दिन लेगा?",
+   o:["24","21","16","18"]},
+  {n:32, a:"c-rose", ex:"SSC GD 06 Feb., 2025 Shift-I",
+   en:"X can complete a work in 15 days, and Y can complete the same work in 20 days. If X and Y work on alternate days and X starts the work on the first day, then in how many days will the work be completed?",
+   hi:"X एक कार्य को 15 दिनों में पूरा कर सकता है और Y उसी कार्य को 20 दिनों में पूरा कर सकता है। यदि X और Y एकांतर दिनों में कार्य करते हैं और X पहले दिन कार्य शुरू करता है, तो कार्य कितने दिनों में पूरा होगा?",
+   o:["26 3/7 दिन","6 2/7 दिन","11 3/7 दिन","6 5/7 दिन"]},
+  {n:33, a:"c-rose", ex:"SSC GD 10 Feb., 2025 Shift III",
+   en:"P and Q can complete a piece of work in 28 days and 35 days respectively. P starts the work and they work alternately for one day each. In how many days will the whole work be completed?",
+   hi:"P और Q किसी कार्य को क्रमशः 28 दिन और 35 दिन में पूरा कर सकते हैं। P कार्य करना शुरू करता है और वे बारी-बारी से एक-एक दिन कार्य करते हैं। संपूर्ण कार्य कितने दिनों में पूरा होगा?",
+   o:["31","21","27","18"]},
+  {n:34, a:"c-rose", ex:"SSC GD 12 Feb., 2025 Shift III",
+   en:"A and B working separately can complete a work in 18 days and 24 days respectively. A starts the work and works for two consecutive days, while B works on the third day. This pattern continues till the work is completed. In how many days will the work be completed?",
+   hi:"A और B अलग-अलग तौर पर कार्य करते हुए क्रमशः 18 दिन और 24 दिन में एक कार्य को पूरा कर सकते हैं। A कार्य शुरू करता है और लगातार दो दिन कार्य करता है, जबकि B तीसरे दिन कार्य करता है। यह पैटर्न कार्य पूरा होने तक जारी रहता है। कार्य कितने दिनों में पूरा होगा?",
+   o:["23 2/3 दिन","14 3/5 दिन","19 1/2 दिन","16 2/3 दिन"]},
+  {n:35, a:"c-rose", ex:"SSC GD 07 Feb., 2025 Shift I",
+   en:"A and B can finish a piece of work in 30 days and 10 days respectively. If they work on alternate days starting from A, then in how many days will the work be completed?",
+   hi:"A और B किसी कार्य को क्रमशः 30 दिनों और 10 दिनों में पूरा कर सकते हैं। यदि वे A से शुरू करके बारी-बारी से एकांतर दिनों में कार्य करते हैं, तो कार्य कितने दिनों में पूरा होगा?",
+   o:["17","18","12","15"]},
+  {n:36, a:"c-rose", ex:"SSC GD 02 Feb., 2023 Shift-II",
+   en:"M, N and O can do a work in 22, 24 and 16 days respectively. If they work alternately for one day each; as M works on day 1, N works on day 2, O works on day 3 and then M works on day 4 and so on, then in approximately how many days will the work be completed?",
+   hi:"M, N और O क्रमशः 22, 24 और 16 दिनों में एक कार्य कर सकते हैं। यदि वे बारी-बारी से एक-एक दिन कार्य करते हैं, जैसे M पहले दिन, N दूसरे दिन और O तीसरे दिन कार्य करता है और फिर M चौथे दिन कार्य करता है, तो कार्य लगभग कितने दिनों में पूरा होगा?",
+   o:["20","19","17","14"]},
+  {n:37, a:"c-rose", ex:"SSC GD 27 Jan., 2023 Shift-I",
+   en:"P, Q and R can complete a work in 20, 30 and 60 days respectively. If Q and R help P every third day, how many days will it take to complete the work?",
+   hi:"P, Q और R किसी कार्य को क्रमशः 20, 30 और 60 दिनों में पूरा कर सकते हैं। यदि Q और R प्रत्येक तीसरे दिन P की सहायता करते हैं, तो कार्य पूरा करने में कितने दिन लगेंगे?",
+   o:["12","18","10","15"]},
+  {n:38, a:"c-rose", ex:"SSC GD 17 Feb., 2025 Shift III",
+   en:"A, B and C can complete a piece of work in 12, 20 and 15 days respectively. A, B and C complete the work by working on alternate days. C works on the first day, B works on the second day and A works on the third day and so on. In how many days will the work be completed?",
+   hi:"A, B और C किसी कार्य को क्रमशः 12, 20 और 15 दिनों में पूरा कर सकते हैं। C पहले दिन, B दूसरे दिन और A तीसरे दिन कार्य करता है तथा इसी क्रम में वे एकांतर दिनों में कार्य करते हैं। कार्य कितने दिनों में पूरा होगा?",
+   o:["12 1/3 दिन","13 1/5 दिन","11 2/3 दिन","13 1/4 दिन"]},
+  {n:39, a:"c-rose", ex:"SSC GD 18 Feb., 2025 Shift II",
+   en:"A, B, C and D working separately can complete a work in 5 days, 6 days, 8 days and 10 days respectively. In how many days can A and B together finish the work, if C and D help them on alternate days, starting with C?",
+   hi:"A, B, C और D अलग-अलग तौर पर किसी कार्य को क्रमशः 5, 6, 8 और 10 दिनों में पूरा कर सकते हैं। यदि C से शुरू करते हुए C और D एकांतर दिनों में A और B की सहायता करते हैं, तो वे कार्य कितने दिनों में पूरा करेंगे?",
+   o:["5 8/36 दिन","6 7/24 दिन","11 13/36 दिन","5 11/24 दिन"]},
+  {n:40, a:"c-rose", ex:"SSC GD 18 Feb., 2025 Shift III",
+   en:"A, B and C can finish a piece of work in 22 days, 24 days and 88 days respectively. If A works on the first day, C works on the second day, B works on the third day, A works on the fourth day and so on, then in how many days will the work be completed?",
+   hi:"A, B और C किसी कार्य को क्रमशः 22 दिन, 24 दिन और 88 दिन में पूरा कर सकते हैं। यदि A पहले दिन, C दूसरे दिन, B तीसरे दिन और A चौथे दिन कार्य करता है तथा इसी क्रम में कार्य जारी रहता है, तो कार्य कितने दिनों में पूरा होगा?",
+   o:["4 7/27 दिन","4 7/27 दिन","8 4/26 दिन","2 5/69 दिन"]},
+  {n:41, a:"c-rose", ex:"SSC GD 17 Feb., 2025 Shift III",
+   en:"A, B and C can finish a piece of work in 15 days, 30 days and 40 days respectively. A starts working on the first day, A and B work on the second day and A and C work on the third day. This pattern is repeated till the work is completed. In how many days will the work be completed?",
+   hi:"A, B और C किसी कार्य को क्रमशः 15, 30 और 40 दिनों में पूरा कर सकते हैं। A पहले दिन कार्य करता है, A और B दूसरे दिन तथा A और C तीसरे दिन कार्य करते हैं। यही क्रम कार्य पूरा होने तक दोहराया जाता है। कार्य कितने दिनों में पूरा होगा?",
+   o:["25 1/2 दिन","28 3/4 दिन","22 3/4 दिन","24 दिन"]},
+  {n:42, a:"c-rose", ex:"SSC GD 21 Feb., 2025 Shift II",
+   en:"Parth, Rizwan and Sangeeta can complete a piece of work in 40, 60 and 80 days respectively. In how many days can Parth complete the work with the help of Rizwan and Sangeeta every third day?",
+   hi:"पार्थ, रिजवान और संगीता किसी कार्य को क्रमशः 40, 60 और 80 दिनों में पूरा कर सकते हैं। पार्थ हर तीसरे दिन रिजवान और संगीता की सहायता से उस कार्य को कितने दिनों में पूरा कर सकता है?",
+   o:["29 4/5 दिन","28 4/5 दिन","29 3/13 दिन","28 3/13 दिन"]},
+  {n:43, a:"c-rose", ex:"SSC GD 18 Feb., 2025 Shift III",
+   en:"Avi can complete a task in 6 days, Avni in 8 days, Aarti in 12 days, and Rita in 16 days. They work one by one in a sequence for 1/4 of a day each (Avi, Avni, Aarti, Rita). When the work was completed, who was working at that moment?",
+   hi:"अवि एक कार्य को 6 दिनों में, अवनी 8 दिनों में, आरती 12 दिनों में और रीता 16 दिनों में पूरा कर सकती है। वे सभी एक-एक करके 1/4 दिन (अवि, अवनी, आरती, रीता) कार्य करते हैं। जब कार्य पूरा हुआ, उस समय कौन कार्य कर रहा था?",
+   o:["अवनी","रीता","अवि","आरती"]},
+  {n:44, a:"c-rose", ex:"SSC GD 19 Feb., 2025 Shift II",
+   en:"P, Q, R and S can complete a piece of work in 25 days, 30 days, 36 days and 40 days respectively. They work on rotation basis: Q on day 1, S on day 2, P on day 3, R on day 4, and so on. In how much time will the work be completed?",
+   hi:"P, Q, R और S किसी कार्य को क्रमशः 25, 30, 36 और 40 दिनों में पूरा कर सकते हैं। वे क्रमवार कार्य करते हैं: Q पहले दिन, S दूसरे दिन, P तीसरे दिन और R चौथे दिन। कार्य कितने समय में पूरा होगा?",
+   o:["26 7/30 दिन","23 11/15 दिन","29 4/27 दिन","31 17/25 दिन"]},
+  {n:45, a:"c-rose", ex:"SSC GD 25 Feb., 2025 Shift I",
+   en:"A, B, C and D can individually complete a piece of work in 30, 33, 36 and 44 days respectively. If A and B are assisted by C and D alternately for two days each (starting with C), in how many days can A and B together complete the work?",
+   hi:"A, B, C और D अलग-अलग किसी कार्य को क्रमशः 30, 33, 36 और 44 दिनों में पूरा कर सकते हैं। यदि A और B को C तथा D बारी-बारी से दो-दो दिन सहायता करते हैं (पहले C), तो A और B मिलकर कार्य को कितने दिनों में पूरा करेंगे?",
+   o:["8 5/36 दिन","6 7/24 दिन","11 13/57 दिन","5 5/11 दिन"]},
+  {n:46, a:"c-rose", ex:"SSC GD 06 Feb., 2023 Shift IV",
+   en:"A, B and C can complete a work in 4 days, 8 days and 16 days respectively. If all three work one day alternately (A, B, C...), find the number of days in which 175% of the work is completed.",
+   hi:"A, B और C एक कार्य को क्रमशः 4, 8 और 16 दिनों में पूरा कर सकते हैं। यदि तीनों बारी-बारी से एक-एक दिन (A, B, C...) कार्य करते हैं, तो 175% कार्य पूरा होने में कितने दिन लगेंगे?",
+   o:["9 days","11 days","12 days","5 days"]},
+  {n:47, t:"⚡ Type 6: Based on Efficiency", c:"t-teal", a:"c-teal", ex:"SSC GD 17 Jan., 2023 Shift I",
+   en:"A is twice as efficient as B and A takes 45 days less than B to complete a piece of work. Find the number of days in which they together can complete the work.",
+   hi:"A, B से दोगुना कुशल है और A किसी कार्य को पूरा करने में B से 45 दिन कम लेता है। वे दोनों मिलकर कार्य को कितने दिनों में पूरा करेंगे?",
+   o:["32 दिन","36 दिन","30 दिन","38 दिन"]},
+  {n:48, a:"c-teal", ex:"SSC GD 24 Feb., 2024 Shift II",
+   en:"A is four times as good a workman as B and together they can complete the work in 84/15 days. In how many days can A do that work alone?",
+   hi:"A, B से चार गुना कुशल कारीगर है और दोनों मिलकर एक कार्य को 84/15 दिनों में पूरा कर सकते हैं। A अकेले उस कार्य को कितने दिनों में पूरा करेगा?",
+   o:["9 दिन","7 दिन","10 दिन","15 दिन"]},
+  {n:49, a:"c-teal", ex:"SSC GD 23 Jan., 2023 Shift I",
+   en:"Kuldeep is twice as efficient as Manish in doing a work. Working together they can complete a work in 36 days. Kuldeep alone can complete that work in ______.",
+   hi:"कुलदीप किसी कार्य को करने में मनीष से दोगुना कुशल है। दोनों मिलकर एक कार्य को 36 दिनों में पूरा कर सकते हैं। कुलदीप अकेले उस कार्य को कितने दिनों में पूरा करेगा?",
+   o:["54 days","50 days","56 days","52 days"]},
+  {n:50, a:"c-teal", ex:"SSC GD 07 Feb., 2025 Shift III",
+   en:"The number of days taken by A to finish a work is twice that of B. The days taken by C is half that of B. A can finish in 12 days. If B works on day 1, A on day 2, C on day 3 and so on, in how many days will the work be completed?",
+   hi:"A द्वारा किसी कार्य को समाप्त करने में लगने वाले दिनों की संख्या B की दोगुनी है और C की B की आधी है। A 12 दिनों में पूरा कर सकता है। यदि B पहले, A दूसरे, C तीसरे दिन कार्य करता है, तो कार्य कितने दिनों में पूरा होगा?",
+   o:["5","5.75","5.25","5.5"]},
+  {n:51, a:"c-teal", ex:"SSC GD 24 Jan., 2023 Shift IV",
+   en:"Amrit works three times better than Bhagat. Hence Amrit is able to complete work in 50 days less than Bhagat. Find the time (in days) in which they together can complete the work.",
+   hi:"अमृत, भगत की अपेक्षा तीन गुना अच्छा कार्य करता है। इसलिए अमृत किसी कार्य को भगत से 50 दिन कम में पूरा कर सकता है। वे दोनों मिलकर उस कार्य को कितने दिनों में पूरा कर सकते हैं?",
+   o:["19 5/4 days","18 3/4 days","17 4/3 days","15 3/4 days"]},
+  {n:52, a:"c-teal", ex:"SSC GD 24 Feb., 2024 Shift IV",
+   en:"Shyam can complete 3/5 of a work in 10 days. Rakhi is 1.5 times efficient than Shyam. In how many days will Rakhi alone complete the same work?",
+   hi:"श्याम किसी कार्य का 3/5 भाग 10 दिनों में पूरा कर सकता है। राखी, श्याम से 1.5 गुना कुशल है। राखी अकेले उसी कार्य को कितने दिनों में पूरा करेगी?",
+   o:["18 दिन","20 दिन","100/9 दिन","22 दिन"]},
+  {n:53, a:"c-teal", ex:"SSC GD 22 Feb., 2024 Shift I",
+   en:"Amar is 10 percent more efficient than Sachin. If Sachin alone can complete a work in 44 days, then in how many days will Amar alone complete the same work?",
+   hi:"अमर, सचिन से 10 प्रतिशत अधिक कुशल है। यदि सचिन अकेले किसी कार्य को 44 दिनों में पूरा कर सकता है, तो अमर अकेले उसी कार्य को कितने दिनों में पूरा करेगा?",
+   o:["47 दिन","45 दिन","52 दिन","40 दिन"]},
+
+  {n:54, t:"🚪 Type 7: Work Left by One & Completed by Other", c:"t-indigo", a:"", ex:"SSC GD 10 Feb., 2025 Shift I",
+   en:"A and B can complete a piece of work in 25 days and 30 days respectively. They work together for 6 days, then P replaced B and the work was completed in next 8 days. How much time will P alone take to complete the same work?",
+   hi:"A और B किसी कार्य को क्रमशः 25 और 30 दिनों में पूरा कर सकते हैं। उन्होंने 6 दिनों तक साथ मिलकर कार्य किया। उसके बाद B के स्थान पर P आ गया और अगले 8 दिनों में कार्य पूरा हो गया। P अकेले उसी कार्य को पूरा करने में कितना समय लेगा?",
+   o:["25 1/2 दिन","33 1/3 दिन","30 2/5 दिन","25 3/4 दिन"]},
+  {n:55, ex:"SSC GD 23 Feb., 2024 Shift IV",
+   en:"A can complete a work in 55 days. He works for 20 days and then B completes the remaining work alone in 49 days. How many days will it take for both of them together to complete the same work?",
+   hi:"A एक कार्य को 55 दिनों में पूरा कर सकता है। वह 20 दिनों तक कार्य करता है और फिर B शेष कार्य को अकेले 49 दिनों में पूरा करता है। दोनों मिलकर उसी कार्य को कितने दिनों में पूरा करेंगे?",
+   o:["385/12 दिन","124/5 दिन","445/14 दिन","514/55 दिन"]},
+  {n:56, ex:"SSC GD 24 Jan., 2023 Shift I",
+   en:"Jack can do a piece of work in 30 days. Rohan can do the work in 14 days. Jack started the work alone. After how many days should Rohan join him, so that the work is finished in 15 days?",
+   hi:"जैक एक कार्य को 30 दिनों में कर सकता है। रोहन उसी कार्य को 14 दिनों में कर सकता है। जैक ने अकेले कार्य शुरू किया। कितने दिनों बाद रोहन को उसके साथ जुड़ना चाहिए ताकि कार्य 15 दिनों में पूरा हो जाए?",
+   o:["5 days","8 days","7 days","4 days"]},
+  {n:57, ex:"SSC GD 26 Feb., 2024 Shift IV",
+   en:"X alone can complete a work in 20 days and Y alone can complete the same work in 50 days. They both start the work together but after 5 days X leaves the work. How much time will Y take to complete the remaining work?",
+   hi:"X अकेले किसी कार्य को 20 दिनों में पूरा कर सकता है और Y अकेले उसी कार्य को 50 दिनों में पूरा कर सकता है। दोनों साथ मिलकर कार्य शुरू करते हैं लेकिन 5 दिनों बाद X काम छोड़ देता है। शेष कार्य को पूरा करने में Y को कितना समय लगेगा?",
+   o:["35 दिन","37 दिन","32.5 दिन","36 दिन"]},
+  {n:58, ex:"SSC GD 20 Feb., 2024 Shift III",
+   en:"A and B alone can complete a work in 20 days and 60 days respectively. They started the work together but A left the work after some days and B completed the remaining work in 12 days. After how many days from the beginning of the work did A leave the work?",
+   hi:"A और B अकेले किसी कार्य को क्रमशः 20 और 60 दिनों में पूरा कर सकते हैं। उन्होंने एक साथ कार्य शुरू किया लेकिन A ने कुछ दिनों बाद काम छोड़ दिया और B ने शेष कार्य 12 दिनों में पूरा किया। कार्य शुरू होने के कितने दिनों बाद A ने काम छोड़ा?",
+   o:["12 दिन","10 दिन","15 दिन","9 दिन"]},
+  {n:59, ex:"SSC GD 26 Feb., 2024 Shift IV",
+   en:"X alone can complete a work in 20 days and Y alone can complete the same work in 12 days. They both start the work together but after 4 days X leaves the work. How much time will Y take to complete the remaining work?",
+   hi:"X अकेले किसी कार्य को 20 दिनों में और Y अकेले उसी कार्य को 12 दिनों में पूरा कर सकता है। दोनों मिलकर कार्य शुरू करते हैं लेकिन 4 दिनों बाद X काम छोड़ देता है। शेष कार्य को पूरा करने में Y को कितना समय लगेगा?",
+   o:["3.5 दिन","3.7 दिन","5.6 दिन","3.6 दिन"]},
+  {n:60, ex:"SSC GD 23 Jan., 2023 Shift IV",
+   en:"Two persons P and Q working together can complete a work in 18 days. Q alone can do it in 36 days. Q started the work and left the work after working for 6 days. Then P took over the rest of the work. In how many days will P take to complete the remaining work?",
+   hi:"दो व्यक्ति P और Q मिलकर किसी कार्य को 18 दिनों में पूरा कर सकते हैं। Q अकेले इसे 36 दिनों में कर सकता है। Q ने कार्य शुरू किया और 6 दिन काम करने के बाद छोड़ दिया। फिर P ने शेष कार्य अपने हाथ में ले लिया। P शेष कार्य को कितने दिनों में पूरा करेगा?",
+   o:["30 दिन","40 दिन","50 दिन","20 दिन"]},
+  {n:61, ex:"SSC GD 30 Jan., 2023 Shift II",
+   en:"Anay does 5/11th of the work in 10 days and Rohan does 5/6th of the same work in 15 days. They started working together but Rohan left the work 5 days before its completion and Anay completed the work. Find the number of days after which Rohan left the work.",
+   hi:"अनय 10 दिनों में कार्य का 5/11 भाग करता है और रोहन 15 दिनों में उसी कार्य का 5/6 भाग करता है। दोनों ने साथ काम शुरू किया लेकिन रोहन ने कार्य पूरा होने से 5 दिन पहले काम छोड़ दिया और अनय ने कार्य पूरा किया। रोहन ने कितने दिनों बाद कार्य छोड़ा?",
+   o:["186/9 days","140/9 days","153/20 days","177/20 days"]},
+  {n:62, ex:"SSC GD 17 Jan., 2023 Shift IV",
+   en:"Sonu alone can make a table in 125 days while Monu alone can make it in 250 days. Monu starts the work and works for 75 days. In how many days can Sonu complete the remaining work?",
+   hi:"सोनू अकेले एक मेज को 125 दिनों में बना सकता है जबकि मोनू अकेले इसे 250 दिनों में बना सकता है। मोनू काम शुरू करता है और 75 दिनों तक काम करता है। सोनू शेष कार्य कितने दिनों में पूरा करेगा?",
+   o:["135 दिन","100 दिन","120 दिन","87.5 दिन"]},
+  {n:63, ex:"SSC GD 17 Jan., 2023 Shift IV",
+   en:"A, B and C can do a piece of work in 42, 56 and 63 days respectively. They started the work together but A left 10 days before the completion of the work while B left 12 days before the completion of the work. Find the number of days (approximately) taken to complete the total work.",
+   hi:"A, B और C किसी कार्य को क्रमशः 42, 56 और 63 दिनों में पूरा कर सकते हैं। उन्होंने साथ मिलकर कार्य शुरू किया लेकिन A ने कार्य पूरा होने से 10 दिन पहले और B ने कार्य पूरा होने से 12 दिन पहले काम छोड़ दिया। कुल कार्य पूरा करने में लगभग कितने दिन लगे?",
+   o:["15 days","25 days","24 days","29 days"]},
+  {n:64, ex:"SSC GD 17 Jan., 2023 Shift IV",
+   en:"Riya can do a piece of work in 12 days, Rita in 18 days and Geeta in 24 days. Rita and Geeta worked together for 6 days and then Riya replaced Geeta. In how many days was the total work completed?",
+   hi:"रिया किसी कार्य को 12 दिनों में, रीता 18 दिनों में और गीता 24 दिनों में पूरा कर सकती है। रीता और गीता ने 6 दिनों तक एक साथ काम किया और फिर गीता की जगह रिया ने ले ली। कुल कार्य कितने दिनों में पूरा हुआ?",
+   o:["12 days","17 days","9 days","8 days"]},
+  {n:65, ex:"SSC GD 07 Dec., 2021 Shift III",
+   en:"A can do a piece of work in 18 days and B can do the same work in 30 days. Together they worked for 6 days. The remaining work was completed by C alone in 7 days. In how many days will A, B and C together complete the same work?",
+   hi:"A किसी कार्य को 18 दिनों में और B उसी कार्य को 30 दिनों में पूरा कर सकता है। दोनों ने मिलकर 6 दिनों तक काम किया। शेष कार्य C ने अकेले 7 दिनों में पूरा किया। A, B और C मिलकर उसी कार्य को कितने दिनों में पूरा करेंगे?",
+   o:["11 3/7 दिन","9 3/7 दिन","7 3/7 दिन","6 3/7 दिन"]},
+
+  {n:66, t:"🧩 Type 8: When a Part of Work is Done", c:"t-emerald", a:"c-emerald", ex:"SSC GD 21 Feb., 2024 Shift IV",
+   en:"Aman can do a work in 28 days. What part of the total work can he complete in 8 days?",
+   hi:"अमन एक काम को 28 दिनों में कर सकता है। वह कुल काम का कितना भाग 8 दिनों में पूरा कर सकता है?",
+   o:["3/7","3/8","4/7","2/7"]},
+  {n:67, a:"c-emerald", ex:"SSC GD 22 Feb., 2024 Shift I",
+   en:"A can do a work in 7 1/2 hours and B can do the same work in 10 1/2 hours. If they work together for 3 1/2 hours, then what part of the work will be left out?",
+   hi:"A एक काम को 7 1/2 घंटों में कर सकता है और B वही काम 10 1/2 घंटों में कर सकता है। अगर वे एक साथ 3 1/2 घंटे तक काम करते हैं, तो काम का कितना भाग शेष बचेगा?",
+   o:["3/5","4/5","1/5","2/5"]},
+  {n:68, a:"c-emerald", ex:"SSC GD 26 Feb., 2024 Shift I",
+   en:"C alone can complete a work in 50 days and D alone can complete the same work in half the time taken by C. In how many days can both of them together complete 3/10th of the total work?",
+   hi:"C अकेले एक काम को 50 दिनों में पूरा कर सकता है और D अकेले उसी काम को C द्वारा लिए गए समय के आधे समय में पूरा कर सकता है। वे दोनों साथ मिलकर कुल काम का 3/10 भाग कितने दिनों में पूरा कर सकते हैं?",
+   o:["4 दिन","6 दिन","6.5 दिन","5 दिन"]},
+  {n:69, a:"c-emerald", ex:"SSC GD 22 Feb., 2024 Shift IV",
+   en:"Anil can complete a work in 80 days. What percentage of the total work can Anil complete in 30 days?",
+   hi:"अनिल एक काम को 80 दिनों में पूरा कर सकता है। अनिल 30 दिनों में कुल काम का कितना प्रतिशत काम पूरा कर सकता है?",
+   o:["38 प्रतिशत","40 प्रतिशत","37.5 प्रतिशत","42 प्रतिशत"]},
+  {n:70, a:"c-emerald", ex:"SSC GD 22 Feb., 2024 Shift II",
+   en:"Manish alone can complete a work in 48 days and Pratap alone can complete the same work in half the time of Manish. In how many days can both of them together complete 1/4th of the total work?",
+   hi:"मनीष अकेले एक काम को 48 दिनों में कर सकता है और प्रताप अकेले उसी काम को मनीष के आधे समय में पूरा कर सकता है। वे दोनों साथ मिलकर कुल काम का 1/4 भाग कितने दिनों में पूरा कर सकते हैं?",
+   o:["4 दिन","5 दिन","6 दिन","4.5 दिन"]},
+  {n:71, a:"c-emerald", ex:"SSC GD 20 Feb., 2024 Shift I",
+   en:"R can complete a work in 90 days. What percentage of the total work can be completed by R in 45 days?",
+   hi:"R एक काम को 90 दिनों में पूरा कर सकता है। कुल काम का कितना प्रतिशत काम R द्वारा 45 दिनों में पूरा किया जा सकता है?",
+   o:["65%","50%","70%","56%"]},
+  {n:72, a:"c-emerald", ex:"SSC GD 23 Feb., 2023 Shift I",
+   en:"P can complete a work in 14 days. What part of the total work can be completed by P in 4 days?",
+   hi:"P एक काम को 14 दिनों में पूरा कर सकता है। 4 दिनों में P द्वारा कुल काम का कितना भाग पूरा किया जा सकता है?",
+   o:["4/9","2/7","3/8","6/7"]},
+
+  {n:73, t:"⚙️ Type 9: Based on MDH Formula", c:"t-violet", a:"c-violet", ex:"SSC GD 23 Feb., 2024 Shift III",
+   en:"If 15 men can build a house in 18 days, then in how many days will 12 men build the same house?",
+   hi:"यदि 15 आदमी एक घर को 18 दिनों में बना सकते हैं, तो 12 आदमी उसी घर को कितने दिनों में बनाएंगे?",
+   o:["19 दिन","22.5 दिन","18 दिन","20 दिन"]},
+  {n:74, a:"c-violet", ex:"SSC GD 27 Jan., 2023 Shift II",
+   en:"If 6 men can complete a work in 4 days and 3 women can do the same work in 7 days, then find the time taken to complete the same work by 8 men and 3 women.",
+   hi:"यदि 6 पुरुष किसी काम को 4 दिनों में पूरा कर सकते हैं और 3 महिलाएँ उसी काम को 7 दिनों में पूरा कर सकती हैं, तो उसी काम को 8 पुरुषों और 3 महिलाओं द्वारा पूरा करने में लगने वाला समय ज्ञात कीजिए।",
+   o:["21/10 दिन","24/13 दिन","25/12 दिन","22/15 दिन"]},
+  {n:75, a:"c-violet", ex:"SSC GD 05 Feb., 2025 Shift III",
+   en:"4 men and 3 women can complete a piece of work in 6 days, and 5 men and 7 women can complete the same work in 4 days. How much time will 8 men and 6 women take to complete the same work?",
+   hi:"4 पुरुष और 3 महिलाएँ एक कार्य को 6 दिन में पूरा करते हैं तथा 5 पुरुष और 7 महिलाएँ उसी कार्य को 4 दिन में पूरा कर सकते हैं। 8 पुरुष और 6 महिलाएँ उसी कार्य को पूरा करने में कितना समय लेंगे?",
+   o:["3 दिन","9 दिन","8 दिन","6 दिन"]},
+  {n:76, a:"c-violet", ex:"",
+   en:"If 5 men or 8 women can do a piece of work in 12 days. How many days will be taken by 2 men and 4 women to do the same work?",
+   hi:"यदि 5 पुरुष या 8 महिलाएँ एक काम को 12 दिनों में कर सकते हैं, तो 2 पुरुष तथा 4 महिलाएँ उसी काम को कितने दिनों में कर सकते हैं?",
+   o:["15 days","13 1/2 days","13 1/3 days","10 days"]},
+  {n:77, a:"c-violet", ex:"SSC GD 20 Feb., 2024 Shift II",
+   en:"If 72 bookbinders can bind 720 books in 22 days, then how many bookbinders will be required to bind 660 books in 12 days?",
+   hi:"यदि 72 जिल्दसाज 720 पुस्तकों की जिल्दबंदी 22 दिनों में कर सकते हैं, तो 12 दिनों में 660 पुस्तकों की जिल्दबंदी करने के लिए कितने जिल्दसाजों की आवश्यकता होगी?",
+   o:["123","120","121","124"]},
+  {n:78, a:"c-violet", ex:"SSC GD 24 Feb., 2024 Shift II",
+   en:"If 25 workers can build a wall in 10 days, then how many days will it take for 20 workers to build the same wall?",
+   hi:"यदि 25 श्रमिक एक दीवार को 10 दिनों में बना सकते हैं, तो 20 श्रमिकों को उसी दीवार को बनाने में कितने दिन लगेंगे?",
+   o:["21/2 दिन","25/2 दिन","23/3 दिन","25/4 दिन"]},
+  {n:79, a:"c-violet", ex:"SSC GD 13 Feb., 2025 Shift III",
+   en:"54 persons can complete a work in 48 days. After 8 days of work, 36 more persons joined them. How many days will they now take to complete the remaining work?",
+   hi:"54 व्यक्ति एक कार्य को 48 दिनों में पूरा कर सकते हैं। 8 दिनों के कार्य के बाद, 36 और व्यक्ति उनके साथ जुड़ गए। अब शेष कार्य को पूरा करने में उन्हें कितने दिन लगेंगे?",
+   o:["28","20","32","24"]},
+  {n:80, a:"c-violet", ex:"SSC GD 05 Feb., 2025 Shift I",
+   en:"A work can be completed by 20 men, or 30 women, or 50 boys in one day. 2 men and 5 boys work on alternate days and 6 women work on all days. If the men start the work on the first day, the work is completed in ...... days.",
+   hi:"एक कार्य को 20 पुरुष, या 30 महिलाएँ, या 50 लड़के एक दिन में पूरा कर सकते हैं। 2 पुरुष और 5 लड़के एकांतर दिनों में कार्य करते हैं और 6 महिलाएँ सभी दिन कार्य करती हैं। यदि पुरुष पहले दिन कार्य शुरू करते हैं, तो कार्य ........ दिनों में पूरा हो जाता है।",
+   o:["4 1/3","4 1/4","3 1/4","3 1/3"]},
+  {n:81, a:"c-violet", ex:"SSC GD 24 Jan., 2023 Shift III",
+   en:"Two men do as much work as three women, and five women do as much work as seven boys. If 16 men can complete a piece of work in 2 days, then in how many days will two boys complete the work?",
+   hi:"दो पुरुष तीन महिलाओं के बराबर काम करते हैं और पाँच महिलाएँ सात लड़कों के बराबर काम करती हैं। यदि 16 पुरुष एक काम को 2 दिनों में पूरा कर सकते हैं, तो दो लड़के कितने दिनों में काम पूरा करेंगे?",
+   o:["36.3","23.8","33.6","28.3"]},
+  {n:82, a:"c-violet", ex:"SSC GD 25 Feb., 2025 Shift II",
+   en:"10 men or 15 women are required to complete a work in 8 days. If 'x' men and 'y' women are required to complete the work in 12 days, then which of the following equations is correct?",
+   hi:"किसी कार्य को 8 दिनों में पूरा करने के लिए 10 पुरुष या 15 महिलाओं की आवश्यकता होती है। यदि 12 दिनों में कार्य पूरा करने के लिए 'x' पुरुषों और 'y' महिलाओं की आवश्यकता हो, तो निम्नलिखित में से कौन-सा समीकरण सही है?",
+   o:["2x + 3y = 20","3x + 2y = 30","3x + 2y = 20","2x + 3y = 30"]},
+
+  {n:83, t:"💰 Type 10: Wages", c:"t-amber", a:"c-amber", ex:"SSC GD 07 Feb., 2025 Shift I",
+   en:"Abhishek and Deepanshi undertake a task for ₹1,000. Abhishek alone can do it in 5 days and Deepanshi alone can do it in 10 days. With the help of Chitransh they finish it in 2 days. How much should Chitransh be paid for his contribution?",
+   hi:"अभिषेक और दीपांशी ₹1,000 में किसी कार्य का जिम्मा लेते हैं। अभिषेक अकेले इसे 5 दिनों में कर सकता है और दीपांशी अकेले इसे 10 दिनों में कर सकती है। चित्रांश की मदद से वे इसे 2 दिनों में पूरा कर लेते हैं। चित्रांश को उसके योगदान के लिए कितना भुगतान किया जाना चाहिए?",
+   o:["₹500","₹200","₹300","₹400"]},
+  {n:84, a:"c-amber", ex:"SSC GD 26 Feb., 2024 Shift I",
+   en:"Mohan and Rohan did a work for ₹3300. Mohan alone can complete the work in 10 days and Rohan alone can complete the same work in 12 days. If both of them work together, what will be the difference between the amount of money they receive?",
+   hi:"मोहन और रोहन ने ₹3300 में एक काम किया। मोहन अकेले उस काम को 10 दिनों में पूरा कर सकता है और रोहन अकेले उसी काम को 12 दिनों में पूरा कर सकता है। यदि वे दोनों एक साथ मिलकर काम करते हैं, तो उन्हें प्राप्त होने वाली धनराशि के बीच का अंतर कितना होगा?",
+   o:["₹370","₹400","₹350","₹300"]},
+  {n:85, a:"c-amber", ex:"SSC GD 13 Feb., 2025 Shift II",
+   en:"A, B and C working separately can complete a piece of work in 5, 8 and 6 days respectively. If all of them work together and earn ₹22,774 for the whole work, find the difference between the shares of B and C.",
+   hi:"A, B और C अलग-अलग तौर पर कार्य करते हुए किसी कार्य को क्रमशः 5, 8 और 6 दिनों में पूरा कर सकते हैं। यदि वे सभी एक साथ कार्य करते हैं और पूरे कार्य के लिए ₹22,774 अर्जित करते हैं, तो B और C के हिस्से के बीच का अंतर ज्ञात कीजिए।",
+   o:["₹1,560","₹1,840","₹2,010","₹1,930"]},
+
+  {n:86, t:"🎯 Type 11: Miscellaneous Questions", c:"t-rose", a:"c-rose", ex:"SSC GD 03 Mar., 2019 Shift-I",
+   en:"A, B and C can do a piece of work in 12, 15 and 30 days respectively. If they work together, find the ratio in which the amount is to be distributed?",
+   hi:"A, B और C क्रमशः 12, 15 और 30 दिनों में एक कार्य कर सकते हैं। यदि वे एक साथ कार्य करते हैं, तो वह अनुपात ज्ञात करें जिसमें राशि वितरित की जानी है।",
+   o:["5 : 4 : 2","2 : 5 : 4","4 : 5 : 2","2 : 4 : 5"]},
+  {n:87, a:"c-rose", ex:"SSC GD 21 Feb., 2024 Shift III",
+   en:"Seema can complete a work in 120 days, Anjali can complete the same work in 144 days and Sonia can complete the same work in 180 days. If all three of them do the work together and they are paid ₹3300, then what is Anjali's share in the payment?",
+   hi:"सीमा एक काम को 120 दिनों में पूरा कर सकती है, अंजलि उसी काम को 144 दिनों में पूरा कर सकती है और सोनिया उसी काम को 180 दिनों में पूरा कर सकती है। यदि वे तीनों उस काम को एक साथ मिलकर करती हैं और उन्हें ₹3300 का भुगतान किया जाता है, तो भुगतान में से अंजलि का हिस्सा कितना है?",
+   o:["₹1100","₹2500","₹2000","₹1700"]},
+  {n:88, a:"c-rose", ex:"SSC GD 06 Feb., 2025 Shift II",
+   en:"A can do half of a job in three-fourth the time taken by B. If both of them together can complete the job in 66 days, then how many days will B alone take to complete the job?",
+   hi:"किसी काम को करने में B को जितना समय लगता है, उसके तीन-चौथाई समय में A वही काम आधा कर पाता है। यदि दोनों मिलकर काम को 66 दिनों में पूरा करते हैं, तो B को अकेले वह काम पूरा करने में कितने दिन लगेंगे?",
+   o:["110","66","90","55"]},
+  {n:89, a:"c-rose", ex:"SSC GD 30 Jan., 2023 Shift III",
+   en:"Susan can do the work of binding 100 books in 20 hours. Susan and Pragati together can do the work of binding 600 books in 80 hours. In how much time can Pragati alone complete the work of 60 books?",
+   hi:"सुसान 100 पुस्तकों को बाँधने का कार्य 20 घंटे में कर सकती है। सुसान तथा प्रगति साथ मिलकर 80 घंटे में 600 पुस्तकों को बाँधने का कार्य कर सकती हैं। प्रगति अकेले 60 पुस्तकों को बाँधने का कार्य कितने समय में पूरा कर सकती है?",
+   o:["24 hours","6 hours","15 hours","12 hours"]},
+  {n:90, a:"c-rose", ex:"SSC GD 17 Feb., 2025 Shift I",
+   en:"Q and R work on alternate days to complete a task, with Q starting on the first day. Q alone can complete the task in 56 days. If the task is completed in 37.5 days, then in how many days can R alone complete half of the same task?",
+   hi:"किसी कार्य को करने के लिए Q और R एकांतर दिनों में कार्य करते हैं, जिसमें Q पहले दिन कार्य शुरू करता है। Q अकेले कार्य को 56 दिनों में पूरा कर सकता है। यदि कार्य 37.5 दिनों में पूरा हो जाता है, तो R अकेले उसी कार्य का आधा भाग कितने दिनों में पूरा कर सकता है?",
+   o:["21 दिन","14 दिन","28 दिन","7 दिन"]},
+  {n:91, a:"c-rose", ex:"SSC GD 05 Feb., 2025 Shift II",
+   en:"To complete a certain task, A and B work alternately on alternate days, with B starting on the first day. A alone can complete the task in 22 days. If the task is completed in 11 1/2 days, then in how many days will B alone complete 3/4 part of the original task?",
+   hi:"किसी निश्चित कार्य को करने के लिए A और B बारी-बारी से एक-एक दिन कार्य करते हैं, जिसमें B पहले दिन कार्य करना शुरू करता है। A अकेले उस कार्य को 22 दिनों में पूरा कर सकता है। यदि कार्य 11 1/2 दिनों में पूरा हो जाता है, तो B अकेले मूल कार्य का 3/4 भाग कितने दिनों में पूरा करेगा?",
+   o:["9 दिन","8 दिन","7 दिन","6 दिन"]},
+  {n:92, a:"c-rose", ex:"SSC GD 25 Jan., 2023 Shift-I",
+   en:"Raj takes twice as much time as Sujay and three times as much time as Raunak to complete a work. If Sujay alone can complete the work in 6 days, then in how many days can all three together complete the same work?",
+   hi:"एक कार्य को समाप्त करने में राज, सुजय से दोगुना तथा रौनक से तीन गुना समय लेता है। यदि सुजय अकेले उस कार्य को 6 दिन में पूरा कर सकता है, तो तीनों मिलकर उसी कार्य को कितने दिनों में पूरा कर सकते हैं?",
+   o:["2 days","1 days","4 days","3 days"]},
+  {n:93, a:"c-rose", ex:"SSC GD 20 Feb., 2025 Shift III",
+   en:"One-third of a task is completed by P in 4 days, and one-fourth of the same task is completed by Q in 6 days. P and Q together work for 6 days, and the remaining task is completed by R in 2 days. R alone can complete the entire task in ____ days.",
+   hi:"किसी कार्य का एक-तिहाई भाग P द्वारा चार दिनों में पूरा किया जाता है और उसी कार्य का एक-चौथाई भाग Q द्वारा छह दिनों में पूरा किया जाता है। P और Q मिलकर छह दिन कार्य करते हैं और शेष कार्य R द्वारा दो दिनों में पूरा किया जाता है। R अकेले संपूर्ण कार्य कितने दिनों में पूरा कर सकता है?",
+   o:["6","12","9","8"]}
+];
+
+const watermarkSVG = `
+  <div class="page-frame"></div>
+  <div class="watermark-container">
+    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <g transform="rotate(-35 200 200)">
+        <text x="50%" y="48%" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="bold" fill="#1e3a8a">BHAWANI ACADEMY</text>
+        <text x="50%" y="56%" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#f59e0b">DHALIARA</text>
+      </g>
+    </svg>
+  </div>`;
+
+const heroBanner = `
+  <div class="main-banner">
+    <div class="banner-top-row">
+      <span class="pill-badge pill-teal">📘 Chapter 12</span>
+      <span class="pill-badge pill-gold">🏆 93 TCS PYQs</span>
+    </div>
+    <h1>🎓 BHAWANI ACADEMY DHALIARA</h1>
+    <div class="sub-title">⏱️ TIME AND WORK (समय और कार्य) — Type-Wise Master Sheet</div>
+    <div class="exam-strip">🎯 Target: SSC GD • HP Patwari • HP Police • Agniveer</div>
+  </div>
+  <div class="formula-box">
+    <span class="f-title">⚡ Formulas and Concepts (महत्वपूर्ण सूत्र एवं अवधारणाएँ)</span>
+    <table class="formula-grid">
+      <tr>
+        <td><span class="f-tag">1</span> <b>M &amp; N Together:</b> Time = (a × b)/(a + b) days</td>
+        <td><span class="f-tag">6</span> <b>Left Before Completion (d days):</b> (ab + bd)/(a + b) days</td>
+      </tr>
+      <tr>
+        <td><span class="f-tag">2</span> <b>3 Persons (XY, YZ, ZX):</b> 2abc/(ab + bc + ca) days</td>
+        <td><span class="f-tag">7</span> <b>Alternate Days:</b> M = Man, D = Days, T = Time</td>
+      </tr>
+      <tr>
+        <td><span class="f-tag">3</span> <b>One Person Alone:</b> Time = (ab)/(a − b) days</td>
+        <td><span class="f-tag">8</span> <b>Wages:</b> Total = Per day × Days (Ratio of Efficiency)</td>
+      </tr>
+      <tr>
+        <td><span class="f-tag">4</span> <b>Part of Work (P/Q in N):</b> Total = (Q/P) × N days</td>
+        <td><span class="f-tag">9</span> <b>Y is P% More Efficient:</b> a × 100/(100 + P) days</td>
+      </tr>
+      <tr>
+        <td><span class="f-tag">5</span> <b>Remaining Work (N):</b> [ab − (a+b)×d]/a days</td>
+        <td><span class="f-tag">10</span> <b>Men/Boys/Women:</b> a / (X₁/X + Y₁/Y + Z₁/Z) days</td>
+      </tr>
+    </table>
+  </div>`;
+
+const miniHeader = `
+  <div class="mini-header">
+    <span>⏱️ BHAWANI ACADEMY DHALIARA — CHAPTER 12: TIME AND WORK (समय और कार्य)</span>
+    <span class="mh-right">SSC GD | PATWARI | HP POLICE</span>
+  </div>`;
+
+function renderQuestion(q) {
+  const num = String(q.n).padStart(2, '0');
+  const ans = answerKey[q.n];
+  let html = '';
+  if (q.t) {
+    html += `<div class="type-header ${q.c}">${q.t}</div>`;
+  }
+  html += `
+    <div class="q-block ${q.a || ''}" data-ans="${ans}">
+      <div class="q-meta">
+        <span class="q-num">Q${num}</span>
+        ${q.ex ? `<span class="q-exam">${q.ex}</span>` : ''}
+      </div>
+      <div class="q-en">${q.en}</div>
+      <div class="q-hi">${q.hi}</div>
+      <table class="opts">
+        <tr>
+          <td class="opt-btn" data-opt="A"><span class="opt-label">A</span> ${q.o[0]}</td>
+          <td class="opt-btn" data-opt="B"><span class="opt-label">B</span> ${q.o[1]}</td>
+        </tr>
+        <tr>
+          <td class="opt-btn" data-opt="C"><span class="opt-label">C</span> ${q.o[2]}</td>
+          <td class="opt-btn" data-opt="D"><span class="opt-label">D</span> ${q.o[3]}</td>
+        </tr>
+      </table>
+    </div>`;
+  return html;
+}
+
+function buildAnswerKeyHTML() {
+  let rows = '';
+  for (let i = 1; i <= 93; i += 10) {
+    rows += '<tr>';
+    for (let j = i; j < i + 10; j++) {
+      if (j <= 93) {
+        rows += `<td><span class="ak-q">${j}.</span><span class="ak-a">${answerKey[j]}</span></td>`;
+      } else {
+        rows += '<td></td>';
+      }
+    }
+    rows += '</tr>';
+  }
+  return `
+    <div id="answer-key-box" class="grand-ans-container hidden-key">
+      <div class="grand-ans-title">🔑 Official Answer Key (उत्तरमाला) — Q1 to Q93</div>
+      <table class="ans-table">${rows}</table>
+    </div>`;
+}
+
+// Pagination: 14 questions on Page 1 (leaves room for Banner + 10 Formulas), 16 per subsequent page
+const pageSizes = [14, 16, 16, 16, 16, 15];
+let idx = 0;
+const root = document.getElementById('pages-root');
+
+pageSizes.forEach((size, pIdx) => {
+  const slice = questions.slice(idx, idx + size);
+  idx += size;
+  const mid = Math.ceil(slice.length / 2);
+  const left = slice.slice(0, mid).map(renderQuestion).join('');
+  const right = slice.slice(mid).map(renderQuestion).join('');
+  const isLast = (pIdx === pageSizes.length - 1);
+
+  const pageHTML = `
+    <div class="page-wrapper">
+      ${watermarkSVG}
+      <div class="content-layer">
+        ${pIdx === 0 ? heroBanner : miniHeader}
+        <table class="layout-table">
+          <tbody>
+            <tr>
+              <td class="col col-left">${left}</td>
+              <td class="col col-right">${right}</td>
+            </tr>
+          </tbody>
+        </table>
+        ${isLast ? buildAnswerKeyHTML() : ''}
+      </div>
+      <div class="page-footer">
+        <span>🎓 BHAWANI ACADEMY DHALIARA</span>
+        <span class="ft-mid">Your Success Our Priority • Keep Practicing ✨</span>
+        <span>CHAPTER 12: TIME &amp; WORK • Page ${pIdx + 1}/${pageSizes.length}</span>
+      </div>
+    </div>`;
+  root.insertAdjacentHTML('beforeend', pageHTML);
+});
+
+// Interactive Quiz Logic
+let attempted = 0, rightCount = 0, wrongCount = 0;
+
+document.querySelectorAll('.q-block').forEach(card => {
+  const correctAns = card.getAttribute('data-ans');
+  const options = card.querySelectorAll('.opt-btn');
+
+  options.forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (card.dataset.locked === "true") return;
+      card.dataset.locked = "true";
+      const chosen = btn.getAttribute('data-opt');
+      attempted++;
+      if (chosen === correctAns) {
+        btn.classList.add('correct');
+        rightCount++;
+      } else {
+        btn.classList.add('wrong');
+        wrongCount++;
+        options.forEach(o => {
+          if (o.getAttribute('data-opt') === correctAns) o.classList.add('correct');
+        });
+      }
+      updateStats();
+    });
+  });
+});
+
+function updateStats() {
+  document.getElementById('st-attempted').textContent = attempted;
+  document.getElementById('st-right').textContent = rightCount;
+  document.getElementById('st-wrong').textContent = wrongCount;
+}
+
+function toggleAnswerKey() {
+  const box = document.getElementById('answer-key-box');
+  box.classList.toggle('hidden-key');
+  if (!box.classList.contains('hidden-key')) {
+    box.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  }
+}
+
+function resetQuiz() {
+  attempted = 0; rightCount = 0; wrongCount = 0;
+  document.querySelectorAll('.q-block').forEach(card => {
+    delete card.dataset.locked;
+    card.querySelectorAll('.opt-btn').forEach(btn => btn.classList.remove('correct', 'wrong'));
+  });
+  updateStats();
+}
+</script>
+</body>
+</html>
