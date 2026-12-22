@@ -1230,7 +1230,7 @@ function renderQuestion(q) {
           <td class="opt-btn" data-opt="D"><span class="opt-label">D</span> ${q.o[3]}</td>
         </tr>
       </table>
-      <div class="answer-feedback" aria-live="polite"></div>
+      <div class="solution-panel" aria-live="polite"></div>
     </div>`;
   return html;
 }
@@ -1444,12 +1444,11 @@ document.querySelectorAll('.q-block').forEach(card => {
           if (o.getAttribute('data-opt') === correctAns) o.classList.add('correct');
         });
       }
-      const correctButton = Array.from(options).find(o => o.getAttribute('data-opt') === correctAns);
-      const feedback = card.querySelector('.answer-feedback');
-      if (feedback && correctButton) {
-        const answerText = correctButton.textContent.replace(/^\\s*[A-D]\\s*/, '').trim();
-        feedback.textContent = 'सही उत्तर: (' + correctAns + ') ' + answerText;
-        feedback.classList.add('show');
+      const solution = card.querySelector('.solution-panel');
+      if (solution) {
+        const questionNumber = Number(card.querySelector('.q-num').textContent.replace(/\\D/g, ''));
+        solution.innerHTML = solutionHTML[questionNumber] || '<div class="solution-title">🧠 Step-by-step Solution</div><div class="solution-step">इस प्रश्न का विस्तृत हल तैयार किया जा रहा है।</div>';
+        solution.classList.add('show');
       }
       updateStats();
     });
@@ -1475,8 +1474,8 @@ function resetQuiz() {
   document.querySelectorAll('.q-block').forEach(card => {
     delete card.dataset.locked;
     card.querySelectorAll('.opt-btn').forEach(btn => btn.classList.remove('correct', 'wrong'));
-    const feedback = card.querySelector('.answer-feedback');
-    if (feedback) { feedback.classList.remove('show'); feedback.textContent = ''; }
+    const solution = card.querySelector('.solution-panel');
+    if (solution) { solution.classList.remove('show'); solution.innerHTML = ''; }
   });
   updateStats();
 }
