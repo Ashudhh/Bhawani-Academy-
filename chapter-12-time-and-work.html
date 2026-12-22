@@ -1827,7 +1827,7 @@ document.querySelectorAll('.q-block').forEach(card => {
       }
       const solution = card.querySelector('.solution-panel');
       if (solution) {
-        const questionNumber = Number(card.querySelector('.q-num').textContent.replace(/\\D/g, ''));
+        const questionNumber = Number(card.querySelector('.q-num').textContent.replace(/\D/g, ''));
         solution.innerHTML = solutionHTML[questionNumber] || '<div class="solution-title">🧠 Step-by-step Solution</div><div class="solution-step">इस प्रश्न का विस्तृत हल तैयार किया जा रहा है।</div>';
         solution.classList.add('show');
       }
