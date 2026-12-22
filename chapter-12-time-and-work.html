@@ -26,28 +26,116 @@
     print-color-adjust: exact;
   }
 
-  /* ==================== FIXED 3D INTERACTIVE TOOLBAR ==================== */
-  .toolbar {
+  /* ==================== POLISHED STICKY HEADER + QUIZ DOCK ==================== */
+  .sticky-shell {
     position: sticky;
-    top: 8px;
-    left: auto;
-    transform: none;
-    z-index: 50;
-    width: fit-content;
-    margin: 0 auto 14px;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    padding: 10px 18px 0;
+    background: linear-gradient(180deg, rgba(226, 232, 240, 0.96), rgba(226, 232, 240, 0.78));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .sticky-header {
+    max-width: 1240px;
+    margin: 0 auto;
+    min-height: 66px;
     display: flex;
     align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    justify-content: center;
-    background: rgba(15, 23, 42, 0.94);
-    backdrop-filter: blur(10px);
-    color: #ffffff;
-    padding: 8px 16px;
-    border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255,255,255,0.18);
-    max-width: 96vw;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 10px 18px;
+    color: #fff;
+    background: linear-gradient(110deg, #101b35 0%, #1e3a8a 48%, #0f766e 100%);
+    border: 1px solid rgba(255,255,255,.22);
+    border-bottom: 3px solid #f5b942;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 8px 22px rgba(15,23,42,.18), inset 0 1px 0 rgba(255,255,255,.18);
+  }
+
+  .sticky-brand { display:flex; align-items:center; gap:12px; min-width:0; }
+  .sticky-brand-mark {
+    width:42px; height:42px; flex:0 0 42px; display:grid; place-items:center;
+    border-radius:13px; color:#14213d; font-size:15px; font-weight:950;
+    background:linear-gradient(145deg,#fff1a8,#e9a92d);
+    border:1px solid rgba(255,255,255,.55);
+    box-shadow:0 3px 0 #9a6415, inset 0 1px 0 #fff8d9;
+  }
+  .sticky-brand-copy { min-width:0; }
+  .sticky-academy { font-size:clamp(13px,1.55vw,18px); font-weight:950; letter-spacing:.7px; line-height:1.2; }
+  .sticky-topic { margin-top:4px; font-size:clamp(12px,1.25vw,15px); font-weight:850; color:#fde68a; letter-spacing:.25px; }
+  .sticky-topic span { color:#dbeafe; font-weight:650; }
+  .sticky-meta { display:flex; align-items:center; justify-content:flex-end; gap:7px; flex-wrap:wrap; }
+  .head-chip {
+    display:inline-flex; align-items:center; gap:5px; padding:6px 10px;
+    border-radius:999px; white-space:nowrap; font-size:10px; font-weight:850;
+    letter-spacing:.25px; border:1px solid rgba(255,255,255,.24);
+    background:rgba(255,255,255,.12); color:#f8fafc;
+  }
+  .chapter-chip { color:#fef3c7; background:rgba(245,158,11,.16); }
+  .count-chip { color:#ccfbf1; background:rgba(20,184,166,.16); }
+  .exam-chip { color:#e0e7ff; }
+
+  .toolbar {
+    max-width:1240px;
+    margin:0 auto;
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+    padding:9px 16px;
+    color:#fff;
+    background:rgba(15,23,42,.96);
+    border:1px solid rgba(255,255,255,.15);
+    border-top:1px solid rgba(255,255,255,.08);
+    border-radius:0 0 15px 15px;
+    box-shadow:0 8px 18px rgba(15,23,42,.15), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .stats-group,.actions-group { display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; }
+  .stat-pill {
+    display:inline-flex; align-items:center; gap:5px;
+    font-size:11px; font-weight:700; padding:6px 10px;
+    border-radius:9px; background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.13); white-space:nowrap;
+  }
+  .stat-pill b { font-variant-numeric:tabular-nums; color:#fff; }
+  .stat-pill.right { color:#86efac; border-color:rgba(134,239,172,.32); }
+  .stat-pill.wrong { color:#fca5a5; border-color:rgba(252,165,165,.32); }
+  .stat-pill.attempted { color:#fde68a; border-color:rgba(253,230,138,.3); }
+
+  .tb-btn {
+    border:1px solid rgba(255,255,255,.2);
+    cursor:pointer; font-size:11px; font-weight:850;
+    padding:7px 12px; border-radius:9px; color:#0f172a;
+    transition:transform .15s ease, filter .15s ease, box-shadow .15s ease;
+    white-space:nowrap;
+  }
+  .tb-btn:hover { transform:translateY(-1px); filter:brightness(1.04); }
+  .tb-btn:active { transform:translateY(1px); }
+  .btn-key { background:linear-gradient(180deg,#fde68a,#f5b52e); box-shadow:0 2px 0 #a16207; }
+  .btn-reset { background:linear-gradient(180deg,#f8fafc,#cbd5e1); box-shadow:0 2px 0 #64748b; }
+  .btn-print { background:linear-gradient(180deg,#a5f3fc,#22d3ee); box-shadow:0 2px 0 #0e7490; }
+
+  /* Keep the screen masthead as the visible identity; retain the original banner for print. */
+  @media screen {
+    .page-wrapper:first-child .main-banner { display:none; }
+  }
+  @media (max-width:760px) {
+    .sticky-shell { padding:6px 7px 0; }
+    .sticky-header { min-height:unset; padding:9px 11px; gap:8px; flex-direction:column; align-items:stretch; border-radius:12px 12px 0 0; }
+    .sticky-brand { gap:9px; }
+    .sticky-brand-mark { width:35px; height:35px; flex-basis:35px; border-radius:10px; font-size:13px; }
+    .sticky-meta { justify-content:flex-start; gap:5px; }
+    .head-chip { font-size:9px; padding:5px 8px; }
+    .exam-chip { white-space:normal; }
+    .toolbar { padding:8px 9px; gap:7px; justify-content:center; border-radius:0 0 12px 12px; }
+    .stats-group,.actions-group { gap:5px; }
+    .stat-pill { font-size:10px; padding:5px 7px; }
+    .tb-btn { font-size:10px; padding:6px 9px; }
   }
 
   .stat-pill {
@@ -534,7 +622,7 @@
   /* ==================== CLEAN A4 PRINT OVERRIDES ==================== */
   @media print {
     body { background: #ffffff !important; padding: 0 !important; }
-    .toolbar { display: none !important; }
+    .sticky-shell { display: none !important; }
     .page-wrapper { margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; height: 287mm; }
     .q-block:hover { transform: none !important; }
     .hidden-key { display: block !important; }
@@ -543,13 +631,33 @@
 </head>
 <body>
 
-<div class="toolbar">
-  <span class="stat-pill attempted">📝 Attempted: <span id="st-attempted">0</span>/93</span>
-  <span class="stat-pill right">✅ Right: <span id="st-right">0</span></span>
-  <span class="stat-pill wrong">❌ Wrong: <span id="st-wrong">0</span></span>
-  <button class="tb-btn btn-key" onclick="toggleAnswerKey()">🔑 Answer Key</button>
-  <button class="tb-btn btn-reset" onclick="resetQuiz()">🔄 Reset</button>
-  <button class="tb-btn btn-print" onclick="window.print()">🖨️ Save A4 PDF</button>
+<div class="sticky-shell">
+  <header class="sticky-header">
+    <div class="sticky-brand">
+      <div class="sticky-brand-mark">BA</div>
+      <div class="sticky-brand-copy">
+        <div class="sticky-academy">BHAWANI ACADEMY DHALIARA</div>
+        <div class="sticky-topic">⏱️ TIME AND WORK <span>(समय और कार्य)</span></div>
+      </div>
+    </div>
+    <div class="sticky-meta">
+      <span class="head-chip chapter-chip">📘 CHAPTER 12</span>
+      <span class="head-chip count-chip">📚 93 QUESTIONS</span>
+      <span class="head-chip exam-chip">🎯 SSC GD · HP PATWARI · HP POLICE · AGNIVEER</span>
+    </div>
+  </header>
+  <div class="toolbar">
+    <div class="stats-group">
+      <span class="stat-pill attempted">📝 Attempted <b><span id="st-attempted">0</span>/93</b></span>
+      <span class="stat-pill right">✅ Correct <b><span id="st-right">0</span></b></span>
+      <span class="stat-pill wrong">❌ Incorrect <b><span id="st-wrong">0</span></b></span>
+    </div>
+    <div class="actions-group">
+      <button class="tb-btn btn-key" onclick="toggleAnswerKey()">🔑 Answer Key</button>
+      <button class="tb-btn btn-reset" onclick="resetQuiz()">↻ Reset</button>
+      <button class="tb-btn btn-print" onclick="window.print()">⬇ Save A4 PDF</button>
+    </div>
+  </div>
 </div>
 
 <div id="pages-root"></div>
