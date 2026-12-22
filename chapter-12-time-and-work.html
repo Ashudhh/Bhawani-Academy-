@@ -590,6 +590,22 @@
   @keyframes solutionIn { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:translateY(0); } }
   @media print { .solution-panel.show { display:block !important; } }
 
+  .answer-feedback {
+    display:none;
+    margin-top:8px;
+    padding:9px 11px;
+    border:1px solid #86b7a8;
+    border-left:4px solid #0f766e;
+    border-radius:8px;
+    background:linear-gradient(135deg,#f0fdfa,#ecfdf5 55%,#f8fafc);
+    color:#14532d;
+    font-size:14px;
+    line-height:1.45;
+    font-weight:850;
+  }
+  .answer-feedback.show { display:block; }
+  @media print { .answer-feedback.show { display:block !important; } }
+
   /* ==================== 3D GRAND ANSWER KEY ==================== */
   .grand-ans-container {
     margin-top: 6px;
@@ -1214,7 +1230,7 @@ function renderQuestion(q) {
           <td class="opt-btn" data-opt="D"><span class="opt-label">D</span> ${q.o[3]}</td>
         </tr>
       </table>
-      ${solutionHTML[q.n] ? `<div class="solution-panel" aria-live="polite">${solutionHTML[q.n]}</div>` : ''}
+      <div class="answer-feedback" aria-live="polite"></div>
     </div>`;
   return html;
 }
@@ -1337,8 +1353,13 @@ document.querySelectorAll('.q-block').forEach(card => {
           if (o.getAttribute('data-opt') === correctAns) o.classList.add('correct');
         });
       }
-      const solution = card.querySelector('.solution-panel');
-      if (solution) solution.classList.add('show');
+      const correctButton = Array.from(options).find(o => o.getAttribute('data-opt') === correctAns);
+      const feedback = card.querySelector('.answer-feedback');
+      if (feedback && correctButton) {
+        const answerText = correctButton.textContent.replace(/^\\s*[A-D]\\s*/, '').trim();
+        feedback.textContent = 'सही उत्तर: (' + correctAns + ') ' + answerText;
+        feedback.classList.add('show');
+      }
       updateStats();
     });
   });
@@ -1363,8 +1384,8 @@ function resetQuiz() {
   document.querySelectorAll('.q-block').forEach(card => {
     delete card.dataset.locked;
     card.querySelectorAll('.opt-btn').forEach(btn => btn.classList.remove('correct', 'wrong'));
-    const solution = card.querySelector('.solution-panel');
-    if (solution) solution.classList.remove('show');
+    const feedback = card.querySelector('.answer-feedback');
+    if (feedback) { feedback.classList.remove('show'); feedback.textContent = ''; }
   });
   updateStats();
 }
