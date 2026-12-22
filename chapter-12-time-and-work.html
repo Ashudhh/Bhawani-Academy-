@@ -28,9 +28,11 @@
 
   /* ==================== POLISHED STICKY HEADER + QUIZ DOCK ==================== */
   .sticky-shell {
-    position: sticky;
+    position: fixed;
     top: 0;
-    z-index: 100;
+    left: 0;
+    right: 0;
+    z-index: 1000;
     width: 100%;
     padding: 10px 18px 0;
     background: linear-gradient(180deg, rgba(226, 232, 240, 0.96), rgba(226, 232, 240, 0.78));
@@ -119,6 +121,21 @@
   .btn-key { background:linear-gradient(180deg,#fde68a,#f5b52e); box-shadow:0 2px 0 #a16207; }
   .btn-reset { background:linear-gradient(180deg,#f8fafc,#cbd5e1); box-shadow:0 2px 0 #64748b; }
   .btn-print { background:linear-gradient(180deg,#a5f3fc,#22d3ee); box-shadow:0 2px 0 #0e7490; }
+
+  .sticky-shell.is-scrolled .sticky-header {
+    min-height: 50px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  .sticky-shell.is-scrolled .sticky-brand-mark {
+    width:32px; height:32px; flex-basis:32px; border-radius:9px;
+  }
+  .sticky-shell.is-scrolled .sticky-academy { font-size:12px; }
+  .sticky-shell.is-scrolled .sticky-topic { margin-top:1px; font-size:11px; }
+  .sticky-shell.is-scrolled .head-chip { padding:3px 7px; font-size:8px; }
+  .sticky-shell.is-scrolled .toolbar { padding-top:6px; padding-bottom:6px; }
+  .sticky-shell.is-scrolled .stat-pill { padding:4px 7px; font-size:9px; }
+  .sticky-shell.is-scrolled .tb-btn { padding:5px 8px; font-size:9px; }
 
   /* Keep the screen masthead as the visible identity; retain the original banner for print. */
   @media screen {
@@ -623,6 +640,7 @@
   @media print {
     body { background: #ffffff !important; padding: 0 !important; }
     .sticky-shell { display: none !important; }
+    #sticky-spacer { display: none !important; }
     .page-wrapper { margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; height: 287mm; }
     .q-block:hover { transform: none !important; }
     .hidden-key { display: block !important; }
@@ -660,6 +678,7 @@
   </div>
 </div>
 
+<div id="sticky-spacer" aria-hidden="true"></div>
 <div id="pages-root"></div>
 
 <script>
@@ -1199,6 +1218,18 @@ pageSizes.forEach((size, pIdx) => {
     </div>`;
   root.insertAdjacentHTML('beforeend', pageHTML);
 });
+
+// Keep the complete academy masthead and quiz dock pinned to the viewport.
+const stickyShell = document.querySelector('.sticky-shell');
+const stickySpacer = document.getElementById('sticky-spacer');
+function syncStickyShell() {
+  if (!stickyShell || !stickySpacer) return;
+  stickySpacer.style.height = stickyShell.offsetHeight + 'px';
+  stickyShell.classList.toggle('is-scrolled', window.scrollY > 24);
+}
+syncStickyShell();
+window.addEventListener('resize', syncStickyShell);
+window.addEventListener('scroll', syncStickyShell, { passive: true });
 
 // Interactive Quiz Logic
 let attempted = 0, rightCount = 0, wrongCount = 0;
