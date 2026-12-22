@@ -694,6 +694,30 @@
   table.ans-table { font-size:7.08pt !important; }
 }
 
+
+/* PDF footer reconstruction: keep footer inside each A4 page after text enlargement. */
+@media print {
+  .page-wrapper {
+    position: relative !important;
+    box-sizing: border-box !important;
+    padding-bottom: 11mm !important;
+    overflow: hidden !important;
+  }
+  .content-layer {
+    box-sizing: border-box !important;
+    width: 100% !important;
+  }
+  .page-footer {
+    position: absolute !important;
+    left: 5mm !important;
+    right: 5mm !important;
+    bottom: 3.5mm !important;
+    width: auto !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    z-index: 5 !important;
+  }
+}
 </style>
 </head>
 <body>
