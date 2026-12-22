@@ -702,44 +702,6 @@
   .formula-grid td { padding:5px 0 !important; }
   .page-footer { flex-wrap:wrap; gap:6px; }
 }
-@media print {
-  /* Two columns on the downloaded A4 PDF; increase reading text by about 20%. */
-  .q-en { font-size:7.32pt !important; line-height:1.3 !important; }
-  .q-hi { font-size:6.96pt !important; line-height:1.32 !important; }
-  table.opts { font-size:6.96pt !important; }
-  table.opts td.opt-btn { padding:1.5px 3px !important; }
-  .q-num { font-size:6.84pt !important; }
-  .q-exam { font-size:5.88pt !important; }
-  .type-header { font-size:7.2pt !important; }
-  .formula-grid { font-size:7.08pt !important; }
-  .f-title { font-size:7.32pt !important; }
-  table.ans-table { font-size:7.08pt !important; }
-}
-
-
-/* PDF footer reconstruction: keep footer inside each A4 page after text enlargement. */
-@media print {
-  .page-wrapper {
-    position: relative !important;
-    box-sizing: border-box !important;
-    padding-bottom: 11mm !important;
-    overflow: hidden !important;
-  }
-  .content-layer {
-    box-sizing: border-box !important;
-    width: 100% !important;
-  }
-  .page-footer {
-    position: absolute !important;
-    left: 5mm !important;
-    right: 5mm !important;
-    bottom: 3.5mm !important;
-    width: auto !important;
-    margin: 0 !important;
-    box-sizing: border-box !important;
-    z-index: 5 !important;
-  }
-}
 </style>
 </head>
 <body>
