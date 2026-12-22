@@ -568,6 +568,28 @@
     vertical-align: middle;
   }
 
+
+  /* ==================== INSTANT STEP-BY-STEP SOLUTIONS: DEMO Q1-Q3 ==================== */
+  .solution-panel {
+    display:none;
+    margin-top:7px;
+    padding:10px 12px;
+    border:1px solid #86b7a8;
+    border-left:4px solid #0f766e;
+    border-radius:9px;
+    background:linear-gradient(135deg,#f0fdfa,#ecfdf5 55%,#f8fafc);
+    color:#12352f;
+    font-size:13px;
+    line-height:1.55;
+    box-shadow:0 3px 10px rgba(15,118,110,.09);
+  }
+  .solution-panel.show { display:block; animation:solutionIn .22s ease-out; }
+  .solution-title { font-weight:900; color:#075985; margin-bottom:5px; font-size:13px; }
+  .solution-step { margin:4px 0; }
+  .solution-final { margin-top:6px; padding:6px 8px; border-radius:6px; background:#dcfce7; color:#14532d; font-weight:900; }
+  @keyframes solutionIn { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:translateY(0); } }
+  @media print { .solution-panel.show { display:block !important; } }
+
   /* ==================== 3D GRAND ANSWER KEY ==================== */
   .grand-ans-container {
     margin-top: 6px;
@@ -1230,6 +1252,7 @@ function renderQuestion(q) {
           <td class="opt-btn" data-opt="D"><span class="opt-label">D</span> ${q.o[3]}</td>
         </tr>
       </table>
+      ${solutionHTML[q.n] ? `<div class="solution-panel" aria-live="polite">${solutionHTML[q.n]}</div>` : ''}
     </div>`;
   return html;
 }
@@ -1253,6 +1276,31 @@ function buildAnswerKeyHTML() {
       <table class="ans-table">${rows}</table>
     </div>`;
 }
+
+
+const solutionHTML = {
+  1: `
+    <div class="solution-title">🧠 पूरा हल (Step-by-step Solution)</div>
+    <div class="solution-step"><b>Step 1:</b> कुल कार्य = 120 इकाई मान लेते हैं।</div>
+    <div class="solution-step"><b>Step 2:</b> A की 1 दिन की क्षमता = 120 ÷ 40 = 3 इकाई।</div>
+    <div class="solution-step"><b>Step 3:</b> B की 1 दिन की क्षमता = 120 ÷ 60 = 2 इकाई।</div>
+    <div class="solution-step"><b>Step 4:</b> दोनों की 1 दिन की संयुक्त क्षमता = 3 + 2 = 5 इकाई।</div>
+    <div class="solution-final">समय = 120 ÷ 5 = 24 दिन। सही उत्तर: (D) 24 दिन।</div>`,
+  2: `
+    <div class="solution-title">🧠 पूरा हल (Step-by-step Solution)</div>
+    <div class="solution-step"><b>Step 1:</b> सूरज 9 दिनों में कार्य का 1/12 भाग करता है।</div>
+    <div class="solution-step"><b>Step 2:</b> पूरा कार्य करने का समय = 9 × 12 = 108 दिन।</div>
+    <div class="solution-step"><b>Step 3:</b> प्रश्न में पूछा है कि 1/12 भाग करने के बाद कितने दिन और लगेंगे।</div>
+    <div class="solution-step">शेष समय = 108 − 9 = 99 दिन।</div>
+    <div class="solution-final">सही उत्तर: (A) 99 दिन।</div>`,
+  3: `
+    <div class="solution-title">🧠 पूरा हल (Step-by-step Solution)</div>
+    <div class="solution-step"><b>Step 1:</b> A 1 घंटे में 5 कुर्सियाँ पेंट करता है।</div>
+    <div class="solution-step"><b>Step 2:</b> B 1 घंटे में 3 कुर्सियाँ पेंट करता है।</div>
+    <div class="solution-step"><b>Step 3:</b> दोनों की संयुक्त क्षमता = 5 + 3 = 8 कुर्सियाँ प्रति घंटा।</div>
+    <div class="solution-step"><b>Step 4:</b> 40 कुर्सियों के लिए समय = 40 ÷ 8 = 5 घंटे।</div>
+    <div class="solution-final">सही उत्तर: (B) 5 घंटे।</div>`
+};
 
 // Pagination: 14 questions on Page 1 (leaves room for Banner + 10 Formulas), 16 per subsequent page
 const pageSizes = [14, 16, 16, 16, 16, 15];
@@ -1327,6 +1375,8 @@ document.querySelectorAll('.q-block').forEach(card => {
           if (o.getAttribute('data-opt') === correctAns) o.classList.add('correct');
         });
       }
+      const solution = card.querySelector('.solution-panel');
+      if (solution) solution.classList.add('show');
       updateStats();
     });
   });
@@ -1351,6 +1401,8 @@ function resetQuiz() {
   document.querySelectorAll('.q-block').forEach(card => {
     delete card.dataset.locked;
     card.querySelectorAll('.opt-btn').forEach(btn => btn.classList.remove('correct', 'wrong'));
+    const solution = card.querySelector('.solution-panel');
+    if (solution) solution.classList.remove('show');
   });
   updateStats();
 }
