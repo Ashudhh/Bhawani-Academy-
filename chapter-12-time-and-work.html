@@ -645,6 +645,55 @@
     .q-block:hover { transform: none !important; }
     .hidden-key { display: block !important; }
   }
+
+/* Responsive live view: one readable column on every screen size.
+   The existing two-column A4 print layout is intentionally preserved. */
+@media screen {
+  html, body { width:100%; max-width:100%; overflow-x:hidden; }
+  body { padding-left:0; padding-right:0; }
+  .page-wrapper {
+    width:min(100%, 900px) !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    height:auto !important;
+    margin:12px auto 20px !important;
+    padding:18px clamp(12px, 3vw, 24px) !important;
+    overflow:visible !important;
+  }
+  .content-layer { width:100% !important; }
+  table.layout-table, table.layout-table > tbody,
+  table.layout-table > tbody > tr {
+    display:block !important; width:100% !important;
+  }
+  table.layout-table > tbody > tr > td.col {
+    display:block !important; width:100% !important;
+    padding:0 !important;
+  }
+  .q-block { padding:12px 13px !important; margin:0 0 12px !important; }
+  .q-en { font-size:16px !important; line-height:1.5 !important; }
+  .q-hi { font-size:16px !important; line-height:1.65 !important; }
+  table.opts { font-size:14px !important; border-spacing:5px !important; }
+  table.opts td.opt-btn { padding:9px 8px !important; }
+  .type-header { font-size:13px !important; padding:7px 10px !important; }
+  .formula-grid { font-size:13px !important; line-height:1.55 !important; }
+  .formula-grid tr, .formula-grid td { display:block !important; width:100% !important; }
+  .formula-grid td { padding:5px 0 !important; }
+  .page-footer { flex-wrap:wrap; gap:6px; }
+}
+@media print {
+  /* Two columns on the downloaded A4 PDF; increase reading text by about 20%. */
+  .q-en { font-size:7.32pt !important; line-height:1.3 !important; }
+  .q-hi { font-size:6.96pt !important; line-height:1.32 !important; }
+  table.opts { font-size:6.96pt !important; }
+  table.opts td.opt-btn { padding:1.5px 3px !important; }
+  .q-num { font-size:6.84pt !important; }
+  .q-exam { font-size:5.88pt !important; }
+  .type-header { font-size:7.2pt !important; }
+  .formula-grid { font-size:7.08pt !important; }
+  .f-title { font-size:7.32pt !important; }
+  table.ans-table { font-size:7.08pt !important; }
+}
+
 </style>
 </head>
 <body>
