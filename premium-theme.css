@@ -643,3 +643,5 @@ main.wrap{padding-top:12px!important}
  .home-features span{font-size:7.5px!important;padding:3px 3px!important}
  .portal{min-height:230px!important;padding:11px!important}
 }
+
+@media screen{.ba-global-footer.premium-footer>strong{background:linear-gradient(90deg,#f5f8ff 0%,#f5f8ff 43%,#f2ce7d 43%,#f2ce7d 100%)!important;color:transparent!important;-webkit-background-clip:text!important;background-clip:text!important}}
