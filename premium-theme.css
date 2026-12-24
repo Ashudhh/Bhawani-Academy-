@@ -645,3 +645,136 @@ main.wrap{padding-top:12px!important}
 }
 
 @media screen{.ba-global-footer.premium-footer>strong{background:linear-gradient(90deg,#f5f8ff 0%,#f5f8ff 43%,#f2ce7d 43%,#f2ce7d 100%)!important;color:transparent!important;-webkit-background-clip:text!important;background-clip:text!important}}
+
+
+/* =========================================================
+   REFINEMENT 2 — compact masthead, original small mark,
+   softer grid, and explicit light-theme compatibility.
+   ========================================================= */
+@media screen{
+ /* Compact header: reduce its overall height and spacing */
+ .ba-site-header.premium-masthead{
+  min-height:88px!important;
+  height:auto!important;
+  padding:8px clamp(12px,2.4vw,26px)!important;
+  gap:12px!important;
+  border-radius:0 0 15px 15px!important;
+ }
+ /* Keep the original small logo mark; hide the newly enlarged image */
+ .ba-site-header.premium-masthead .ba-site-logo{display:none!important}
+ .ba-site-header.premium-masthead .ba-site-brand{
+  gap:11px!important;flex:1 1 auto!important;min-width:0!important
+ }
+ .ba-site-header.premium-masthead .ba-site-brand:before{
+  content:""!important;display:block!important;visibility:visible!important;
+  width:54px!important;height:54px!important;flex:0 0 54px!important;
+  background:url("academy-logo.png") center/contain no-repeat!important;
+  border:2px solid #d8bd83!important;border-radius:50%!important;
+  background-color:#fffaf0!important;
+  box-shadow:0 3px 8px rgba(0,0,0,.22)!important
+ }
+ .ba-site-header.premium-masthead .ba-site-copy{gap:2px!important}
+ .ba-site-header.premium-masthead .ba-site-copy strong{
+  font-size:clamp(17px,2.15vw,25px)!important;line-height:1.12!important;
+  letter-spacing:.005em!important
+ }
+ .ba-site-header.premium-masthead .ba-site-copy small{font-size:11px!important}
+ .masthead-actions{gap:10px!important}
+ .ba-site-header.premium-masthead .ba-site-telegram{
+  padding:8px 14px!important;font-size:13px!important;gap:6px!important
+ }
+ .ba-site-header.premium-masthead .ba-site-telegram svg{width:17px!important;height:17px!important}
+ .ba-site-header.premium-masthead .home-contact{
+  min-width:142px!important;padding:7px 12px!important
+ }
+ .ba-site-header.premium-masthead .home-contact strong{font-size:12px!important}
+ .ba-site-header.premium-masthead .home-contact span{font-size:11px!important}
+
+ /* Less busy grid: lighter, lower contrast, wider spacing */
+ body{
+  background-image:
+   linear-gradient(rgba(190,218,240,.095) 1px,transparent 1px),
+   linear-gradient(90deg,rgba(190,218,240,.095) 1px,transparent 1px),
+   radial-gradient(ellipse at 50% 0%,#17456b 0%,#0a2742 55%,#071a2e 100%)!important;
+  background-size:54px 54px,54px 54px,auto!important
+ }
+
+ /* Avoid forcing dark text/background combinations in light mode.
+    Supports common theme-toggle attributes and class names. */
+ html[data-theme="light"] body,
+ body[data-theme="light],body.light,body.light-theme,body.light-mode,
+ html.light,html.light-theme,html.light-mode body{
+  background-color:#f3f7fc!important;
+  background-image:
+   linear-gradient(rgba(95,130,165,.10) 1px,transparent 1px),
+   linear-gradient(90deg,rgba(95,130,165,.10) 1px,transparent 1px),
+   radial-gradient(ellipse at 50% 0%,#ffffff 0%,#f3f7fc 72%,#eaf1f8 100%)!important;
+  background-size:54px 54px,54px 54px,auto!important;
+  color:#17263d!important
+ }
+ html[data-theme="light"] .portal-column,
+ html[data-theme="light"] .portal-section,
+ html[data-theme="light"] .portal-resource,
+ html[data-theme="light"] .portal-empty,
+ html[data-theme="light"] .portal-top-actions,
+ body[data-theme="light] .portal-column,
+ body[data-theme="light] .portal-section,
+ body[data-theme="light] .portal-resource,
+ body[data-theme="light] .portal-empty,
+ body[data-theme="light] .portal-top-actions,
+ body.light .portal-column,body.light .portal-section,
+ body.light .portal-resource,body.light .portal-empty,body.light .portal-top-actions,
+ body.light-theme .portal-column,body.light-theme .portal-section,
+ body.light-theme .portal-resource,body.light-theme .portal-empty,body.light-theme .portal-top-actions,
+ body.light-mode .portal-column,body.light-mode .portal-section,
+ body.light-mode .portal-resource,body.light-mode .portal-empty,body.light-mode .portal-top-actions{
+  background:linear-gradient(145deg,#ffffff,#f5f8fc)!important;
+  border-color:#d5e0ec!important;color:#1c2b40!important;
+  box-shadow:0 6px 18px rgba(25,45,70,.08)!important
+ }
+ html[data-theme="light"] .portal-section-title,
+ html[data-theme="light"] .portal-resource h3,
+ html[data-theme="light"] .portal-column-label,
+ body[data-theme="light"] .portal-section-title,
+ body[data-theme="light"] .portal-resource h3,
+ body[data-theme="light"] .portal-column-label,
+ body.light .portal-section-title,body.light .portal-resource h3,body.light .portal-column-label,
+ body.light-theme .portal-section-title,body.light-theme .portal-resource h3,body.light-theme .portal-column-label,
+ body.light-mode .portal-section-title,body.light-mode .portal-resource h3,body.light-mode .portal-column-label{
+  color:#17396f!important
+ }
+ html[data-theme="light"] .portal-resource p,
+ html[data-theme="light"] .portal-empty,
+ html[data-theme="light"] .portal-column p,
+ body[data-theme="light"] .portal-resource p,
+ body[data-theme="light"] .portal-empty,
+ body[data-theme="light"] .portal-column p,
+ body.light .portal-resource p,body.light .portal-empty,body.light .portal-column p,
+ body.light-theme .portal-resource p,body.light-theme .portal-empty,body.light-theme .portal-column p,
+ body.light-mode .portal-resource p,body.light-mode .portal-empty,body.light-mode .portal-column p{
+  color:#53647a!important
+ }
+ html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea,
+ body[data-theme="light"] input,body[data-theme="light"] select,body[data-theme="light"] textarea,
+ body.light input,body.light select,body.light textarea,
+ body.light-theme input,body.light-theme select,body.light-theme textarea,
+ body.light-mode input,body.light-mode select,body.light-mode textarea{
+  background:#fff!important;color:#17263d!important;border-color:#cbd7e5!important
+ }
+}
+@media screen and (max-width:700px){
+ .ba-site-header.premium-masthead{min-height:72px!important;padding:6px 9px!important;gap:7px!important}
+ .ba-site-header.premium-masthead .ba-site-brand{gap:8px!important}
+ .ba-site-header.premium-masthead .ba-site-brand:before{width:44px!important;height:44px!important;flex-basis:44px!important}
+ .ba-site-header.premium-masthead .ba-site-copy strong{font-size:clamp(12px,2.8vw,18px)!important}
+ .ba-site-header.premium-masthead .ba-site-copy small{font-size:9px!important}
+ .masthead-actions{gap:5px!important}
+ .ba-site-header.premium-masthead .ba-site-telegram{padding:6px 8px!important;font-size:10px!important}
+ .ba-site-header.premium-masthead .home-contact{min-width:0!important;padding:5px 7px!important}
+ .ba-site-header.premium-masthead .home-contact strong,
+ .ba-site-header.premium-masthead .home-contact span{font-size:9px!important}
+}
+@media screen and (max-width:370px){
+ .ba-site-header.premium-masthead .ba-site-brand:before{width:38px!important;height:38px!important;flex-basis:38px!important}
+ .ba-site-header.premium-masthead .ba-site-copy strong{font-size:11px!important}
+}
