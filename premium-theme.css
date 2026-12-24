@@ -809,3 +809,105 @@ main.wrap{padding-top:12px!important}
  body.light input,body.light select,body.light textarea,body.light-theme input,body.light-theme select,body.light-theme textarea,
  body.light-mode input,body.light-mode select,body.light-mode textarea{background:#fff!important;color:#17263d!important;border-color:#cbd7e5!important}
 }
+
+
+/* MASTER HEADER — exact shared layout from the user's reference screenshot */
+.ba-site-header.premium-masthead,.ba-site-header.premium-masthead.home-masthead{
+ position:relative!important;display:flex!important;align-items:center!important;
+ width:100%!important;min-height:190px!important;height:auto!important;
+ box-sizing:border-box!important;padding:18px clamp(18px,4vw,52px)!important;
+ gap:clamp(14px,2.2vw,28px)!important;overflow:hidden!important;
+ border:2px solid #e9c66f!important;border-bottom:4px solid #e9c66f!important;
+ border-radius:0 0 30px 30px!important;
+ background:
+  radial-gradient(ellipse at 2% 2%,rgba(255,206,93,.35),transparent 16%),
+  linear-gradient(145deg,transparent 0 8%,rgba(236,190,90,.18) 8.2%,transparent 10%),
+  linear-gradient(110deg,#061b31 0%,#123c5b 35%,#08243e 72%,#061a2d 100%)!important;
+ box-shadow:0 7px 18px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3)!important;
+}
+.ba-site-header.premium-masthead:before{
+ content:""!important;position:absolute!important;inset:0!important;pointer-events:none!important;
+ background:
+  radial-gradient(ellipse at 0% 0%,transparent 0 8%,rgba(247,193,83,.95) 8.2%,transparent 8.7%),
+  radial-gradient(ellipse at 100% 100%,transparent 0 12%,rgba(247,193,83,.9) 12.2%,transparent 12.8%),
+  radial-gradient(rgba(244,190,83,.75) 1px,transparent 1.6px)!important;
+ background-size:100% 100%,100% 100%,13px 13px!important;
+ background-position:center,center,right 35px top 18px!important;
+ opacity:.8!important;z-index:0!important
+}
+.ba-site-header.premium-masthead:after{display:none!important}
+.ba-site-header.premium-masthead .ba-site-brand{
+ position:relative!important;z-index:1!important;display:flex!important;
+ align-items:center!important;gap:clamp(14px,2vw,24px)!important;
+ flex:1 1 auto!important;min-width:0!important;text-decoration:none!important
+}
+.ba-site-header.premium-masthead .ba-site-logo{
+ display:block!important;visibility:visible!important;object-fit:contain!important;
+ width:132px!important;height:132px!important;flex:0 0 132px!important;
+ padding:4px!important;border:3px solid #e7c56d!important;border-radius:50%!important;
+ background:#fff!important;box-shadow:0 4px 12px rgba(0,0,0,.4)!important;filter:none!important
+}
+.ba-site-header.premium-masthead .ba-site-copy{
+ display:flex!important;flex-direction:column!important;justify-content:center!important;
+ gap:5px!important;min-width:0!important;padding-left:22px!important;
+ border-left:2px solid #d9b65f!important
+}
+.ba-site-header.premium-masthead .ba-site-copy strong{
+ display:flex!important;flex-direction:column!important;gap:0!important;
+ color:#f7f9fc!important;font-size:clamp(28px,4.3vw,50px)!important;
+ font-weight:900!important;line-height:1.02!important;letter-spacing:.015em!important
+}
+.ba-site-header.premium-masthead .ba-site-copy strong span:first-child{color:#f7f9fc!important}
+.ba-site-header.premium-masthead .ba-site-copy strong span:last-child{
+ color:#f3ca70!important;font-size:.78em!important
+}
+.ba-site-header.premium-masthead .ba-site-copy small{
+ color:#e4ebf4!important;font-size:clamp(12px,1.55vw,19px)!important;
+ line-height:1.25!important;font-weight:500!important
+}
+.ba-site-header.premium-masthead .masthead-actions{
+ position:relative!important;z-index:2!important;display:flex!important;
+ flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;
+ gap:16px!important
+}
+.ba-site-header.premium-masthead .ba-site-telegram{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ gap:9px!important;padding:12px 19px!important;border-radius:999px!important;
+ background:linear-gradient(145deg,#20a8e6,#0758b6)!important;color:#fff!important;
+ border:2px solid #52d0ff!important;font-size:clamp(13px,1.7vw,20px)!important;
+ font-weight:900!important;text-decoration:none!important;white-space:nowrap!important;
+ box-shadow:0 4px 0 #063f82,0 7px 12px rgba(0,0,0,.3)!important
+}
+.ba-site-header.premium-masthead .ba-site-telegram svg{width:27px!important;height:27px!important;fill:currentColor!important}
+.ba-site-header.premium-masthead .home-contact{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;min-width:178px!important;padding:8px 18px!important;
+ border:2px solid #f6df9e!important;border-radius:999px!important;
+ background:linear-gradient(145deg,#fff1c8,#e8c76f 65%,#c79b43)!important;
+ color:#152033!important;text-decoration:none!important;white-space:nowrap!important;
+ box-shadow:0 4px 0 #80612f,0 7px 12px rgba(0,0,0,.28)!important
+}
+.ba-site-header.premium-masthead .home-contact strong{font-size:16px!important;line-height:1.15!important;font-weight:900!important;color:#152033!important}
+.ba-site-header.premium-masthead .home-contact span{font-size:15px!important;line-height:1.15!important;font-weight:900!important;color:#152033!important}
+@media(max-width:760px){
+ .ba-site-header.premium-masthead,.ba-site-header.premium-masthead.home-masthead{
+  min-height:112px!important;padding:10px 9px!important;gap:7px!important;border-radius:0 0 17px 17px!important
+ }
+ .ba-site-header.premium-masthead .ba-site-brand{gap:8px!important}
+ .ba-site-header.premium-masthead .ba-site-logo{width:65px!important;height:65px!important;flex-basis:65px!important;padding:2px!important}
+ .ba-site-header.premium-masthead .ba-site-copy{padding-left:9px!important;gap:3px!important}
+ .ba-site-header.premium-masthead .ba-site-copy strong{font-size:clamp(15px,3.4vw,25px)!important}
+ .ba-site-header.premium-masthead .ba-site-copy small{font-size:clamp(8px,1.8vw,12px)!important}
+ .ba-site-header.premium-masthead .masthead-actions{flex-direction:column!important;gap:6px!important;align-items:stretch!important}
+ .ba-site-header.premium-masthead .ba-site-telegram{padding:6px 9px!important;font-size:10px!important;gap:5px!important}
+ .ba-site-header.premium-masthead .ba-site-telegram svg{width:15px!important;height:15px!important}
+ .ba-site-header.premium-masthead .home-contact{min-width:0!important;padding:5px 8px!important}
+ .ba-site-header.premium-masthead .home-contact strong,.ba-site-header.premium-masthead .home-contact span{font-size:9px!important}
+}
+@media(max-width:390px){
+ .ba-site-header.premium-masthead .ba-site-logo{width:52px!important;height:52px!important;flex-basis:52px!important}
+ .ba-site-header.premium-masthead .ba-site-copy strong{font-size:12px!important}
+ .ba-site-header.premium-masthead .ba-site-copy small{font-size:8px!important}
+ .ba-site-header.premium-masthead .ba-site-telegram{font-size:9px!important;padding:5px 7px!important}
+ .ba-site-header.premium-masthead .home-contact strong,.ba-site-header.premium-masthead .home-contact span{font-size:8px!important}
+}
