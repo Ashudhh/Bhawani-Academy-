@@ -428,3 +428,46 @@ main.wrap{padding-top:12px!important}
   .ba-site-header .ba-site-copy{padding-bottom:10px!important}
 }
 @media print{.ba-site-header:before,.ba-site-header:after{display:none!important}}
+
+
+/* ===== Academy-wide consistent masthead, logo and footer refinement ===== */
+@media screen{
+ .ba-site-header{
+  position:sticky!important;top:0!important;z-index:9999!important;isolation:isolate!important;
+  background:linear-gradient(115deg,#202b3a 0%,#3b4859 48%,#202c3d 100%)!important;
+  border-bottom:2px solid #c6a96c!important;
+  box-shadow:0 7px 20px rgba(5,14,28,.26),inset 0 1px 0 rgba(255,255,255,.17)!important;
+ }
+ .ba-site-header:before{
+  content:""!important;position:absolute!important;inset:0!important;pointer-events:none!important;z-index:0!important;opacity:.65!important;
+  background:radial-gradient(ellipse at 18% 22%,rgba(230,201,145,.10),transparent 32%),radial-gradient(ellipse at 82% 74%,rgba(230,201,145,.08),transparent 35%),repeating-linear-gradient(135deg,transparent 0 18px,rgba(255,255,255,.035) 19px 20px)!important
+ }
+ .ba-site-header:after{content:none!important;display:none!important}
+ .ba-site-brand:before{content:none!important;display:none!important}
+ .ba-site-logo{display:block!important;width:58px!important;height:58px!important;flex:0 0 58px!important;object-fit:contain!important;padding:3px!important;border:2px solid #d8bd83!important;border-radius:50%!important;background:#fffaf0!important;box-shadow:0 4px 10px rgba(0,0,0,.25)!important;filter:none!important}
+ .ba-site-brand,.ba-site-copy,.ba-site-telegram,.home-header-actions,.home-contact{position:relative!important;z-index:1!important}
+ .ba-site-copy strong{color:#f5f7fb!important}
+ .ba-site-copy small{color:#c4cfdd!important}
+ .ba-site-telegram{background:linear-gradient(135deg,#287fbd,#268da9)!important;border:1px solid rgba(186,222,237,.6)!important;box-shadow:0 3px 0 #1c5d80,0 5px 10px rgba(0,0,0,.2)!important}
+ .home-contact{
+  min-width:0!important;padding:5px 9px!important;gap:1px!important;border:1px solid #d6c18f!important;
+  border-radius:999px!important;background:linear-gradient(145deg,#eee1bd,#c9b27d 60%,#b69a60)!important;
+  color:#273244!important;box-shadow:0 2px 0 #887348,0 4px 8px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.75)!important;
+  text-decoration:none!important;white-space:nowrap!important
+ }
+ .home-contact strong{font-size:9px!important;line-height:1.15!important;font-weight:850!important;color:#30394a!important}
+ .home-contact span{font-size:9px!important;line-height:1.15!important;font-weight:750!important;color:#30394a!important}
+ .ba-global-footer{background:linear-gradient(110deg,#111e31,#243b55)!important;border-top:2px solid #c6a96c!important;color:#d2dbe7!important}
+ .ba-global-footer .ashudhh-credit{display:block!important;margin-top:5px!important;color:#d7c28f!important;font-size:.78rem!important;font-weight:700!important}
+ .ba-global-footer .ashudhh-credit a{color:#e7d39e!important;text-decoration:none!important;border-bottom:1px solid rgba(231,211,158,.55)!important}
+}
+@media screen and (max-width:600px){
+ .ba-site-header{min-height:88px!important;padding:8px 9px!important;gap:7px!important}
+ .ba-site-logo{width:54px!important;height:54px!important;flex:0 0 54px!important}
+ .ba-site-brand{gap:7px!important}
+ .ba-site-copy strong{font-size:10px!important;line-height:1.18!important}
+ .ba-site-copy small{font-size:8.5px!important}
+ .ba-site-telegram{padding:6px 9px!important;font-size:10px!important}
+ .home-contact{padding:4px 7px!important}
+ .home-contact strong,.home-contact span{font-size:8px!important}
+}
