@@ -471,3 +471,20 @@ main.wrap{padding-top:12px!important}
  .home-contact{padding:4px 7px!important}
  .home-contact strong,.home-contact span{font-size:8px!important}
 }
+
+
+/* Use the single academy logo asset everywhere: never show the old BA monogram SVG */
+@media screen{
+ .ba-site-header svg.ba-site-logo{display:none!important}
+ .ba-site-header .ba-site-brand:before{
+  content:""!important;display:block!important;width:58px!important;height:58px!important;flex:0 0 58px!important;
+  background:url("academy-logo.png") center/contain no-repeat!important;
+  border:2px solid #d8bd83!important;border-radius:50%!important;background-color:#fffaf0!important;
+  box-shadow:0 4px 10px rgba(0,0,0,.25)!important
+ }
+ .ba-site-header .ba-site-brand:has(img.ba-site-logo):before{display:none!important;content:none!important}
+ .ba-site-header .ba-site-logo.home-academy-logo{display:block!important}
+}
+@media screen and (max-width:600px){
+ .ba-site-header .ba-site-brand:before{width:54px!important;height:54px!important;flex-basis:54px!important}
+}
