@@ -500,3 +500,27 @@
  html body .ba-site-header.premium-masthead.home-masthead .home-contact strong,
  html body .ba-site-header.premium-masthead.home-masthead .home-contact span{font-size:8.5px!important}
 }
+
+
+/* Cross-theme contrast guard: explicit foregrounds for common light-surface content. */
+@media screen{
+ html body .option-card,html body .option-item,html body .opt-text,
+ html body .question-panel,html body .question,html body .question-box,
+ html body .question-card,html body .q-card,html body .qcard{
+  color:#182338!important;
+ }
+ html body .option-card,html body .option-item{background:#fff!important}
+ html body .option-card .opt-text,html body .option-card .opt-key,
+ html body .option-item *,html body .opt-text{color:#182338!important}
+ html body .question-panel .question-text,html body .question-panel .question,
+ html body .question-panel p,html body .question p,
+ html body .question-card p,html body .q-card p{color:#182338!important}
+ html body table td,html body table td *,
+ html body .name,html body .roll,html body .score-main,
+ html body .stat small,html body .stat em{color:#182338!important}
+ html body .stat strong{color:#17396f!important}
+ html body .answer{color:#087b58!important}
+ html body .btn-outline{background:#fff!important;color:#182338!important}
+ html body .btn-primary,html body .btn-success,html body .btn-danger,
+ html body .btn-review,html body .btn-pdf,html body .btn-ghost{color:#fff!important}
+}
