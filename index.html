@@ -337,6 +337,81 @@ html body{
 }
 </style>
 
+
+<style id="homepage-one-screen-compact">
+/* Compact homepage: all four portals and footer visible in one viewport */
+html,body{min-height:100%!important}
+html body{min-height:100vh!important;min-height:100svh!important;display:flex!important;flex-direction:column!important;overflow-x:hidden!important}
+html body .ba-site-header.premium-masthead.home-masthead{
+ flex:0 0 auto!important;margin:5px auto 0!important;padding:6px 10px!important;
+ min-height:0!important;border-radius:12px!important;
+}
+html body .ba-site-header.premium-masthead.home-masthead .ba-site-logo.home-academy-logo{
+ width:46px!important;height:46px!important;flex-basis:46px!important;padding:2px!important;
+}
+html body .ba-site-header.premium-masthead.home-masthead .ba-site-copy strong{
+ font-size:clamp(11px,2.6vw,17px)!important;line-height:1.04!important;
+}
+html body .ba-site-header.premium-masthead.home-masthead .ba-site-copy small{font-size:8px!important}
+html body .ba-site-header.premium-masthead.home-masthead .masthead-actions{
+ width:76px!important;flex:0 0 76px!important;gap:3px!important;
+}
+html body .ba-site-header.premium-masthead.home-masthead .ba-site-telegram,
+html body .ba-site-header.premium-masthead.home-masthead .home-contact{
+ width:76px!important;min-width:76px!important;height:25px!important;min-height:25px!important;
+ padding:2px 4px!important;font-size:8px!important;gap:3px!important;
+}
+html body .ba-site-header.premium-masthead.home-masthead .ba-site-telegram svg{width:11px!important;height:11px!important;flex-basis:11px!important}
+html body .ba-site-header.premium-masthead.home-masthead .home-contact strong,
+html body .ba-site-header.premium-masthead.home-masthead .home-contact span{font-size:7px!important;line-height:1!important}
+html body main.wrap{
+ flex:1 0 auto!important;width:min(1080px,100%)!important;max-width:1080px!important;
+ margin:7px auto 7px!important;padding:0 10px!important;gap:7px!important;
+ display:flex!important;flex-direction:column!important;justify-content:center!important;
+}
+html body .intro{padding:7px 8px!important;border-radius:10px!important}
+html body .intro h2{font-size:clamp(14px,2.4vw,20px)!important;line-height:1.15!important;margin:0 0 5px!important}
+html body .home-features{gap:4px!important;margin:0!important}
+html body .home-features span{font-size:clamp(7px,1vw,9px)!important;padding:4px 6px!important;line-height:1.1!important}
+html body .grid{
+ flex:0 0 auto!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:7px!important;margin:0!important;
+}
+html body .portal{
+ min-height:0!important;height:auto!important;padding:9px!important;border-radius:11px!important;
+ display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+}
+html body .portal .symbol{font-size:1.45rem!important;line-height:1!important}
+html body .portal h3{font-size:clamp(10px,1.45vw,13px)!important;line-height:1.15!important;margin:4px 0 3px!important}
+html body .portal p{font-size:clamp(8px,1.05vw,9.5px)!important;line-height:1.25!important;margin:0 0 5px!important;flex:1 1 auto!important}
+html body .portal .open{font-size:8.5px!important;line-height:1.1!important;padding:5px 4px!important;margin-top:auto!important}
+html body .ba-global-footer.home-footer{
+ flex:0 0 auto!important;min-height:0!important;margin-top:0!important;padding:6px 5px!important;gap:2px!important;
+}
+html body .home-footer strong{font-size:9px!important;line-height:1.1!important}
+html body .home-footer .footer-credit{font-size:8px!important;line-height:1.1!important}
+@media(min-width:701px){
+ html body .ba-site-header.premium-masthead.home-masthead{padding:7px 14px!important}
+ html body .ba-site-header.premium-masthead.home-masthead .ba-site-logo.home-academy-logo{width:50px!important;height:50px!important;flex-basis:50px!important}
+ html body main.wrap{margin:8px auto!important;gap:8px!important}
+ html body .portal{padding:11px!important}
+ html body .portal .symbol{font-size:1.65rem!important}
+ html body .portal h3{font-size:14px!important}
+ html body .portal p{font-size:10px!important}
+}
+@media(max-height:700px){
+ html body .ba-site-header.premium-masthead.home-masthead{margin-top:3px!important;padding:4px 8px!important}
+ html body .ba-site-header.premium-masthead.home-masthead .ba-site-logo.home-academy-logo{width:39px!important;height:39px!important;flex-basis:39px!important}
+ html body main.wrap{margin:4px auto!important;gap:5px!important}
+ html body .intro{padding:5px!important}
+ html body .grid{gap:5px!important}
+ html body .portal{padding:7px!important}
+ html body .portal .symbol{font-size:1.2rem!important}
+ html body .portal p{font-size:7.8px!important;line-height:1.15!important}
+ html body .ba-global-footer.home-footer{padding:4px!important}
+}
+</style>
+
 </head><body>
 <div class="ba-site-header premium-masthead home-masthead" role="banner">
 <a class="ba-site-brand" href="index.html" aria-label="Bhawani Competition Academy Dhaliara home">
