@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Competitive Chapter 3 – LCM &amp; HCF (108 Questions) | Bhawani Academy Dhaliara</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --navy: #0f172a;
+    --blue: #2563eb;
+    --indigo: #4f46e5;
+    --teal: #0d9488;
+    --emerald: #059669;
+    --amber: #d97706;
+    --rose: #e11d48;
+    --purple: #7c3aed;
+    --cyan: #0891b2;
+    --shadow-3d: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 4px 0 0 rgba(15, 23, 42, 0.08);
+    --shadow-sm: 0 4px 10px rgba(15, 23, 42, 0.07), 0 2px 0 0 rgba(15, 23, 42, 0.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, "Noto Sans Devanagari", Arial, sans-serif;
+    background: linear-gradient(135deg, #eef2ff 0%, #f0fdfa 50%, #fff7ed 100%);
+    color: var(--ink);
+    line-height: 1.42;
+    padding-top: 70px;
+    padding-bottom: 40px;
+  }
+
+  /* ===== FIXED INTERACTIVE TOOLBAR (WEB ONLY) ===== */
+  .toolbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.94);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    border-bottom: 2px solid #38bdf8;
+  }
+  .toolbar-brand {
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fde047;
+  }
+  .stats {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .stat-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .stat-pill.right { background: rgba(16,185,129,0.25); border-color: #34d399; color: #a7f3d0; }
+  .stat-pill.wrong { background: rgba(244,63,94,0.25); border-color: #fb7185; color: #fecdd3; }
+  .toolbar-btns {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tb-btn {
+    border: none;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    transition: transform 0.12s, box-shadow 0.12s;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.28);
+  }
+  .tb-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,0.28); }
+  .btn-sol { background: linear-gradient(135deg, #2563eb, #4f46e5); }
+  .btn-key { background: linear-gradient(135deg, #0d9488, #059669); }
+  .btn-reset { background: linear-gradient(135deg, #e11d48, #be123c); }
+  .btn-print { background: linear-gradient(135deg, #d97706, #b45309); }
+
+  /* ===== MAIN CONTAINER ===== */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 14px;
+  }
+
+  /* ===== HERO BANNER ===== */
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 45%, #4f46e5 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 14px 30px rgba(30, 58, 138, 0.28), 0 6px 0 #0b1120;
+    border: 1px solid rgba(255,255,255,0.18);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 190px; height: 190px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(253,224,71,0.28), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .academy-badge {
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+    color: #0f172a;
+    font-weight: 900;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    box-shadow: 0 3px 0 #92400e;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .exam-tags {
+    font-size: 11px;
+    font-weight: 700;
+    color: #e0f2fe;
+    background: rgba(255,255,255,0.14);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .hero h1 {
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1.2;
+    text-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    margin-bottom: 6px;
+  }
+  .hero p {
+    font-size: 13px;
+    color: #dbeafe;
+  }
+  .hero-meta {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .hero-meta span {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.22);
+    padding: 3px 10px;
+    border-radius: 8px;
+  }
+
+  /* ===== FORMULA BOOK (PAGE 1) ===== */
+  .formula-section {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-3d);
+    border-top: 6px solid #f59e0b;
+  }
+  .formula-title {
+    font-size: 18px;
+    font-weight: 900;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 2px dashed #cbd5e1;
+    padding-bottom: 8px;
+  }
+  .formula-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .f-card {
+    border-radius: 14px;
+    padding: 12px 14px;
+    border: 1.5px solid #e2e8f0;
+    box-shadow: var(--shadow-sm);
+    background: #f8fafc;
+    break-inside: avoid;
+  }
+  .f-card.c1 { border-left: 5px solid #2563eb; background: #eff6ff; }
+  .f-card.c2 { border-left: 5px solid #059669; background: #ecfdf5; }
+  .f-card.c3 { border-left: 5px solid #7c3aed; background: #f5f3ff; }
+  .f-card.c4 { border-left: 5px solid #e11d48; background: #fff1f2; }
+  .f-card.full { grid-column: 1 / -1; border-left: 5px solid #d97706; background: #fffbeb; }
+  .f-card h3 {
+    font-size: 13.5px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+  .f-card ul {
+    list-style: none;
+    font-size: 12px;
+    color: #1e293b;
+  }
+  .f-card li {
+    margin-bottom: 4px;
+    padding-left: 14px;
+    position: relative;
+  }
+  .f-card li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: #4f46e5;
+    font-weight: 900;
+  }
+  .formula-pill {
+    display: inline-block;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 2px 0;
+    font-size: 11.5px;
+  }
+
+  /* ===== SECTION BANNER ===== */
+  .type-banner {
+    margin: 18px 0 10px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    color: #fff;
+    font-weight: 900;
+    font-size: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 6px 14px rgba(15,23,42,0.16), 0 3px 0 rgba(0,0,0,0.2);
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .type-banner span.range {
+    font-size: 11.5px;
+    background: rgba(255,255,255,0.22);
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+
+  /* ===== 2-COLUMN QUESTION GRID ===== */
+  .q-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .q-card {
+    background: var(--card);
+    border-radius: 13px;
+    padding: 15px 17px;
+    border: 1.5px solid #e2e8f0;
+    border-top: 4px solid var(--accent, #2563eb);
+    box-shadow: var(--shadow-sm);
+    break-inside: avoid;
+    page-break-inside: avoid;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .q-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(15,23,42,0.12), 0 3px 0 rgba(15,23,42,0.08);
+  }
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin-bottom: 6px;
+  }
+  .q-num {
+    flex-shrink: 0;
+    background: var(--accent, #2563eb);
+    color: #fff;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 7px;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+  }
+  .q-text {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.5;
+  }
+  .q-hi {
+    display: block;
+    font-weight: 600;
+    color: #334155;
+    font-size: 14px;
+    margin-top: 4px;
+  }
+  .opts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .opt {
+    border: 1.3px solid #cbd5e1;
+    background: #f8fafc;
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.12s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .opt:hover { background: #e0e7ff; border-color: #6366f1; }
+  .opt-lbl {
+    font-weight: 800;
+    color: var(--accent, #2563eb);
+  }
+  .opt.correct {
+    background: #dcfce7 !important;
+    border-color: #16a34a !important;
+    color: #14532d !important;
+    box-shadow: 0 2px 0 #16a34a;
+  }
+  .opt.wrong {
+    background: #ffe4e6 !important;
+    border-color: #e11d48 !important;
+    color: #881337 !important;
+    box-shadow: 0 2px 0 #e11d48;
+  }
+
+  /* Inline solution toggle button & box (WEB ONLY) */
+  .q-sol-wrap {
+    margin-top: 6px;
+    border-top: 1px dashed #e2e8f0;
+    padding-top: 5px;
+  }
+  .sol-toggle {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .sol-toggle:hover { background: #dbeafe; }
+  .inline-sol {
+    display: none;
+    margin-top: 5px;
+    background: #ecfdf5;
+    border-left: 3px solid #059669;
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    color: #064e3b;
+  }
+  .inline-sol.show { display: block; }
+
+  /* ===== ANSWER KEY SECTION ===== */
+  .key-section {
+    background: #fff;
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 22px;
+    box-shadow: var(--shadow-3d);
+    border-top: 6px solid #0d9488;
+    break-before: page;
+    page-break-before: always;
+  }
+  .sec-head {
+    font-size: 17px;
+    font-weight: 900;
+    color: #0f172a;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 2px dashed #cbd5e1;
+    padding-bottom: 6px;
+  }
+  .key-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 5px;
+  }
+  .key-item {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 4px 5px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    box-shadow: 0 2px 0 rgba(15,23,42,0.06);
+  }
+  .key-item .k-q { color: #475569; font-size: 10px; display: block; }
+  .key-item .k-a { color: #0f766e; font-size: 12px; font-weight: 900; }
+
+  /* ===== FINAL SOLUTIONS SECTION (WEB + PDF) ===== */
+  .solutions-section {
+    background: #fff;
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 20px;
+    box-shadow: var(--shadow-3d);
+    border-top: 6px solid #4f46e5;
+    break-before: page;
+    page-break-before: always;
+  }
+  .sol-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+  }
+  .sol-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #4f46e5;
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 11px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .sol-card b.sn { color: #4f46e5; }
+  .sol-card b.sa { color: #059669; }
+
+  .footer {
+    text-align: center;
+    margin-top: 22px;
+    padding: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    background: rgba(255,255,255,0.8);
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+
+  /* ===== A4 PRINT / PDF RULES ===== */
+  /* IMPORTANT: Hide toolbar AND inline solutions between questions in PDF! */
+  @page {
+    size: A4 portrait;
+    margin: 9mm 8mm;
+  }
+  @media print {
+    body {
+      background: #ffffff !important;
+      padding: 0 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .toolbar,
+    .q-sol-wrap,
+    .inline-sol,
+    .no-print {
+      display: none !important;
+    }
+    .container { max-width: 100%; padding: 0; }
+    .hero { padding: 14px 18px; border-radius: 14px; margin-bottom: 12px; box-shadow: none; }
+    .hero h1 { font-size: 20px; }
+    .formula-section { padding: 12px; border-radius: 12px; box-shadow: none; page-break-after: always; break-after: page; }
+    .q-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 8px; }
+    .q-card { padding: 7px 9px; border-radius: 9px; box-shadow: none !important; transform: none !important; }
+    .type-banner { margin: 10px 0 6px; padding: 7px 12px; font-size: 13px; box-shadow: none; }
+    .key-section, .solutions-section { box-shadow: none; padding: 10px; border-radius: 10px; }
+    .key-grid { grid-template-columns: repeat(9, 1fr); gap: 4px; }
+    .sol-grid { gap: 5px; }
+    .sol-card { padding: 4px 6px; font-size: 10px; }
+    .opt.correct, .opt.wrong {
+      background: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+      color: #1e293b !important;
+      box-shadow: none !important;
+    }
+  }
+
+  /* Responsive for mobile preview */
+  @media (max-width: 720px) {
+    .formula-grid, .q-grid, .sol-grid { grid-template-columns: 1fr; }
+    .key-grid { grid-template-columns: repeat(6, 1fr); }
+    body { padding-top: 108px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== FIXED INTERACTIVE TOOLBAR (WEB ONLY) ===== -->
+<div class="toolbar no-print">
+  <div class="toolbar-brand">🏆 BHAWANI ACADEMY • LCM &amp; HCF (108 Qs)</div>
+  <div class="stats">
+    <span class="stat-pill">Attempted: <span id="st-att">0</span>/108</span>
+    <span class="stat-pill right">✔ Right: <span id="st-right">0</span></span>
+    <span class="stat-pill wrong">✖ Wrong: <span id="st-wrong">0</span></span>
+  </div>
+  <div class="toolbar-btns">
+    <button class="tb-btn btn-sol" onclick="toggleAllSolutions()">💡 Toggle Solutions</button>
+    <button class="tb-btn btn-key" onclick="document.getElementById('answer-key').scrollIntoView({behavior:'smooth'})">🗝 Answer Key</button>
+    <button class="tb-btn btn-reset" onclick="resetQuiz()">🔄 Reset</button>
+    <button class="tb-btn btn-print" onclick="window.print()">🖨 Print / Save PDF</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ===== HERO BANNER ===== -->
+  <header class="hero">
+    <div class="hero-top">
+      <div class="academy-badge">🎓 Bhawani Academy Dhaliara</div>
+      <div class="exam-tags">ALL COMPETITIVE • CHAPTER 03</div>
+      <div class="exam-tags">SSC • HP Police • Patwari • Agniveer • Railways</div>
+    </div>
+    <h1>📘 LCM &amp; HCF — Master Bilingual Practice Set</h1>
+    <p>लघुत्तम समापवर्त्य और महत्तम समापवर्तक | Complete Formula Book + 108 Bilingual MCQs + Answer Key + Full Solutions</p>
+    <div class="hero-meta">
+      <span>👨‍🏫 By: Ashish Rajpoot</span>
+      <span>📢 Telegram: @ASHlSHH</span>
+      <span>📊 Total Questions: 108 (Easy → Moderate)</span>
+      <span>🌐 Web Interactive + 🖨 Clean A4 PDF</span>
+    </div>
+  </header>
+
+  <!-- ===== PAGE 1: MASTER FORMULA BOOK ===== -->
+  <section class="formula-section">
+    <div class="formula-title">📚 MASTER FORMULA BOOK, TIPS &amp; TRICKS (ल.स. और म.स. सूत्र पुस्तिका)</div>
+    <div class="formula-grid">
+      <div class="f-card c1">
+        <h3>1️⃣ LCM (Least Common Multiple / लघुत्तम समापवर्त्य)</h3>
+        <ul>
+          <li><b>EN:</b> Smallest positive number exactly divisible by all given numbers.</li>
+          <li><b>HI:</b> वह सबसे छोटी धनात्मक संख्या जो दी गई सभी संख्याओं से पूर्णतः विभाजित हो जाए।</li>
+          <li><b>Tip 💡:</b> LCM is generally <b>greater than or equal to</b> the largest given number.</li>
+        </ul>
+      </div>
+
+      <div class="f-card c2">
+        <h3>2️⃣ HCF / GCD (Highest Common Factor / महत्तम समापवर्तक)</h3>
+        <ul>
+          <li><b>EN:</b> Largest positive number that divides all given numbers without remainder.</li>
+          <li><b>HI:</b> वह सबसे बड़ी संख्या जो दी गई सभी संख्याओं को पूर्णतः विभाजित कर दे।</li>
+          <li><b>Tip 💡:</b> HCF is generally <b>smaller than or equal to</b> the smallest given number.</li>
+        </ul>
+      </div>
+
+      <div class="f-card c3">
+        <h3>3️⃣ Prime Factorization Method (अभाज्य गुणनखंड विधि)</h3>
+        <ul>
+          <li>Break numbers into prime factors (2, 3, 5, 7, 11…).</li>
+          <li><b>HCF</b> = Common prime factors with <b>LOWEST</b> powers (न्यूनतम घात).</li>
+          <li><b>LCM</b> = ALL prime factors with <b>HIGHEST</b> powers (अधिकतम घात).</li>
+        </ul>
+      </div>
+
+      <div class="f-card c4">
+        <h3>4️⃣ Division Method (भाग विधि)</h3>
+        <ul>
+          <li><b>LCM:</b> Divide continuously by common prime factors until 1 remains.</li>
+          <li><b>HCF:</b> Divide larger by smaller; remainder becomes new divisor until remainder is 0.</li>
+          <li><b>Negative Powers:</b> Greatest power = LCM, Smallest power = HCF.</li>
+        </ul>
+      </div>
+
+      <div class="f-card full">
+        <h3>⚡ 5️⃣ Golden Formulas &amp; Remainder Rules (रामबाण सूत्र और शेषफल नियम)</h3>
+        <ul>
+          <li><span class="formula-pill">1st Number × 2nd Number = HCF × LCM</span> (पहली संख्या × दूसरी संख्या = म.स. × ल.स.)</li>
+          <li><span class="formula-pill">LCM of Fractions = LCM(Numerators) / HCF(Denominators)</span> &nbsp;|&nbsp; <span class="formula-pill">HCF of Fractions = HCF(Numerators) / LCM(Denominators)</span></li>
+          <li><b>Decimals (दशमलव):</b> Equalize decimal places → remove decimals → find LCM/HCF → put decimal back.</li>
+          <li><b>Co-prime Numbers (सह-अभाज्य):</b> HCF = 1, &nbsp;LCM = Product of numbers.</li>
+          <li><b>Ratio Rule (अनुपात):</b> If ratio is a : b and HCF is H → Numbers are <b>aH, bH</b> and <b>LCM = a × b × H</b>.</li>
+          <li><b>Same Remainder R (by x, y, z):</b> Required No. = <b>LCM(x, y, z) + R</b> &nbsp;|&nbsp; <b>Diff Remainders (x−a = y−b = K):</b> <b>LCM(x, y, z) − K</b></li>
+          <li><b>HCF with Same Remainder R:</b> <b>HCF(x−R, y−R, z−R)</b> &nbsp;|&nbsp; <b>Unknown Same Remainder:</b> <b>HCF(|x−y|, |y−z|, |z−x|)</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DYNAMIC QUESTIONS CONTAINER ===== -->
+  <main id="questions-root"></main>
+
+  <!-- ===== ANSWER KEY ===== -->
+  <section class="key-section" id="answer-key">
+    <div class="sec-head">🗝️ MASTER ANSWER KEY (उत्तर कुंजी — Q01 to Q108)</div>
+    <div class="key-grid" id="key-root"></div>
+  </section>
+
+  <!-- ===== FINAL SOLUTIONS SECTION ===== -->
+  <section class="solutions-section" id="all-solutions">
+    <div class="sec-head">📝 COMPLETE STEP-BY-STEP SOLUTIONS (संपूर्ण हल — Q01 to Q108)</div>
+    <div class="sol-grid" id="sol-root"></div>
+  </section>
+
+  <footer class="footer">
+    🎓 Bhawani Academy Dhaliara • Created by Ashish Rajpoot (@ASHlSHH) • Print using <b>Ctrl + P → Save as PDF (A4, Background graphics ON)</b>
+  </footer>
+
+</div>
+
+<script>
+const SECTIONS = [
+  { id: 1, title: "🔥 TYPE 1: Fundamental Questions Based on LCM (ल.स. पर आधारित मूल प्रश्न)", range: "Q01 – Q15", color: "#2563eb", grad: "linear-gradient(135deg, #1d4ed8, #3b82f6)" },
+  { id: 2, title: "🔥 TYPE 2: Fundamental Questions Based on HCF (म.स. पर आधारित मूल प्रश्न)", range: "Q16 – Q30", color: "#059669", grad: "linear-gradient(135deg, #047857, #10b981)" },
+  { id: 3, title: "🔥 TYPE 3: First × Second = HCF × LCM (पहली × दूसरी = म.स. × ल.स.)", range: "Q31 – Q45", color: "#7c3aed", grad: "linear-gradient(135deg, #6d28d9, #8b5cf6)" },
+  { id: 4, title: "🔥 TYPE 4: When Ratio is Given (जब संख्याओं का अनुपात दिया हो)", range: "Q46 – Q60", color: "#d97706", grad: "linear-gradient(135deg, #b45309, #f59e0b)" },
+  { id: 5, title: "🔥 TYPE 5: Questions Based on Remainders (शेषफल पर आधारित प्रश्न)", range: "Q61 – Q75", color: "#e11d48", grad: "linear-gradient(135deg, #be123c, #f43f5e)" },
+  { id: 6, title: "🔥 TYPE 6: Word Problems (घंटियाँ, ट्रैफिक लाइट, टाइल्स आदि)", range: "Q76 – Q93", color: "#0891b2", grad: "linear-gradient(135deg, #0e7490, #06b6d4)" },
+  { id: 7, title: "🔥 TYPE 7: Miscellaneous Questions (विविध प्रश्न)", range: "Q94 – Q108", color: "#4f46e5", grad: "linear-gradient(135deg, #3730a3, #6366f1)" }
+];
+
+// [sectionId, qNum, en, hi, [a,b,c,d], ansIndex(0-3), sol]
+const QUESTIONS = [
+  // TYPE 1 (1-15)
+  [1,1,"Find the LCM of 12 and 18.","12 और 18 का ल.स. ज्ञात कीजिए।",["24","36","48","72"],1,"12 = 2² × 3; 18 = 2 × 3². LCM = 2² × 3² = 4 × 9 = 36."],
+  [1,2,"What is the LCM of 8, 12, and 24?","8, 12 और 24 का ल.स. क्या है?",["12","24","48","96"],1,"24 is directly divisible by both 8 and 12. So LCM = 24."],
+  [1,3,"Find the LCM of 15, 20, and 30.","15, 20 और 30 का ल.स. ज्ञात कीजिए।",["30","45","60","120"],2,"15 = 3×5; 20 = 2²×5; 30 = 2×3×5. LCM = 2²×3×5 = 60."],
+  [1,4,"The LCM of 7 and 11 is:","7 और 11 का ल.स. क्या होगा?",["1","18","77","154"],2,"Both are prime (co-prime). LCM = 7 × 11 = 77."],
+  [1,5,"Find the LCM of 16, 24, and 36.","16, 24 और 36 का ल.स. ज्ञात कीजिए।",["72","144","288","96"],1,"16 = 2⁴; 24 = 2³×3; 36 = 2²×3². LCM = 2⁴×3² = 16×9 = 144."],
+  [1,6,"What is the LCM of 2²×3³×5 and 2³×3²×5²?","2²×3³×5 और 2³×3²×5² का ल.स. क्या है?",["2²×3²×5","2³×3³×5²","2³×3²×5","2×3×5"],1,"Take highest powers of all primes: 2³ × 3³ × 5²."],
+  [1,7,"Find the LCM of 2/3, 4/9, and 5/6.","2/3, 4/9 और 5/6 का ल.स. ज्ञात कीजिए।",["20/3","10/3","20/27","8/3"],0,"LCM(2,4,5) / HCF(3,9,6) = 20/3."],
+  [1,8,"Find the LCM of 0.6, 1.2, and 0.36.","0.6, 1.2 और 0.36 का ल.स. ज्ञात कीजिए।",["3.6","0.36","1.2","36"],0,"0.60, 1.20, 0.36 → LCM(60,120,36) = 360 → 3.60 (3.6)."],
+  [1,9,"Find the smallest number divisible by 10, 15, and 25.","वह सबसे छोटी संख्या जो 10, 15 और 25 से विभाज्य हो।",["75","100","150","300"],2,"LCM(10, 15, 25) = 2 × 3 × 5² = 150."],
+  [1,10,"What is the LCM of 14, 21, and 28?","14, 21 और 28 का ल.स. क्या है?",["42","56","84","112"],2,"14=2×7; 21=3×7; 28=2²×7. LCM = 2²×3×7 = 84."],
+  [1,11,"Find the LCM of 1/2, 3/4, 5/6, and 7/8.","1/2, 3/4, 5/6 और 7/8 का ल.स. ज्ञात कीजिए।",["105/2","105/4","105/8","210"],0,"LCM(1,3,5,7) / HCF(2,4,6,8) = 105/2."],
+  [1,12,"Find the LCM of 1.2, 0.24, and 6.","1.2, 0.24 और 6 का ल.स. ज्ञात कीजिए।",["6","12","2.4","60"],0,"1.20, 0.24, 6.00 → LCM(120,24,600) = 600 → 6.00 (6)."],
+  [1,13,"What is the LCM of a²b³c, a³b²c², and ab⁴c³?","a²b³c, a³b²c² और ab⁴c³ का ल.स. क्या होगा?",["ab²c","a³b⁴c³","a²b³c²","a⁶b⁹c⁶"],1,"Highest powers of each variable: a³b⁴c³."],
+  [1,14,"Smallest 3-digit number divisible by 6, 8, and 12.","3 अंकों की सबसे छोटी संख्या जो 6, 8 और 12 से विभाज्य हो।",["108","120","144","96"],1,"LCM(6,8,12) = 24. Multiples: 24, 48, 72, 96, 120."],
+  [1,15,"Find the LCM of 3⁻², 3⁻⁵, 3⁻⁸, and 3⁻¹.","3⁻², 3⁻⁵, 3⁻⁸ और 3⁻¹ का ल.स. ज्ञात कीजिए।",["3⁻⁸","3⁻¹","3⁻⁵","3⁻²"],1,"For negative powers of same base, greatest power is LCM: 3⁻¹."],
+
+  // TYPE 2 (16-30)
+  [2,16,"Find the HCF of 12 and 18.","12 और 18 का म.स. ज्ञात कीजिए।",["2","3","6","9"],2,"12 = 2²×3; 18 = 2×3². HCF = 2×3 = 6."],
+  [2,17,"What is the HCF of 24, 36, and 48?","24, 36 और 48 का म.स. क्या है?",["6","12","18","24"],1,"12 divides 24, 36, and 48 completely. HCF = 12."],
+  [2,18,"Find the HCF of 13 and 17.","13 और 17 का म.स. ज्ञात कीजिए।",["0","1","13","221"],1,"Both are prime numbers. HCF = 1."],
+  [2,19,"Find the HCF of 2³×3²×5 and 2²×3³×5².","2³×3²×5 और 2²×3³×5² का म.स. ज्ञात कीजिए।",["2²×3²×5","2³×3³×5²","2×3×5","2²×3³×5"],0,"Lowest powers of common primes: 2² × 3² × 5."],
+  [2,20,"Find the HCF of 42, 63, and 105.","42, 63 और 105 का म.स. ज्ञात कीजिए।",["7","14","21","3"],2,"42=2×3×7; 63=3²×7; 105=3×5×7. HCF = 3×7 = 21."],
+  [2,21,"Find the HCF of 2/3, 4/5, and 6/7.","2/3, 4/5 और 6/7 का म.स. ज्ञात कीजिए।",["2/105","12/105","2/35","1/105"],0,"HCF(2,4,6) / LCM(3,5,7) = 2/105."],
+  [2,22,"What is the HCF of 0.54, 1.8, and 7.2?","0.54, 1.8 और 7.2 का म.स. क्या है?",["0.18","1.8","0.018","0.54"],0,"0.54, 1.80, 7.20 → HCF(54,180,720) = 18 → 0.18."],
+  [2,23,"Find the HCF of 108, 288, and 360.","108, 288 और 360 का म.स. ज्ञात कीजिए।",["18","36","72","108"],1,"360 − 288 = 72; half of 72 is 36 which divides all. HCF = 36."],
+  [2,24,"Which of the following pairs is co-prime?","निम्नलिखित में से कौन सा युग्म सह-अभाज्य है?",["(14, 21)","(18, 25)","(15, 27)","(21, 35)"],1,"Co-prime numbers have HCF = 1. HCF(18, 25) = 1."],
+  [2,25,"Greatest number that divides 45, 75, and 105.","वह सबसे बड़ी संख्या जो 45, 75 और 105 को विभाजित करे।",["5","10","15","25"],2,"HCF(45, 75, 105) = 15."],
+  [2,26,"Find the HCF of 3/4, 9/10, and 15/16.","3/4, 9/10 और 15/16 का म.स. ज्ञात कीजिए।",["3/80","45/2","3/40","3/20"],0,"HCF(3,9,15) / LCM(4,10,16) = 3/80."],
+  [2,27,"Find the HCF of 1.75, 5.6, and 7.","1.75, 5.6 और 7 का म.स. ज्ञात कीजिए।",["0.07","0.7","0.35","3.5"],2,"1.75, 5.60, 7.00 → HCF(175,560,700) = 35 → 0.35."],
+  [2,28,"Find the HCF of 2⁻³, 2⁻⁵, 2⁻¹, and 2⁻⁹.","2⁻³, 2⁻⁵, 2⁻¹ और 2⁻⁹ का म.स. ज्ञात कीजिए।",["2⁻¹","2⁻³","2⁻⁵","2⁻⁹"],3,"For negative powers, smallest power is HCF: 2⁻⁹."],
+  [2,29,"Find the HCF of 598 and 874.","598 और 874 का म.स. ज्ञात कीजिए।",["23","46","13","69"],1,"874 − 598 = 276 = 6 × 46. Both divisible by 46. HCF = 46."],
+  [2,30,"Find the HCF of (x³ − x) and (x² − 1).","(x³ − x) और (x² − 1) का म.स. ज्ञात कीजिए।",["x","x − 1","x² − 1","x + 1"],2,"x³ − x = x(x² − 1). Common factor = x² − 1."],
+
+  // TYPE 3 (31-45)
+  [3,31,"HCF & LCM of two numbers are 12 and 72. If one is 24, find the other.","दो संख्याओं का म.स. 12 व ल.स. 72 है। एक संख्या 24 हो तो दूसरी ज्ञात करें।",["36","48","32","18"],0,"2nd = (12 × 72) / 24 = 36."],
+  [3,32,"Product of two numbers is 2028 and HCF is 13. Find LCM.","दो संख्याओं का गुणनफल 2028 और म.स. 13 है। ल.स. ज्ञात करें।",["144","156","169","120"],1,"LCM = 2028 / 13 = 156."],
+  [3,33,"HCF is 8, LCM is 96. If one number is 24, the other is:","म.स. 8 और ल.स. 96 है। एक संख्या 24 हो तो दूसरी है:",["16","32","48","64"],1,"(8 × 96) / 24 = 32."],
+  [3,34,"If LCM is 120 and HCF is 4, what is their product?","यदि ल.स. 120 और म.स. 4 है, तो गुणनफल क्या है?",["30","240","480","124"],2,"Product = LCM × HCF = 120 × 4 = 480."],
+  [3,35,"LCM is 48 and product of two numbers is 384. Find HCF.","ल.स. 48 और गुणनफल 384 है। म.स. ज्ञात करें।",["6","8","12","16"],1,"HCF = 384 / 48 = 8."],
+  [3,36,"Two numbers have HCF = 11, LCM = 693. If one is 77, find other.","म.स. 11 और ल.स. 693 है। एक संख्या 77 हो तो दूसरी ज्ञात करें।",["88","99","110","121"],1,"(11 × 693) / 77 = 693 / 7 = 99."],
+  [3,37,"HCF of two numbers is 15. Which CANNOT be their LCM?","दो संख्याओं का म.स. 15 है। कौन सा उनका ल.स. नहीं हो सकता?",["45","60","70","90"],2,"LCM must be divisible by HCF. 70 is not divisible by 15."],
+  [3,38,"Product of two co-prime numbers is 117. Their LCM is:","दो सह-अभाज्य संख्याओं का गुणनफल 117 है। उनका ल.स. है:",["1","117","13","9"],1,"For co-primes, HCF = 1, so LCM = Product = 117."],
+  [3,39,"HCF is 5, LCM is 150. If one number is 25, find the other.","म.स. 5 और ल.स. 150 है। एक संख्या 25 हो तो दूसरी ज्ञात करें।",["20","30","35","40"],1,"(5 × 150) / 25 = 30."],
+  [3,40,"If 1st = 40, 2nd = 60, and HCF = 20, find LCM.","यदि पहली = 40, दूसरी = 60 और म.स. = 20 हो, तो ल.स. ज्ञात करें।",["100","120","140","160"],1,"(40 × 60) / 20 = 120."],
+  [3,41,"LCM is 12 times HCF. Sum of LCM & HCF is 403. One no. is 93, find other.","ल.स., म.स. का 12 गुना है। योग 403 है। एक संख्या 93 हो तो दूसरी है:",["124","128","134","144"],0,"13H = 403 ⇒ H = 31, L = 372. Other = (31×372)/93 = 124."],
+  [3,42,"Sum of two numbers is 84 and HCF is 12. Possible pairs?","दो संख्याओं का योग 84 व म.स. 12 है। कितने युग्म संभव हैं?",["1","2","3","4"],2,"12(a+b)=84 ⇒ a+b=7. Co-prime pairs: (1,6),(2,5),(3,4) = 3 pairs."],
+  [3,43,"Product of two numbers is 2160 and HCF is 12. Possible pairs?","दो संख्याओं का गुणनफल 2160 व म.स. 12 है। कितने युग्म संभव हैं?",["1","2","3","4"],1,"12a×12b=2160 ⇒ ab=15. Co-prime pairs: (1,15),(3,5) = 2 pairs."],
+  [3,44,"LCM = 495, HCF = 5. If sum of numbers is 100, find difference.","ल.स. 495, म.स. 5 व योग 100 है। अंतर ज्ञात कीजिए।",["10","46","70","90"],0,"ab = 99, a+b = 20 ⇒ 11, 9. Diff = 5(11−9) = 10."],
+  [3,45,"HCF = 23 and other two factors of LCM are 13 & 14. Larger number?","म.स. 23 व ल.स. के अन्य गुणनखंड 13, 14 हैं। बड़ी संख्या है:",["276","299","322","345"],2,"Larger number = 23 × 14 = 322."],
+
+  // TYPE 4 (46-60)
+  [4,46,"Two numbers are in ratio 3:4. If HCF is 4, find LCM.","दो संख्याएँ 3:4 के अनुपात में हैं। म.स. 4 हो तो ल.स. ज्ञात करें।",["12","16","24","48"],3,"LCM = a × b × H = 3 × 4 × 4 = 48."],
+  [4,47,"Two numbers are in ratio 2:3 and LCM is 48. Find their sum.","दो संख्याएँ 2:3 में हैं व ल.स. 48 है। योग ज्ञात कीजिए।",["28","32","40","64"],2,"6H = 48 ⇒ H = 8. Sum = (2+3)×8 = 40."],
+  [4,48,"Three numbers are in ratio 1:2:3 and HCF is 12. Numbers are:","तीन संख्याएँ 1:2:3 में हैं व म.स. 12 है। संख्याएँ हैं:",["4, 8, 12","5, 10, 15","10, 20, 30","12, 24, 36"],3,"1×12, 2×12, 3×12 = 12, 24, 36."],
+  [4,49,"Two numbers are in ratio 4:5 and HCF is 5. Larger number?","दो संख्याएँ 4:5 में हैं व म.स. 5 है। बड़ी संख्या है:",["20","25","30","40"],1,"Larger = 5 × 5 = 25."],
+  [4,50,"Ratio is 3:5 and LCM is 225. Find smaller number.","अनुपात 3:5 है व ल.स. 225 है। छोटी संख्या ज्ञात करें।",["45","60","75","90"],0,"15H = 225 ⇒ H = 15. Smaller = 3×15 = 45."],
+  [4,51,"Three numbers in ratio 2:3:4 have LCM = 240. Find HCF.","तीन संख्याएँ 2:3:4 में हैं व ल.स. 240 है। म.स. ज्ञात करें।",["10","20","30","40"],1,"LCM(2,3,4)=12. 12H=240 ⇒ H=20."],
+  [4,52,"Two numbers in ratio 5:7 have LCM = 105. Find HCF.","दो संख्याएँ 5:7 में हैं व ल.स. 105 है। म.स. ज्ञात करें।",["3","5","7","15"],0,"35H = 105 ⇒ H = 3."],
+  [4,53,"Two numbers in ratio 8:9 have HCF = 6. Find difference.","दो संख्याएँ 8:9 में हैं व म.स. 6 है। अंतर ज्ञात करें।",["4","6","8","12"],1,"Diff = (9 − 8) × 6 = 6."],
+  [4,54,"Three numbers in ratio 3:4:5 have LCM = 2400. Find HCF.","तीन संख्याएँ 3:4:5 में हैं व ल.स. 2400 है। म.स. ज्ञात करें।",["40","80","120","200"],0,"LCM(3,4,5)=60. 60H=2400 ⇒ H=40."],
+  [4,55,"Two numbers in ratio 15:11 have HCF = 13. Numbers are:","दो संख्याएँ 15:11 में हैं व म.स. 13 है। संख्याएँ हैं:",["195, 143","185, 133","195, 133","185, 143"],0,"15×13 = 195; 11×13 = 143."],
+  [4,56,"Three numbers in ratio 2:3:5 have product 810. Find HCF.","तीन संख्याएँ 2:3:5 में हैं व गुणनफल 810 है। म.स. ज्ञात करें।",["2","3","4","5"],1,"30H³ = 810 ⇒ H³ = 27 ⇒ H = 3."],
+  [4,57,"Ratio is 3:4 and sum is 140. Find LCM.","अनुपात 3:4 है और योग 140 है। ल.स. ज्ञात कीजिए।",["120","180","240","280"],2,"7H = 140 ⇒ H = 20. LCM = 3×4×20 = 240."],
+  [4,58,"Ratio is 6:7 and LCM is 252. Find HCF.","अनुपात 6:7 है और ल.स. 252 है। म.स. ज्ञात कीजिए।",["4","6","8","12"],1,"42H = 252 ⇒ H = 6."],
+  [4,59,"Ratio is 3:5. Adding 10 to both gives 5:7. Find LCM.","अनुपात 3:5 है। दोनों में 10 जोड़ने पर 5:7 होता है। ल.स. है:",["50","75","100","150"],1,"2 units = 10 ⇒ H = 5. Nos = 15, 25. LCM = 75."],
+  [4,60,"Ratio is 1/2 : 2/3 : 3/4. Diff of max & min is 36. Find HCF.","अनुपात 1/2:2/3:3/4, बड़ी व छोटी का अंतर 36 है। म.स. है:",["12","14","16","18"],0,"Ratio = 6:8:9. 3 units = 36 ⇒ 1 unit (HCF) = 12."],
+
+  // TYPE 5 (61-75)
+  [5,61,"Least number divided by 12, 15, 20 leaves remainder 3 each time.","सबसे छोटी संख्या जिसे 12, 15, 20 से भाग देने पर 3 शेष बचे।",["57","63","60","123"],1,"LCM(12,15,20) + 3 = 60 + 3 = 63."],
+  [5,62,"Greatest number dividing 25, 37, 49 leaving remainder 1 each.","बड़ी से बड़ी संख्या जो 25, 37, 49 को भाग दे तो 1 शेष बचे।",["6","12","18","24"],1,"HCF(24, 36, 48) = 12."],
+  [5,63,"Least number divided by 6, 8, 12 leaving remainder 2 each.","छोटी संख्या जिसे 6, 8, 12 से भाग देने पर 2 शेष बचे।",["24","26","22","50"],1,"LCM(6,8,12) + 2 = 24 + 2 = 26."],
+  [5,64,"Greatest no. dividing 130, 305, 245 with remainders 6, 9, 17.","बड़ी संख्या जो 130, 305, 245 से क्रमशः 6, 9, 17 शेष छोड़े।",["4","5","14","24"],0,"HCF(124, 296, 228) = 4."],
+  [5,65,"Least no. divided by 10, 15, 20 with remainders 6, 11, 16.","छोटी संख्या जिसे 10, 15, 20 से भाग दें तो 6, 11, 16 शेष बचें।",["56","64","54","60"],0,"K = 10−6 = 4. LCM(10,15,20) − 4 = 60 − 4 = 56."],
+  [5,66,"Greatest no. dividing 63, 138, 228 leaving same remainder.","बड़ी संख्या जो 63, 138, 228 को भाग देने पर समान शेष छोड़े।",["15","20","35","40"],0,"HCF(75, 90, 165) = 15."],
+  [5,67,"Smallest no. divided by 16, 24, 36 leaving remainder 5.","छोटी संख्या जिसे 16, 24, 36 से भाग देने पर 5 शेष बचे।",["149","139","144","154"],0,"LCM(16,24,36) + 5 = 144 + 5 = 149."],
+  [5,68,"Greatest no. dividing 43, 91, 183 leaving same remainder.","बड़ी संख्या जो 43, 91, 183 से समान शेष छोड़े।",["4","7","9","13"],0,"HCF(48, 92, 140) = 4."],
+  [5,69,"Smallest no. which increased by 5 is divisible by 12, 18, 30.","छोटी संख्या जिसमें 5 जोड़ने पर 12, 18, 30 से विभाज्य हो।",["175","185","180","170"],0,"LCM(12,18,30) − 5 = 180 − 5 = 175."],
+  [5,70,"Smallest no. which decreased by 7 is divisible by 12, 16, 18, 21.","छोटी संख्या जिसमें 7 घटाने पर 12, 16, 18, 21 से विभाज्य हो।",["1008","1015","1022","1001"],1,"LCM(12,16,18,21) + 7 = 1008 + 7 = 1015."],
+  [5,71,"Least multiple of 7 leaving rem 4 when divided by 6, 9, 15, 18.","7 का सबसे छोटा गुणज जिसे 6, 9, 15, 18 से भाग दें तो 4 शेष बचे।",["74","94","184","364"],3,"LCM=90. 90k+4 at k=4 → 364 (divisible by 7)."],
+  [5,72,"Least no. divided by 5,6,7,8 leaves 3, divisible by 9.","छोटी संख्या जिसे 5,6,7,8 से भाग पर 3 शेष, पर 9 से विभाज्य हो।",["1677","1683","2523","3363"],1,"LCM=840. 840k+3 at k=2 → 1683 (divisible by 9)."],
+  [5,73,"Greatest 4-digit no. divided by 10,15,20 leaves rem 7.","4 अंकों की बड़ी संख्या जिसे 10,15,20 से भाग पर 7 शेष बचे।",["9960","9967","9987","9947"],1,"LCM=60. Largest 4-digit multiple=9960. Req = 9967."],
+  [5,74,"Least no. divided by 15, 20, 35 leaving remainder 8.","15, 20, 35 से भाग देने पर 8 शेष देने वाली छोटी संख्या।",["428","412","420","432"],0,"LCM(15,20,35) + 8 = 420 + 8 = 428."],
+  [5,75,"Smallest no. div by 48,60,72,108,140 leaving 38,50,62,98,130.","48,60,72,108,140 से भाग पर क्रमशः 38,50,62,98,130 शेष।",["15110","15120","15130","14990"],0,"K=10. LCM=15120. Req = 15120 − 10 = 15110."],
+
+  // TYPE 6 (76-93)
+  [6,76,"3 bells toll at 9, 12, 15 min. When will they toll together again?","तीन घंटियाँ 9, 12, 15 मिनट पर बजती हैं। फिर एक साथ कब बजेंगी?",["2 hours","3 hours","1.5 hours","4 hours"],1,"LCM(9,12,15) = 180 min = 3 hours."],
+  [6,77,"6 bells toll at 2,4,6,8,10,12 sec. Times together in 30 min?","6 घंटियाँ 2,4,6,8,10,12 सेकंड पर बजती हैं। 30 मिनट में कितनी बार?",["15","16","14","10"],1,"LCM=120s=2 min. In 30 min = (30/2) + 1 = 16 times."],
+  [6,78,"Ropes of 16m & 20m cut into equal pieces. Max length of piece?","16 मी और 20 मी रस्सी के बराबर टुकड़ों की अधिकतम लंबाई?",["2m","4m","5m","8m"],1,"HCF(16, 20) = 4m."],
+  [6,79,"Traffic lights change every 48, 72, 108 sec. Start at 8:00 AM. Next?","ट्रैफिक लाइट 48, 72, 108 सेकंड में बदलती हैं। 8:00 AM के बाद कब?",["8:07:12 AM","8:07:24 AM","8:06:12 AM","8:08:00 AM"],0,"LCM=432s = 7m 12s → 8:07:12 AM."],
+  [6,80,"Min square tiles for floor 15m 17cm × 9m 2cm?","15मी 17सेमी × 9मी 2सेमी फर्श के लिए न्यूनतम वर्गाकार टाइलें?",["814","820","841","780"],0,"HCF(1517,902)=41cm. Tiles=(1517×902)/(41×41)=37×22=814."],
+  [6,81,"3 tankers: 403L, 434L, 465L. Max container to measure exactly?","403L, 434L, 465L को पूरा मापने वाले बड़े बर्तन की क्षमता?",["31L","32L","29L","33L"],0,"HCF(403, 434, 465) = 31L."],
+  [6,82,"A,B,C run circular track in 24, 36, 48 sec. When meet at start?","A,B,C ट्रैक का चक्कर 24, 36, 48s में लगाते हैं। फिर कब मिलेंगे?",["120s","144s","160s","96s"],1,"LCM(24,36,48) = 144 sec."],
+  [6,83,"Max students to distribute 1001 pens & 910 pencils equally?","1001 पेन और 910 पेंसिल बराबर बाँटने को अधिकतम छात्र?",["91","910","1001","1911"],0,"HCF(1001, 910) = 91."],
+  [6,84,"Min marbles to make groups of 12, 18, and 24?","12, 18 और 24 के समूह बनाने के लिए न्यूनतम कंचे?",["48","72","96","144"],1,"LCM(12,18,24) = 72."],
+  [6,85,"Milkman has 75L and 45L. Max container to measure both?","75L और 45L दूध को पूरा मापने वाले बड़े बर्तन की क्षमता?",["10L","15L","20L","25L"],1,"HCF(75, 45) = 15L."],
+  [6,86,"Steps measure 63cm, 70cm, 77cm. Min distance in complete steps?","63, 70, 77 सेमी के कदम। पूरे कदमों में न्यूनतम दूरी?",["6930 cm","6390 cm","6900 cm","7000 cm"],0,"LCM(63,70,77) = 6930 cm."],
+  [6,87,"4 bells ring at 4, 6, 8, 14s. Together at 12:00 PM. Next?","4 घंटियाँ 4,6,8,14s पर। 12:00 PM के बाद अगली बार कब?",["12:02:48 PM","12:03:00 PM","12:01:48 PM","12:02:24 PM"],0,"LCM=168s = 2m 48s → 12:02:48 PM."],
+  [6,88,"120 apple, 180 orange, 240 mango trees in equal rows. Min rows?","120 सेब, 180 संतरे, 240 आम के पेड़। न्यूनतम पंक्तियाँ?",["9","10","12","15"],0,"HCF=60 trees/row. Rows = 540/60 = 9."],
+  [6,89,"84 Maths, 90 Physics, 120 Chemistry books stacked equally. Max/stack?","84, 90, 120 किताबों के समान ढेर। प्रत्येक ढेर में अधिकतम किताबें?",["6","12","18","24"],0,"HCF(84,90,120) = 6."],
+  [6,90,"Two gears have 12 and 18 teeth. Revolutions of smaller to meet?","12 व 18 दांत के गियर। छोटे गियर के कितने चक्करों बाद मिलेंगे?",["2","3","4","6"],1,"LCM(12,18)=36. Revs of smaller = 36/12 = 3."],
+  [6,91,"Room 10m 50cm × 8m 40cm. Max side of square tile?","10मी 50सेमी × 8मी 40सेमी कमरे में वर्गाकार टाइल की अधिकतम भुजा?",["180 cm","210 cm","150 cm","240 cm"],1,"HCF(1050, 840) = 210 cm."],
+  [6,92,"Soldiers in rows of 12, 15, 18 forming solid square. Min soldiers?","12,15,18 की पंक्ति में ठोस वर्ग। न्यूनतम सैनिकों की संख्या?",["180","360","900","1800"],2,"LCM=180=2²×3²×5. Multiply by 5 → 900."],
+  [6,93,"3 pendulums strike at 10, 12, 15s. Times together in 1 hour?","3 पेंडुलम 10, 12, 15s पर बजते हैं। 1 घंटे में कितनी बार?",["60","61","59","30"],1,"LCM=60s=1 min. In 60 min = (60/1) + 1 = 61 times."],
+
+  // TYPE 7 (94-108)
+  [7,94,"Find the LCM of 1.08, 0.36, and 0.9.","1.08, 0.36 और 0.9 का ल.स. ज्ञात कीजिए।",["5.4","10.8","1.08","2.16"],0,"LCM(108,36,90) = 540 → 5.40 (5.4)."],
+  [7,95,"HCF of 2/3, 8/9, 64/81, 10/27 is:","2/3, 8/9, 64/81, 10/27 का म.स. है:",["2/3","2/81","160/3","160/81"],1,"HCF(2,8,64,10) / LCM(3,9,81,27) = 2/81."],
+  [7,96,"LCM of 1/3, 5/6, 2/9, 4/27 is:","1/3, 5/6, 2/9, 4/27 का ल.स. है:",["1/54","10/27","20/3","20/27"],2,"LCM(1,5,2,4) / HCF(3,6,9,27) = 20/3."],
+  [7,97,"Ratio of LCM to HCF of 28 and 42 is:","28 और 42 के ल.स. और म.स. का अनुपात है:",["6:1","2:3","3:2","7:2"],0,"LCM=84, HCF=14. Ratio = 84:14 = 6:1."],
+  [7,98,"Product of LCM & HCF is 24. Diff of numbers is 2. Numbers?","ल.स. × म.स. = 24, संख्याओं का अंतर 2 है। संख्याएँ हैं:",["8, 6","8, 10","2, 4","6, 4"],3,"ab=24, a−b=2 ⇒ 6 and 4."],
+  [7,99,"HCF of 204, 1190, and 1445 is:","204, 1190 और 1445 का म.स. है:",["17","18","19","21"],0,"All are divisible by 17. HCF = 17."],
+  [7,100,"Find LCM of 2⁴×3³×5 and 2²×3²×7.","2⁴×3³×5 और 2²×3²×7 का ल.स. ज्ञात कीजिए:",["2⁴×3³×5×7","2²×3²","2⁴×3²×5","2⁴×3³"],0,"Highest powers of all primes = 2⁴×3³×5×7."],
+  [7,101,"Sum of HCF and LCM of 6, 72, and 120 is:","6, 72 और 120 के म.स. और ल.स. का योग है:",["366","360","372","186"],0,"HCF=6, LCM=360. Sum = 366."],
+  [7,102,"HCF of 4×27×3125, 8×9×25×7, and 16×81×5×11×49?","4×27×3125, 8×9×25×7, 16×81×5×11×49 का म.स.?",["180","360","540","1260"],0,"Lowest common powers = 2²×3²×5 = 180."],
+  [7,103,"Least perfect square divisible by 10, 12, 15, and 18.","10, 12, 15, 18 से विभाज्य सबसे छोटी पूर्ण वर्ग संख्या।",["360","400","900","1600"],2,"LCM=180=2²×3²×5. Multiply by 5 → 900."],
+  [7,104,"LCM is 48, ratio is 2:3. Find sum of numbers.","ल.स. 48, अनुपात 2:3 है। संख्याओं का योग ज्ञात करें।",["28","32","40","64"],2,"6H=48 ⇒ H=8. Sum = 5×8 = 40."],
+  [7,105,"If HCF(x,y)=12 and x+y=72, max possible |x−y|?","HCF(x,y)=12 व x+y=72 हो, तो अधिकतम |x−y|?",["48","36","24","60"],0,"a+b=6. Pair (1,5) gives max diff: 12(5−1) = 48."],
+  [7,106,"Least 4-digit no. divisible by 15, 25, 40, and 75.","15, 25, 40, 75 से विभाज्य 4 अंकों की छोटी संख्या।",["1200","1000","1500","1800"],0,"LCM=600. Smallest 4-digit multiple = 600×2 = 1200."],
+  [7,107,"Smallest no. leaving rem 1 when divided by 2,3,4,5,6?","2,3,4,5,6 से भाग पर 1 शेष देने वाली छोटी संख्या?",["61","59","121","31"],0,"LCM(2,3,4,5,6) + 1 = 60 + 1 = 61."],
+  [7,108,"What is the HCF of any two consecutive even numbers?","किन्हीं दो क्रमागत सम संख्याओं का म.स. क्या होता है?",["1","2","4","0"],1,"Always 2 (e.g., HCF(2,4)=2, HCF(8,10)=2)."]
+];
+
+const LABELS = ["a", "b", "c", "d"];
+const userState = {}; // qNum -> { chosen, isCorrect }
+let allSolOpen = false;
+
+function renderAll() {
+  const qRoot = document.getElementById("questions-root");
+  const kRoot = document.getElementById("key-root");
+  const sRoot = document.getElementById("sol-root");
+
+  let qHTML = "";
+  let kHTML = "";
+  let sHTML = "";
+
+  SECTIONS.forEach(sec => {
+    const items = QUESTIONS.filter(q => q[0] === sec.id);
+    qHTML += `<div class="type-banner" style="background:${sec.grad}"><span>${sec.title}</span><span class="range">${sec.range}</span></div>`;
+    qHTML += `<div class="q-grid">`;
+
+    items.forEach(q => {
+      const [sid, num, en, hi, opts, ansIdx, sol] = q;
+      const qPad = num < 10 ? "0" + num : num;
+      const ansLbl = LABELS[ansIdx];
+
+      qHTML += `
+      <article class="q-card" style="--accent:${sec.color}" id="qcard-${num}">
+        <div class="q-header">
+          <span class="q-num">Q${qPad}</span>
+          <div class="q-text">${en}<span class="q-hi">${hi}</span></div>
+        </div>
+        <div class="opts">
+          ${opts.map((opt, idx) => `
+            <button type="button" class="opt" id="opt-${num}-${idx}" onclick="pickOption(${num}, ${idx}, ${ansIdx})">
+              <span class="opt-lbl">(${LABELS[idx]})</span> <span>${opt}</span>
+            </button>
+          `).join("")}
+        </div>
+        <div class="q-sol-wrap no-print">
+          <button type="button" class="sol-toggle" onclick="toggleSol(${num})">💡 Show / Hide Solution</button>
+          <div class="inline-sol" id="isol-${num}"><b>Ans: (${ansLbl}) ${opts[ansIdx]}</b> — ${sol}</div>
+        </div>
+      </article>`;
+
+      kHTML += `<div class="key-item"><span class="k-q">Q${qPad}</span><span class="k-a">(${ansLbl})</span></div>`;
+      sHTML += `<div class="sol-card"><b class="sn">Q${qPad}.</b> <b class="sa">Ans (${ansLbl}): ${opts[ansIdx]}</b> — ${sol}</div>`;
+    });
+
+    qHTML += `</div>`;
+  });
+
+  qRoot.innerHTML = qHTML;
+  kRoot.innerHTML = kHTML;
+  sRoot.innerHTML = sHTML;
+}
+
+function pickOption(num, chosenIdx, correctIdx) {
+  const prev = userState[num];
+  if (prev) {
+    // Allow changing or keep locked? Let's update cleanly
+    document.querySelectorAll(`#qcard-${num} .opt`).forEach(b => b.classList.remove("correct", "wrong"));
+  }
+  const isCorrect = (chosenIdx === correctIdx);
+  userState[num] = { chosen: chosenIdx, isCorrect };
+
+  const chosenBtn = document.getElementById(`opt-${num}-${chosenIdx}`);
+  const correctBtn = document.getElementById(`opt-${num}-${correctIdx}`);
+  if (isCorrect) {
+    chosenBtn.classList.add("correct");
+  } else {
+    chosenBtn.classList.add("wrong");
+    correctBtn.classList.add("correct");
+  }
+  updateStats();
+}
+
+function updateStats() {
+  const vals = Object.values(userState);
+  document.getElementById("st-att").textContent = vals.length;
+  document.getElementById("st-right").textContent = vals.filter(v => v.isCorrect).length;
+  document.getElementById("st-wrong").textContent = vals.filter(v => !v.isCorrect).length;
+}
+
+function toggleSol(num) {
+  const el = document.getElementById(`isol-${num}`);
+  el.classList.toggle("show");
+}
+
+function toggleAllSolutions() {
+  allSolOpen = !allSolOpen;
+  document.querySelectorAll(".inline-sol").forEach(el => {
+    el.classList.toggle("show", allSolOpen);
+  });
+}
+
+function resetQuiz() {
+  for (const k in userState) delete userState[k];
+  document.querySelectorAll(".opt").forEach(b => b.classList.remove("correct", "wrong"));
+  document.querySelectorAll(".inline-sol").forEach(el => el.classList.remove("show"));
+  allSolOpen = false;
+  updateStats();
+}
+
+renderAll();
+</script>
+</body>
+</html>
