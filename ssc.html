@@ -171,4 +171,38 @@
 }
 </style>
 
+
+<style id="ssc-top-actions-cleanup">
+@media screen{
+  /* Remove the large dark container behind the two top links */
+  body .portal-top-actions{
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    gap:12px!important;padding:0!important;margin:0 0 18px!important;
+    background:transparent!important;background-color:transparent!important;
+    border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;
+  }
+  /* Keep the leaderboard control as the only prominent pill */
+  body .portal-top-actions .leaderboard-toggle{
+    background:linear-gradient(120deg,#0b1630 0%,#173967 58%,#2458a8 100%)!important;
+    border:1px solid #e7b04b!important;color:#fff!important;
+  }
+  /* Make Main Portal readable instead of a white-on-white blank pill */
+  body .portal-top-actions a.back{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    min-height:44px!important;padding:10px 16px!important;margin:0!important;
+    border:1px solid #e7c56d!important;border-radius:999px!important;
+    background:linear-gradient(145deg,#fff0c4,#e8c76f 70%,#c99d47)!important;
+    color:#102b46!important;-webkit-text-fill-color:#102b46!important;
+    font-size:14px!important;font-weight:900!important;line-height:1.25!important;
+    text-decoration:none!important;box-shadow:0 3px 0 #80612f,0 5px 12px rgba(0,0,0,.18)!important;
+    opacity:1!important;visibility:visible!important;
+  }
+}
+@media screen and (max-width:480px){
+  body .portal-top-actions{gap:10px!important;margin-bottom:14px!important}
+  body .portal-top-actions a.back{min-height:42px!important;padding:9px 13px!important;font-size:12px!important}
+  body .portal-top-actions .leaderboard-toggle{padding:9px 13px!important;font-size:12px!important}
+}
+</style>
+
 </body></html>
