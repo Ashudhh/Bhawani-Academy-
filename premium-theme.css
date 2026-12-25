@@ -1124,3 +1124,37 @@ main.wrap{padding-top:12px!important}
  .ba-site-header .home-contact{padding:4px 5px!important}
  .ba-site-header .home-contact strong,.ba-site-header .home-contact span{font-size:7.5px!important}
 }
+
+
+/* ROOT-CAUSE FIX: homepage inline selectors are more specific than shared header rules.
+   Explicitly suppress BOTH pseudo-logo slots on the homepage and size its real img. */
+html body .ba-site-header.premium-masthead.home-masthead .ba-site-brand::before,
+html body .ba-site-header.premium-masthead.home-masthead .ba-site-brand::after{
+ content:none!important;display:none!important;visibility:hidden!important;
+ background:none!important;width:0!important;height:0!important;flex:0 0 0!important;
+}
+html body .ba-site-header.premium-masthead.home-masthead .ba-site-logo.home-academy-logo{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:clamp(58px,9vw,126px)!important;height:clamp(58px,9vw,126px)!important;
+ flex:0 0 clamp(58px,9vw,126px)!important;object-fit:contain!important;
+}
+html body .ba-site-header.premium-masthead.home-masthead .ba-site-copy{
+ border-left:2px solid #d8b65f!important;padding-left:clamp(9px,1.7vw,22px)!important;
+}
+html body .ba-site-header.premium-masthead.home-masthead .ba-site-copy strong{
+ font-size:clamp(18px,3.2vw,43px)!important;line-height:1.04!important;
+}
+html body .ba-site-header.premium-masthead.home-masthead .ba-site-copy small{
+ font-size:clamp(10px,1.25vw,16px)!important;
+}
+@media(max-width:700px){
+ html body .ba-site-header.premium-masthead.home-masthead .ba-site-logo.home-academy-logo{
+  width:54px!important;height:54px!important;flex-basis:54px!important;
+ }
+ html body .ba-site-header.premium-masthead.home-masthead .ba-site-copy strong{
+  font-size:clamp(11px,2.7vw,18px)!important;line-height:1.08!important;
+ }
+ html body .ba-site-header.premium-masthead.home-masthead .ba-site-copy small{
+  font-size:clamp(8px,1.65vw,11px)!important;
+ }
+}
