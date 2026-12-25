@@ -300,6 +300,24 @@ html body .ba-site-header.premium-masthead.home-masthead .home-contact span{
  }
 }
 
+
+/* Contact button text must stay stacked inside its fixed-size pill */
+html body .ba-site-header.premium-masthead.home-masthead .home-contact{
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:1px!important;overflow:hidden!important;text-align:center!important;
+ white-space:normal!important;
+}
+html body .ba-site-header.premium-masthead.home-masthead .home-contact:before{
+ display:none!important;content:none!important;
+}
+html body .ba-site-header.premium-masthead.home-masthead .home-contact strong,
+html body .ba-site-header.premium-masthead.home-masthead .home-contact span{
+ display:block!important;width:100%!important;max-width:100%!important;
+ margin:0!important;padding:0!important;text-align:center!important;
+ white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;
+ line-height:1.05!important;
+}
+
 </style>
 
 </head><body>
