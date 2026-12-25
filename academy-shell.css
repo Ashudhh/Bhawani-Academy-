@@ -533,6 +533,10 @@
   color:#17324d!important;-webkit-text-fill-color:#17324d!important;
   font-weight:900!important;text-shadow:none!important;opacity:1!important;
  }
+ html body .qno,html body .question-number-badge{
+  background:#fff1c2!important;border:1px solid #d7a83c!important;
+  border-radius:6px!important;
+ }
  html body .q-en,html body .q-hi,html body .q-eng,html body .q-hin,
  html body .question-text,html body .question-statement,html body .question-panel .q-body{
   color:#172b45!important;-webkit-text-fill-color:#172b45!important;
@@ -548,6 +552,7 @@
  html body .solution *,html body .solution-explanation *,html body .solution-hindi *,
  html body .solution-step *,html body .answer-feedback *,html body .answer-line *,
  html body .answer-explanation *,html body .worked-solution *{
+  color:#173b32!important;-webkit-text-fill-color:#173b32!important;
   opacity:1!important;text-shadow:none!important;
  }
  html body .option-card,html body .option-item,html body .option,
