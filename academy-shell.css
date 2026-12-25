@@ -112,23 +112,13 @@
   html body .ba-global-footer.premium-footer .footer-credit a{
     color:#dbe7f5!important;font-weight:650!important;text-decoration:none!important;border:0!important;
   }
-  /* Shared dark foreground surfaces; preserve semantic status colours in test controls. */
-  html body .panel,html body .intro,html body .portal,html body .item,
-  html body .card,html body .filter-card,html body .concept-intro,
-  html body .concept-note,html body .formula-card,html body .example,
-  html body .question-card,html body .q-card,html body .qcard{
-    background:linear-gradient(145deg,rgba(37,53,75,.97),rgba(23,39,59,.98))!important;
-    border-color:rgba(153,181,215,.35)!important;color:#f4f7fc!important;
-    box-shadow:0 10px 24px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.06)!important;
-  }
-  html body .panel h1,html body .panel h2,html body .panel h3,
-  html body .intro h1,html body .intro h2,html body .portal h3,
-  html body .item h3,html body .card h3,html body .section-title{color:#f5f8ff!important}
-  html body .panel p,html body .intro p,html body .portal p,html body .item p,
-  html body .card p,html body .muted,html body .placeholder{color:#c4d0df!important}
-  html body input,html body select,html body textarea{
-    color-scheme:light!important;background:#fff!important;color:#182338!important;
-  }
+  /* Preserve page-authored card colours and readable answer controls. */
+  html body input,html body select,html body textarea{color-scheme:light!important;background:#fff!important;color:#182338!important}
+  html body option{background:#fff!important;color:#182338!important}
+  html body .option,html body .answer-option,html body .choice,
+  html body .option-btn,html body .quiz-option,html body .q-option,
+  html body .question-option,html body .answer-choice{color:#182338!important}
+
 }
 @media screen and (max-width:700px){
   html body .ba-site-header.premium-masthead:not(.home-masthead){
