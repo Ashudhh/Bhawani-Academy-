@@ -61,6 +61,35 @@ body{background:#526b80!important;color:#eaf2fb!important;font-family:'Plus Jaka
 .category-wrap>a.category-back:visited,.category-wrap>a.category-back:hover,.category-wrap>a.category-back:active{
  color:#102b46!important;-webkit-text-fill-color:#102b46!important;text-decoration:none!important;opacity:1!important
 }
+</style><style id="mock-test-individual-tile-grid">
+/* One independent tile per mock test, matching the PDF chapter-card layout */
+.category-wrap .portal-section{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ align-items:stretch!important;gap:10px!important
+}
+.category-wrap .portal-section>.portal-section-title,
+.category-wrap .portal-section>.portal-empty,
+.category-wrap .portal-section>.placeholder{grid-column:1/-1!important}
+.category-wrap .portal-section>.portal-resource,
+.category-wrap .portal-section>.item{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:space-between!important;min-width:0!important;width:100%!important;
+ height:100%!important;min-height:0!important;margin:0!important;
+ padding:10px 11px!important;gap:8px!important;
+ border:1px solid rgba(231,185,75,.72)!important;border-left:4px solid #e7b94b!important;
+ border-radius:12px!important;
+ background:radial-gradient(circle at 95% 0,rgba(72,139,190,.18),transparent 35%),linear-gradient(145deg,#143b5a,#082239)!important;
+ box-shadow:0 6px 16px rgba(3,18,32,.23)!important
+}
+.category-wrap .portal-resource-copy{flex:1 1 auto!important;min-width:0!important}
+.category-wrap .portal-resource h3,.category-wrap .item h3{font-size:18px!important;line-height:1.2!important}
+.category-wrap .portal-resource p,.category-wrap .item p{font-size:11px!important;line-height:1.35!important}
+.category-wrap .portal-resource-action,.category-wrap .btn{margin-top:auto!important;width:100%!important}
+@media(max-width:650px){
+ .category-wrap .portal-section{grid-template-columns:1fr!important;gap:9px!important}
+ .category-wrap .portal-section>.portal-resource,
+ .category-wrap .portal-section>.item{padding:9px 10px!important}
+}
 </style></head><body>
 <div class="ba-site-header premium-masthead home-masthead" role="banner"><a class="ba-site-brand" href="index.html" aria-label="Bhawani Academy home"><img class="ba-site-logo" src="academy-logo.png" alt="Bhawani Academy logo"><span class="ba-site-copy"><strong><span>BHAWANI</span><span>ACADEMY DHALIARA</span></strong><small>Managed by Ashish Rajpoot</small></span></a><div class="masthead-actions"><a class="ba-site-telegram" href="https://t.me/ASHlSHH" target="_blank" rel="noopener noreferrer">Telegram</a><a class="home-contact" href="tel:9816116846"><strong>Bhawani Sir</strong><span>9816116846</span></a></div></div>
 <header class="hero"><div class="e">✍️</div><h1>ALL COMPETITIVE EXAMS MOCK TESTS & PRACTICE</h1><p>Exam-focused preparation · BHAWANI ACADEMY DHALIARA</p></header>
