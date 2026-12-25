@@ -303,3 +303,30 @@
   html body{padding-top:0!important}
   html body .ba-site-header.premium-masthead{display:none!important}
 }
+
+
+/* FINAL OVERRIDE: beat the earlier non-home masthead selector specificity. */
+@media screen{
+  html body .ba-site-header.premium-masthead:not(.home-masthead){
+    position:fixed!important;top:0!important;right:0!important;left:0!important;bottom:auto!important;
+    inset:0 0 auto 0!important;z-index:2147483000!important;
+    width:100%!important;max-width:none!important;height:100px!important;min-height:100px!important;
+    margin:0!important;padding:12px clamp(12px,3vw,28px)!important;
+    border-radius:0 0 18px 18px!important;
+    background:linear-gradient(115deg,#1b2636,#33465d 48%,#182638)!important;
+    border:1px solid rgba(225,194,132,.55)!important;border-bottom:3px solid #d7b46d!important;
+    box-shadow:0 10px 28px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.16)!important;
+  }
+  html body .ba-site-header.premium-masthead:not(.home-masthead) .ba-site-logo{
+    width:62px!important;height:62px!important;flex-basis:62px!important;
+  }
+}
+@media screen and (max-width:520px){
+  html body .ba-site-header.premium-masthead:not(.home-masthead){
+    height:105px!important;min-height:105px!important;padding:9px!important;
+    border-radius:0 0 14px 14px!important;
+  }
+  html body .ba-site-header.premium-masthead:not(.home-masthead) .ba-site-logo{
+    width:51px!important;height:51px!important;flex-basis:51px!important;
+  }
+}
