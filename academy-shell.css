@@ -524,3 +524,61 @@
  html body .btn-primary,html body .btn-success,html body .btn-danger,
  html body .btn-review,html body .btn-pdf,html body .btn-ghost{color:#fff!important}
 }
+
+
+/* FINAL READABILITY GUARD — question numbers, options and worked solutions */
+@media screen{
+ html body .q-number,html body .qno,html body .q-num,html body .question-number,
+ html body .question-no,html body .question-number-badge{
+  color:#17324d!important;-webkit-text-fill-color:#17324d!important;
+  font-weight:900!important;text-shadow:none!important;opacity:1!important;
+ }
+ html body .q-en,html body .q-hi,html body .q-eng,html body .q-hin,
+ html body .question-text,html body .question-statement,html body .question-panel .q-body{
+  color:#172b45!important;-webkit-text-fill-color:#172b45!important;
+ }
+ html body .solution-box,html body .solution-panel,html body .solution-item,
+ html body .solution,html body .solution-explanation,html body .solution-hindi,
+ html body .solution-step,html body .answer-feedback,html body .answer-line,
+ html body .answer-explanation,html body .worked-solution{
+  color:#173b32!important;-webkit-text-fill-color:#173b32!important;
+  opacity:1!important;text-shadow:none!important;
+ }
+ html body .solution-box *,html body .solution-panel *,html body .solution-item *,
+ html body .solution *,html body .solution-explanation *,html body .solution-hindi *,
+ html body .solution-step *,html body .answer-feedback *,html body .answer-line *,
+ html body .answer-explanation *,html body .worked-solution *{
+  opacity:1!important;text-shadow:none!important;
+ }
+ html body .option-card,html body .option-item,html body .option,
+ html body .answer-option,html body .choice,html body .option-btn,
+ html body .quiz-option,html body .q-option,html body .question-option,
+ html body .answer-choice{
+  color:#182338!important;-webkit-text-fill-color:#182338!important;
+  opacity:1!important;text-shadow:none!important;
+ }
+ html body .option-card *,html body .option-item *,html body .answer-option *,
+ html body .choice *,html body .option-btn *,html body .quiz-option *,
+ html body .q-option *,html body .question-option *,html body .answer-choice *{
+  opacity:1!important;text-shadow:none!important;
+ }
+ html body .question-panel,html body .question-card,html body .q-card,
+ html body .question-box,html body .question,html body .qcard{
+  min-width:0!important;overflow-wrap:anywhere!important;
+ }
+ html body .solution-panel,html body .solution-box,html body .solution,
+ html body .solution-item,html body .answer-feedback,html body .answer-explanation{
+  overflow-wrap:anywhere!important;word-break:normal!important;
+ }
+ html body .q-en,html body .q-hi,html body .q-eng,html body .q-hin,
+ html body .solution-step,html body .solution-explanation{
+  line-height:1.55!important;overflow-wrap:anywhere!important;
+ }
+}
+@media print{
+ html body .q-number,html body .qno,html body .q-num,html body .question-number,
+ html body .solution-box,html body .solution-panel,html body .solution,
+ html body .solution-item,html body .solution-explanation,html body .answer-line{
+  opacity:1!important;text-shadow:none!important;visibility:visible!important;
+ }
+}
