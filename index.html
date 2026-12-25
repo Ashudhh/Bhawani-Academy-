@@ -429,6 +429,30 @@ html body .home-footer .footer-credit{font-size:8px!important;line-height:1.1!im
 }
 </style>
 
+
+<style id="homepage-cards-four-by-two">
+/* User means 4 columns x 2 rows of portal tiles; expand the tile grid to fill the page */
+html body main.wrap{width:min(1480px,100%)!important;max-width:1480px!important}
+html body .grid{
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ grid-template-rows:repeat(2,minmax(0,1fr))!important;
+ gap:12px!important;
+ width:100%!important;
+}
+html body .portal{
+ min-width:0!important;min-height:clamp(170px,22vh,230px)!important;
+ padding:14px!important;
+}
+html body .portal .symbol{font-size:2rem!important}
+html body .portal h3{font-size:14px!important;line-height:1.2!important}
+html body .portal p{font-size:10px!important;line-height:1.35!important}
+@media(max-width:760px){
+ html body .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto!important}
+ html body .portal{min-height:175px!important}
+}
+</style>
+
 </head><body>
 <div class="ba-site-header premium-masthead home-masthead" role="banner">
 <a class="ba-site-brand" href="index.html" aria-label="Bhawani Competition Academy Dhaliara home">
