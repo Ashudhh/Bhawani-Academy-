@@ -323,12 +323,14 @@ html body .ba-site-header.premium-masthead.home-masthead .home-contact span{
 
 <style id="soft-grid-background">
 /* Softer background grid: keep the pattern subtle behind the portal cards */
-html,body{background-color:#102438!important}
+html,body{background-color:#18364d!important}
 html body{
+ /* Reduce the opacity of the broad background wash itself, not the grid lines */
  background-image:
   linear-gradient(rgba(150,181,211,.035) 1px,transparent 1px),
   linear-gradient(90deg,rgba(150,181,211,.035) 1px,transparent 1px),
-  radial-gradient(ellipse at 50% 0%,#1b3a52 0%,#112a40 48%,#0d2033 100%)!important;
+  radial-gradient(ellipse at 50% 0%,rgba(55,91,119,.42) 0%,rgba(35,69,95,.36) 48%,rgba(20,47,69,.30) 100%)!important;
+ background-color:#18364d!important;
  background-size:44px 44px,44px 44px,auto!important;
  background-attachment:scroll!important;
 }
