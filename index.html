@@ -491,6 +491,16 @@ html body .portal::before{
 html body .portal > *{position:relative!important;z-index:1!important}
 </style>
 
+
+<style id="homepage-portal-height-minus-10">
+/* Reduce the current portal-card height by approximately 10%, without changing colors or layout */
+html body .portal{min-height:clamp(234px,27.9vh,288px)!important}
+@media(max-width:760px){
+ html body .grid{grid-template-rows:repeat(2,minmax(234px,1fr))!important}
+ html body .portal{min-height:clamp(234px,27.9vh,288px)!important}
+}
+</style>
+
 </head><body>
 <div class="ba-site-header premium-masthead home-masthead" role="banner">
 <a class="ba-site-brand" href="index.html" aria-label="Bhawani Competition Academy Dhaliara home">
