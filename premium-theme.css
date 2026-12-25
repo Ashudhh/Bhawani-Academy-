@@ -1158,3 +1158,20 @@ html body .ba-site-header.premium-masthead.home-masthead .ba-site-copy small{
   font-size:clamp(8px,1.65vw,11px)!important;
  }
 }
+
+
+/* HARD OVERRIDE: remove every legacy CSS-generated logo on every masthead.
+   The only logo must be the single <img class="ba-site-logo"> in the HTML. */
+html body .ba-site-header .ba-site-brand::before,
+html body .ba-site-header .ba-site-brand::after,
+html body .ba-site-header.premium-masthead .ba-site-brand::before,
+html body .ba-site-header.premium-masthead .ba-site-brand::after,
+html body .ba-site-header.home-masthead .ba-site-brand::before,
+html body .ba-site-header.home-masthead .ba-site-brand::after{
+ content:none!important;display:none!important;visibility:hidden!important;
+ background-image:none!important;width:0!important;height:0!important;
+ flex:0 0 0!important;padding:0!important;margin:0!important;
+}
+html body .ba-site-header .ba-site-logo{
+ display:block!important;visibility:visible!important;opacity:1!important;
+}
