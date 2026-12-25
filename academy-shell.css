@@ -166,3 +166,23 @@
   html body .ba-site-header.premium-masthead:not(.home-masthead){display:none!important}
   html body .ba-global-footer.premium-footer{display:none!important}
 }
+
+/* ===== STICKY MASTHEAD ON EVERY PAGE — HOMEPAGE BEHAVIOUR ===== */
+@media screen{
+  html body .ba-site-header.premium-masthead{
+    position:sticky!important;
+    top:0!important;
+    z-index:9999!important;
+    margin-top:0!important;
+    isolation:isolate!important;
+    width:calc(100% - 24px)!important;
+    max-width:1480px!important;
+    scroll-margin-top:0!important;
+  }
+  html body .ba-site-header.premium-masthead:not(.home-masthead){
+    margin-left:auto!important;margin-right:auto!important;
+  }
+  html body .ba-site-header.premium-masthead.home-masthead{
+    margin-left:auto!important;margin-right:auto!important;
+  }
+}
