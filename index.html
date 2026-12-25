@@ -453,6 +453,21 @@ html body .portal p{font-size:10px!important;line-height:1.35!important}
 }
 </style>
 
+
+<style id="homepage-taller-portal-cards">
+/* Increase the four existing portal cards vertically to use the available page space */
+html body .grid{align-items:stretch!important}
+html body .portal{height:100%!important;min-height:clamp(260px,31vh,320px)!important;padding:16px!important}
+html body .portal .symbol{font-size:2.2rem!important;margin-bottom:4px!important}
+html body .portal h3{font-size:15px!important;margin:6px 0!important}
+html body .portal p{font-size:11px!important;line-height:1.4!important;flex:1 1 auto!important}
+html body .portal .open{margin-top:auto!important;padding:10px 8px!important}
+@media(max-width:760px){
+ html body .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(260px,1fr))!important;gap:12px!important}
+ html body .portal{min-height:clamp(260px,31vh,320px)!important}
+}
+</style>
+
 </head><body>
 <div class="ba-site-header premium-masthead home-masthead" role="banner">
 <a class="ba-site-brand" href="index.html" aria-label="Bhawani Competition Academy Dhaliara home">
