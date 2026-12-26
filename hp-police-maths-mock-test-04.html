@@ -1070,7 +1070,7 @@ function updateTimer() {
 function renderQuestion() {
   const item = questions[currentIdx];
   document.getElementById('qCountText').textContent = `Question ${currentIdx + 1} of ${questions.length}`;
-  document.getElementById('qEngText').textContent = `Q${item.q}. ${item.eng}`;
+  document.getElementById('qEngText').innerHTML = `Q${item.q}. ${item.eng}`;
   document.getElementById('qHinText').textContent = item.hin;
 
   const optBox = document.getElementById('optionsBox');
