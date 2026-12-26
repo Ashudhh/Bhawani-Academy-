@@ -468,6 +468,22 @@ body{background:#edf7f1!important}
   html body .topbar { position: static !important; display: block !important; }
 }
 </style>
+
+<style id="result-review-readable-text">
+/* Keep English questions readable in the submitted response sheet and review list. */
+#reviewList .all-q-item > div:first-child,
+#allQuestionsList .all-q-item > div:first-child {
+  color: #142850 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  -webkit-text-fill-color: #142850 !important;
+}
+</style>
+
+<style id="score-telegram-button-style">
+.score-telegram-link{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;margin-top:12px!important;padding:13px 16px!important;border-radius:12px!important;background:linear-gradient(135deg,#1d4ed8,#1e40af)!important;color:#fff!important;text-decoration:none!important;font-weight:800!important;text-align:center!important;box-shadow:0 4px 0 #172f70!important}
+.score-telegram-link:active{transform:translateY(2px)!important;box-shadow:0 2px 0 #172f70!important}
+</style>
 </head>
 <body>
 <div class="ba-site-header premium-masthead" role="banner"><a class="ba-site-brand" href="index.html" aria-label="Bhawani Competition Academy Dhaliara home"><img class="ba-site-logo" src="academy-logo.png" alt="Bhawani Academy logo"><span class="ba-site-copy"><strong><span>BHAWANI</span><span>ACADEMY DHALIARA</span></strong><small>Managed by Ashish Rajpoot</small></span></a><div class="masthead-actions"><a class="ba-site-telegram" href="https://t.me/ASHlSHH" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 3.3 18.5 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5l-4.9-1.6c-1.1-.3-1.1-1.1.2-1.6L20.5 2.5c.9-.3 1.6.2 1.2.8Z"/></svg><span>Telegram</span></a><a class="home-contact" href="tel:9816116846"><strong>Bhawani Sir</strong><span>9816116846</span></a></div></div>
@@ -608,7 +624,8 @@ body{background:#edf7f1!important}
   </div>
 
   <div class="card performance-card" id="performanceCard"><h3>📊 Your Performance Review</h3><div id="performanceFeedback"></div></div>
-  <div class="card doubt-card"><h3>Need Help With Any Question?</h3><p>किसी भी प्रश्न या समाधान में संदेह हो तो बेझिझक संपर्क करें।</p><a href="https://t.me/ASHlSHH" target="_blank" rel="noopener noreferrer">✈ Contact on Telegram · @ASHlSHH</a></div>
+  <div class="card doubt-card"><h3>Need Help With Any Question?</h3><p>किसी भी प्रश्न या समाधान में संदेह हो तो बेझिझक संपर्क करें।</p><a href="https://t.me/ASHlSHH" target="_blank" rel="noopener noreferrer">✈ Contact on Telegram · @ASHlSHH</a>
+    <a class="score-telegram-link" href="https://t.me/ASHlSHH" target="_blank" rel="noopener noreferrer">📩 Send Score on Telegram · @ASHlSHH</a></div>
   <div class="card">
     <h3 style="font-size:15px; margin-bottom:12px; color:#142850;">Complete Response Sheet & Answer Key</h3>
     <div id="reviewList"></div>
