@@ -1244,7 +1244,7 @@ function submitTest() {
   const timeTakenSeconds = Math.max(0, Math.round((30 * 60) - timeLeft));
   const responseSummary = questions.map((item, idx) => ({ question: item.q || idx + 1, selectedOption: userAnswers[idx], correctOption: item.ans }));
   sendResultToGoogleSheets({
-    testTitle: "HP Police – Mathematics Mock Test 03: Rational Numbers, Fractions, Decimals & Profit-Loss",
+    testTitle: "HP Police – Mathematics Mock Test 04: Profit & Loss",
     name: stuName, phone: stuPhone, score: totalScore, maximumMarks: 30, negativeMarks: Number((wrong * 0.25).toFixed(2)),
     correct, wrong, skipped: skip, accuracy,
     timeTaken: `${Math.floor(timeTakenSeconds / 60)}m ${timeTakenSeconds % 60}s`,
