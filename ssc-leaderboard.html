@@ -163,6 +163,16 @@
  .selector-wrap .week-note{font-size:8px!important;line-height:1.2!important;margin-top:6px!important}
 }
 </style>
+
+<style id="selector-header-gap-fix">
+@media(max-width:700px){
+ .selector-wrap{
+  top:184px!important;
+  margin-top:-78px!important;
+  margin-bottom:12px!important;
+ }
+}
+</style>
 </head><body class="leaderboard-page">
 <div class="ba-site-header premium-masthead home-masthead" role="banner"><a class="ba-site-brand" href="index.html" aria-label="Bhawani Competition Academy Dhaliara home"><img class="ba-site-logo home-academy-logo" src="academy-logo.png" alt="Bhawani Academy logo"><span class="ba-site-copy"><strong><span>BHAWANI</span><span>ACADEMY DHALIARA</span></strong><small>Managed by Ashish Rajpoot</small></span></a><div class="masthead-actions"><a class="ba-site-telegram" href="https://t.me/ASHlSHH" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 3.3 18.5 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5l-4.9-1.6c-1.1-.3-1.1-1.1.2-1.6L20.5 2.5c.9-.3 1.6.2 1.2.8Z"/></svg><span>Telegram</span></a><a class="home-contact" href="tel:9816116846"><strong>Bhawani Sir</strong><span>9816116846</span></a></div></div><main class="container"><header class="header"><span class="badge">MONDAY TEST PERFORMANCE REGISTER</span><h1>BHAWANI ACADEMY DHALIARA</h1><p>SSC Batch – December 2026 | Weekly &amp; Monthly Merit List</p></header><section class="selector-wrap"><div class="selector-title">📅 SELECT TEST WEEK</div><div class="selector-hint">👇 TAP ANY WEEK TO VIEW ITS RANKING</div><div class="week-selector"><button class="week-btn active" data-week="1">WEEK 1 · 7 DEC</button><button class="week-btn" data-week="2">WEEK 2 · 14 DEC</button><button class="week-btn" data-week="3">WEEK 3 · 21 DEC</button><button class="week-btn" data-week="4">WEEK 4 · 28 DEC</button></div><div class="mode-row"><span>📊 CHOOSE RANKING TYPE</span><button class="mode-btn active" data-mode="weekly">WEEKLY</button><button class="mode-btn" data-mode="monthly">MONTHLY · CUMULATIVE</button></div><div class="week-note" id="weekNote">Weekly score for 7 December 2026</div></section><div class="stats" id="stats"></div><section class="podium-wrap"><div class="podium-title" id="podiumTitle">🏆 TOP 3 WEEK 1 CHAMPIONS 🏆</div><section class="podium" id="podium"></section></section><div class="section">COMPLETE RANKING TABLE</div><div class="controls"><input class="search" id="search" placeholder="Search name, roll no. or rank..."><button class="btn active" data-filter="all">All</button><button class="btn" data-filter="top10">Top 10 ★</button><button class="btn" data-filter="up">Improved ▲</button><button class="btn" data-filter="down">Down ▼</button><button class="btn" data-filter="new">New</button><button class="btn print" onclick="window.print()">Print / Save PDF</button></div><div class="table-wrap"><table><thead><tr><th>Rank</th><th>Roll No.</th><th>Student Name</th><th>7 Dec</th><th>14 Dec</th><th>21 Dec</th><th>28 Dec</th><th id="totalHead">Weekly</th><th>Tests</th><th>Avg</th><th>Performance Tag</th></tr></thead><tbody id="rows"></tbody></table></div><section class="mobile-rankings" id="mobileRankings" aria-label="SSC student rankings"></section></main>
 <script>
