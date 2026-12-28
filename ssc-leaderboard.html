@@ -177,11 +177,16 @@
 
 <style id="masthead-selector-seam-fix">
 @media screen and (max-width:700px){
- html body.leaderboard-page{padding-top:184px!important}
- html body.leaderboard-page .container>.selector-wrap{
+ html body.leaderboard-page{padding-top:0!important}
+ html body.leaderboard-page> .ba-site-header{margin:0!important}
+ html body.leaderboard-page>main.container{
+  margin-top:0!important;
+  padding-top:0!important;
+ }
+ html body.leaderboard-page>main.container>.selector-wrap{
   position:sticky!important;
   top:184px!important;
-  margin-top:-250px!important;
+  margin-top:0!important;
   margin-bottom:12px!important;
  }
 }
