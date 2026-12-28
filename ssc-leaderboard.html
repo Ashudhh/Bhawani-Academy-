@@ -133,6 +133,36 @@
 @media(prefers-reduced-motion:reduce){.selector-wrap .week-btn,.selector-wrap .mode-btn{transition:none!important}}
 @media print{.selector-wrap{position:static!important;box-shadow:none!important}}
 </style>
+
+<style id="sticky-selector-compact-fullwidth">
+@media(max-width:700px){
+ .selector-wrap{
+  top:150px!important;
+  width:100vw!important;max-width:none!important;
+  margin:6px 0 12px calc(50% - 50vw)!important;
+  padding:8px 10px 7px!important;
+  border-radius:0 0 13px 13px!important;
+  box-sizing:border-box!important;
+  box-shadow:0 8px 20px rgba(2,14,31,.3),inset 0 1px rgba(255,255,255,.12)!important;
+ }
+ .selector-wrap .selector-title{font-size:11px!important;line-height:1.2!important;margin:0 0 1px!important}
+ .selector-wrap .selector-hint{font-size:8px!important;line-height:1.2!important;margin:0 0 6px!important}
+ .selector-wrap .week-selector{gap:6px!important}
+ .selector-wrap .week-btn{
+  min-height:36px!important;padding:6px 4px!important;
+  border-bottom-width:3px!important;border-radius:8px!important;
+  font-size:9px!important;line-height:1.15!important;
+  box-shadow:0 3px 0 rgba(2,13,30,.38),0 4px 8px rgba(0,0,0,.16)!important;
+ }
+ .selector-wrap .week-btn:before,.selector-wrap .mode-btn:before{font-size:9px!important;margin-right:2px!important}
+ .selector-wrap .week-btn.active,.selector-wrap .mode-btn.active{border-bottom-width:3px!important;box-shadow:0 0 0 1px rgba(255,199,52,.18),0 3px 0 #07172b,0 0 10px rgba(255,190,32,.25)!important}
+ .selector-wrap .week-btn.active:after,.selector-wrap .mode-btn.active:after{font-size:7px!important;margin-top:1px!important}
+ .selector-wrap .mode-row{gap:6px!important;margin-top:8px!important}
+ .selector-wrap .mode-row>span{font-size:8px!important;line-height:1.1!important}
+ .selector-wrap .mode-btn{min-height:35px!important;padding:6px 4px!important;border-radius:8px!important;font-size:8.5px!important;line-height:1.15!important}
+ .selector-wrap .week-note{font-size:8px!important;line-height:1.2!important;margin-top:6px!important}
+}
+</style>
 </head><body class="leaderboard-page">
 <div class="ba-site-header premium-masthead home-masthead" role="banner"><a class="ba-site-brand" href="index.html" aria-label="Bhawani Competition Academy Dhaliara home"><img class="ba-site-logo home-academy-logo" src="academy-logo.png" alt="Bhawani Academy logo"><span class="ba-site-copy"><strong><span>BHAWANI</span><span>ACADEMY DHALIARA</span></strong><small>Managed by Ashish Rajpoot</small></span></a><div class="masthead-actions"><a class="ba-site-telegram" href="https://t.me/ASHlSHH" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 3.3 18.5 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5l-4.9-1.6c-1.1-.3-1.1-1.1.2-1.6L20.5 2.5c.9-.3 1.6.2 1.2.8Z"/></svg><span>Telegram</span></a><a class="home-contact" href="tel:9816116846"><strong>Bhawani Sir</strong><span>9816116846</span></a></div></div><main class="container"><header class="header"><span class="badge">MONDAY TEST PERFORMANCE REGISTER</span><h1>BHAWANI ACADEMY DHALIARA</h1><p>SSC Batch – December 2026 | Weekly &amp; Monthly Merit List</p></header><section class="selector-wrap"><div class="selector-title">📅 SELECT TEST WEEK</div><div class="selector-hint">👇 TAP ANY WEEK TO VIEW ITS RANKING</div><div class="week-selector"><button class="week-btn active" data-week="1">WEEK 1 · 7 DEC</button><button class="week-btn" data-week="2">WEEK 2 · 14 DEC</button><button class="week-btn" data-week="3">WEEK 3 · 21 DEC</button><button class="week-btn" data-week="4">WEEK 4 · 28 DEC</button></div><div class="mode-row"><span>📊 CHOOSE RANKING TYPE</span><button class="mode-btn active" data-mode="weekly">WEEKLY</button><button class="mode-btn" data-mode="monthly">MONTHLY · CUMULATIVE</button></div><div class="week-note" id="weekNote">Weekly score for 7 December 2026</div></section><div class="stats" id="stats"></div><section class="podium-wrap"><div class="podium-title" id="podiumTitle">🏆 TOP 3 WEEK 1 CHAMPIONS 🏆</div><section class="podium" id="podium"></section></section><div class="section">COMPLETE RANKING TABLE</div><div class="controls"><input class="search" id="search" placeholder="Search name, roll no. or rank..."><button class="btn active" data-filter="all">All</button><button class="btn" data-filter="top10">Top 10 ★</button><button class="btn" data-filter="up">Improved ▲</button><button class="btn" data-filter="down">Down ▼</button><button class="btn" data-filter="new">New</button><button class="btn print" onclick="window.print()">Print / Save PDF</button></div><div class="table-wrap"><table><thead><tr><th>Rank</th><th>Roll No.</th><th>Student Name</th><th>7 Dec</th><th>14 Dec</th><th>21 Dec</th><th>28 Dec</th><th id="totalHead">Weekly</th><th>Tests</th><th>Avg</th><th>Performance Tag</th></tr></thead><tbody id="rows"></tbody></table></div><section class="mobile-rankings" id="mobileRankings" aria-label="SSC student rankings"></section></main>
 <script>
