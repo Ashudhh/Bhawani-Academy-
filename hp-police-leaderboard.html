@@ -8,6 +8,25 @@
 @media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}.stat:last-child{grid-column:span 2}.toolbar{align-items:center}.podium{gap:4px}.pod-name{font-size:9px}.pod-meta{font-size:7px}.week-btn{padding:6px 8px}}
 @page{size:A4 landscape;margin:6mm}
 @media print{body{padding:0;background:#fff}.page{max-width:100%;border:1px solid #0b2545;border-radius:0;box-shadow:none}.header{padding:6px 10px}.pills{margin-top:4px}.toolbar{padding:4px 8px}.print{display:none!important}.selector-wrap{padding:5px 8px}.week-selector,.mode-row{display:none!important}.week-note{font-weight:800}.stats{padding:5px 8px;gap:5px}.stat{padding:4px}.stat strong{font-size:14px}.podium-wrap{padding:4px 8px}.pod-card{min-height:55px!important;padding:4px}.table-wrap{overflow:visible;padding:4px 6px}table{min-width:0;width:100%;font-size:7.5px}th{font-size:7px;padding:3px 2px}td{padding:2px}.footer{padding:4px 8px;font-size:8px}}
+
+/* Mobile table: fit the complete ranking on screen without horizontal scrolling */
+@media screen and (max-width:700px){
+ .table-wrap{width:100%;max-width:100%;padding:5px 5px 9px;overflow-x:hidden}
+ .table-wrap table{width:100%;min-width:0!important;max-width:100%;table-layout:fixed;border-collapse:collapse;font-size:8px}
+ .table-wrap th,.table-wrap td{padding:5px 2px;font-size:8px;overflow-wrap:anywhere;word-break:normal}
+ .table-wrap th:nth-child(1),.table-wrap td:nth-child(1){width:12%}
+ .table-wrap th:nth-child(2),.table-wrap td:nth-child(2){width:12%}
+ .table-wrap th:nth-child(3),.table-wrap td:nth-child(3){width:34%}
+ .table-wrap th:nth-child(8),.table-wrap td:nth-child(8){width:16%}
+ .table-wrap th:nth-child(9),.table-wrap td:nth-child(9){width:12%}
+ .table-wrap th:nth-child(10),.table-wrap td:nth-child(10){width:14%}
+ .table-wrap th:nth-child(4),.table-wrap td:nth-child(4),
+ .table-wrap th:nth-child(5),.table-wrap td:nth-child(5),
+ .table-wrap th:nth-child(6),.table-wrap td:nth-child(6),
+ .table-wrap th:nth-child(7),.table-wrap td:nth-child(7){display:none}
+ td.name{white-space:normal!important;text-align:left;padding-left:4px!important}
+ .rank{min-width:0;padding:2px 3px;font-size:7px}
+}
 </style></head><body><div class="page">
 <header class="header"><h1>BHAWANI ACADEMY DHALIARA</h1><div class="sub">POLICE BATCH – DECEMBER 2026 MONTHLY MERIT LIST (CUMULATIVE)</div><div class="pills"><span class="pill">📅 Tests: 7, 14, 21 &amp; 28 Dec 2026</span><span class="pill">🏆 Ranked by Cumulative Total</span><span class="pill">⭐ Top 10 Stars</span><span class="pill">☎ Bhawani Sir: 9816116486</span></div></header>
 <div class="toolbar"><span>Police Batch December 2026 · Weekly Cumulative Ranking · Verified Records</span><button class="print" onclick="window.print()">🖨 Print / Save PDF</button></div>
