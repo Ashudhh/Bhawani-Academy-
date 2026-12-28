@@ -27,12 +27,15 @@
  td.name{white-space:normal!important;text-align:left;padding-left:4px!important}
  .rank{min-width:0;padding:2px 3px;font-size:7px}
 }
+
+.tag{display:inline-block;padding:2px 5px;border-radius:999px;font-size:8px;font-weight:800;line-height:1.2;white-space:normal}.t-gold{background:#fef08a;color:#713f12;border:1px solid #eab308}.t-blue{background:#dbeafe;color:#1e3a8a;border:1px solid #60a5fa}.t-green{background:#dcfce7;color:#14532d;border:1px solid #4ade80}.t-purple{background:#f3e8ff;color:#581c87;border:1px solid #c084fc}.t-orange{background:#ffedd5;color:#9a3412;border:1px solid #fb923c}.t-pink{background:#fce7f3;color:#831843;border:1px solid #f472b6}.t-teal{background:#ccfbf1;color:#134e4a;border:1px solid #2dd4bf}.t-red{background:#fee2e2;color:#7f1d1d;border:1px solid #f87171}.t-gray{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1}
+@media screen and (max-width:700px){.table-wrap{width:100%;max-width:100%;padding:4px 3px 8px;overflow-x:hidden}.table-wrap table{width:100%;min-width:0!important;max-width:100%;table-layout:fixed;border-collapse:collapse;font-size:6.5px}.table-wrap th,.table-wrap td{padding:4px 1px;font-size:6.5px;line-height:1.2;overflow-wrap:anywhere;word-break:normal}.table-wrap th:nth-child(1),.table-wrap td:nth-child(1){width:7%}.table-wrap th:nth-child(2),.table-wrap td:nth-child(2){width:7%}.table-wrap th:nth-child(3),.table-wrap td:nth-child(3){width:18%}.table-wrap th:nth-child(4),.table-wrap td:nth-child(4),.table-wrap th:nth-child(5),.table-wrap td:nth-child(5),.table-wrap th:nth-child(6),.table-wrap td:nth-child(6),.table-wrap th:nth-child(7),.table-wrap td:nth-child(7){width:6.5%}.table-wrap th:nth-child(8),.table-wrap td:nth-child(8){width:9%}.table-wrap th:nth-child(9),.table-wrap td:nth-child(9){width:6%}.table-wrap th:nth-child(10),.table-wrap td:nth-child(10){width:6%}.table-wrap th:nth-child(11),.table-wrap td:nth-child(11){width:16%}td.name{white-space:normal!important;text-align:left;padding-left:2px!important}.rank{min-width:0;padding:1px 2px;font-size:6px}.tag{font-size:5.8px;padding:2px 2px;border-radius:4px;box-shadow:none}}
 </style></head><body><div class="page">
 <header class="header"><h1>BHAWANI ACADEMY DHALIARA</h1><div class="sub">POLICE BATCH – DECEMBER 2026 MONTHLY MERIT LIST (CUMULATIVE)</div><div class="pills"><span class="pill">📅 Tests: 7, 14, 21 &amp; 28 Dec 2026</span><span class="pill">🏆 Ranked by Cumulative Total</span><span class="pill">⭐ Top 10 Stars</span><span class="pill">☎ Bhawani Sir: 9816116486</span></div></header>
 <div class="toolbar"><span>Police Batch December 2026 · Weekly Cumulative Ranking · Verified Records</span><button class="print" onclick="window.print()">🖨 Print / Save PDF</button></div>
 <section class="selector-wrap"><div class="selector-title">SELECT TEST WEEK</div><div class="week-selector"><button class="week-btn active" data-week="1">WEEK 1 · 7 DEC</button><button class="week-btn" data-week="2">WEEK 2 · 14 DEC</button><button class="week-btn" data-week="3">WEEK 3 · 21 DEC</button><button class="week-btn" data-week="4">WEEK 4 · 28 DEC</button></div><div class="mode-row"><span>RANKING VIEW</span><button class="mode-btn active" data-mode="weekly">WEEKLY</button><button class="mode-btn" data-mode="monthly">MONTHLY · CUMULATIVE</button></div><div class="week-note" id="weekNote">Week 1 · Weekly and cumulative totals are the same</div></section>
 <div class="stats" id="stats"></div><section class="podium-wrap"><div class="podium-title" id="podiumTitle">🏆 TOP 3 WEEK 1 CHAMPIONS 🏆</div><div class="podium" id="podium"></div></section>
-<div class="table-wrap"><table><thead><tr><th>RANK</th><th>ROLL NO.</th><th style="text-align:left">STUDENT NAME</th><th>7 DEC</th><th>14 DEC</th><th>21 DEC</th><th>28 DEC</th><th id="totalHead">WEEKLY</th><th>TESTS</th><th>AVG</th></tr></thead><tbody id="rankingBody"></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>RANK</th><th>ROLL NO.</th><th style="text-align:left">STUDENT NAME</th><th>7 DEC</th><th>14 DEC</th><th>21 DEC</th><th>28 DEC</th><th id="totalHead">WEEKLY</th><th>TESTS</th><th>AVG</th><th>PERFORMANCE TAG</th></tr></thead><tbody id="rankingBody"></tbody></table></div>
 <footer class="footer"><span><strong>Note:</strong> Ranks are based on cumulative total marks. Missed tests count as zero in total and are excluded from tests attempted.</span><span>Bhawani Academy Dhaliara · <strong>Telegram: @ASHlSHH</strong></span></footer></div>
 <script>
 const students = [
@@ -44,25 +47,44 @@ const students = [
 let selectedWeek=1, rankingMode="weekly";
 const fmt=v=>v===null||v===undefined?"—":Number.isInteger(v)?String(v):String(Number(v.toFixed(2)));
 const ordinal=n=>n+(n%100>=11&&n%100<=13?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th"));
+function getTag(s){
+ const{scores,tests,net,lastDiff,range}=s;
+ if(s.rank===1)return{text:"👑 Monthly Topper",cls:"t-gold"};
+ if(s.rank===2)return{text:"🥈 Silver Star",cls:"t-blue"};
+ if(s.rank===3)return{text:"🥉 Bronze Champion",cls:"t-orange"};
+ if(tests>=2&&net>=20)return{text:"🚀 +"+fmt(net)+" Mega Growth",cls:"t-green"};
+ if(s.prev!==null&&lastDiff<=-12)return{text:"⚠️ Big Dip! Refocus",cls:"t-red"};
+ if(s.prev!==null&&lastDiff>=8)return{text:"🔥 +"+fmt(lastDiff)+" Comeback",cls:"t-green"};
+ if(tests>=3&&scores.every((v,i,a)=>i===0||v>=a[i-1])&&net>=6)return{text:"📈 Non-Stop Climber",cls:"t-teal"};
+ if(tests>=3&&net<=-8)return{text:"📉 Needs Revision",cls:"t-red"};
+ if(tests>=3&&range<=5.5)return s.avg>=72?{text:"💎 Rock Solid Top",cls:"t-purple"}:{text:"⭐ Steady Performer",cls:"t-blue"};
+ if(tests===4){if(s.avg>=73)return{text:"🏅 Consistent Pro",cls:"t-purple"};if(net>=8)return{text:"🌱 Rising Strongly",cls:"t-green"};if(s.avg>=66)return{text:"💪 Solid 4/4 Effort",cls:"t-blue"};if(lastDiff>0)return{text:"👍 Getting Better",cls:"t-teal"};if(s.avg<55)return{text:"📚 Push Basics",cls:"t-red"};return{text:"🎯 Aim Higher Next",cls:"t-orange"};}
+ if(tests===3){if(s.avg>=73)return{text:"✨ Missed 1, Top Form",cls:"t-purple"};if(net>=8)return{text:"📈 Great Progress",cls:"t-green"};if(s.avg>=62)return{text:"🎯 Be Regular (3/4)",cls:"t-pink"};return{text:"💪 Keep Practicing",cls:"t-orange"};}
+ if(tests===2){if(net>=10)return{text:"⚡ Fast Improver",cls:"t-green"};if(s.avg>=70)return{text:"💥 Strong Start",cls:"t-orange"};if(lastDiff>0)return{text:"🌱 Moving Up",cls:"t-teal"};if(lastDiff===0)return{text:"⚖️ Hold & Push",cls:"t-blue"};return{text:"📚 Stay Consistent",cls:"t-gray"};}
+ if(s.avg>=72)return{text:"🌟 Sparkling Debut",cls:"t-pink"};
+ if(s.avg>=60)return{text:"🔹 Good Start",cls:"t-blue"};
+ return{text:"📚 Join Regularly",cls:"t-gray"};
+}
 function render(){
- const upto=selectedWeek, weekIndex=1+upto;
+ const upto=selectedWeek;
  const ranked=students.map(s=>{
-   const all=s.slice(2), weekScore=all[upto-1], cumulativeScores=all.slice(0,upto).filter(v=>v!==null);
-   const total=rankingMode==="weekly"?(weekScore===null?0:weekScore):cumulativeScores.reduce((a,v)=>a+v,0);
-   const tests=rankingMode==="weekly"?(weekScore===null?0:1):cumulativeScores.length;
-   return{roll:s[0],name:s[1],all,total:+total.toFixed(2),tests,avg:tests?total/tests:0};
+  const all=s.slice(2),attempted=all.slice(0,upto).filter(v=>v!==null),weekScore=all[upto-1];
+  const scores=rankingMode==="weekly"?(weekScore===null?[]:[weekScore]):attempted;
+  const total=rankingMode==="weekly"?(weekScore===null?0:weekScore):attempted.reduce((a,v)=>a+v,0);
+  const tests=scores.length,avg=tests?total/tests:0,last=scores[scores.length-1]??null,prev=scores.length>=2?scores[scores.length-2]:null;
+  return{roll:s[0],name:s[1],all,total:+total.toFixed(2),tests,avg,scores,prev,net:tests>=2?+(last-scores[0]).toFixed(2):0,lastDiff:prev===null?0:+(last-prev).toFixed(2),range:tests>=2?Math.max(...scores)-Math.min(...scores):0};
  }).sort((a,b)=>b.total-a.total||b.avg-a.avg||a.name.localeCompare(b.name));
- let rank=0,last=null;ranked.forEach(s=>{if(s.total!==last){rank++;last=s.total;}s.rank=rank;});
+ let rank=0,lastTotal=null;ranked.forEach(s=>{if(s.total!==lastTotal){rank++;lastTotal=s.total;}s.rank=rank;});
+ ranked.forEach(s=>s.tag=getTag(s));
  const best=ranked[0],full=rankingMode==="weekly"?ranked.filter(s=>s.tests===1).length:ranked.filter(s=>s.tests===upto).length;
- const avg=(ranked.reduce((a,s)=>a+s.total,0)/ranked.length).toFixed(1);
- const modeLabel=rankingMode==="weekly"?"WEEKLY":"MONTHLY CUMULATIVE";
- document.getElementById("weekNote").textContent=rankingMode==="weekly"?"Weekly score for "+["7","14","21","28"][upto-1]+" December 2026":"Cumulative score through "+["7","14","21","28"][upto-1]+" December 2026";
+ const avg=(ranked.reduce((a,s)=>a+s.total,0)/ranked.length).toFixed(1),modeLabel=rankingMode==="weekly"?"WEEKLY":"MONTHLY CUMULATIVE";
+ document.getElementById("weekNote").textContent=rankingMode==="weekly"?"Weekly score for "+["7","14","21","28"][upto-1]+" December 2026":"Cumulative score through "+["7","14","21","28"][upto-1]+" December 2026 · Individual test marks shown";
  document.getElementById("stats").innerHTML=[["TOTAL STUDENTS",ranked.length],["HIGHEST "+(rankingMode==="weekly"?"SCORE":"TOTAL"),fmt(best.total)],["FULL ATTENDANCE",rankingMode==="weekly"?full+"/1":full+"/"+upto],["BATCH AVG",avg],["TOPPER",best.name.split(" ")[0]]].map(x=>'<div class="stat"><strong>'+x[1]+'</strong><small>'+x[0]+'</small></div>').join("");
  document.getElementById("podiumTitle").textContent="🏆 TOP 3 WEEK "+upto+" · "+modeLabel+" 🏆";
  const medals=["🥇","🥈","🥉"],classes=["pod-1","pod-2","pod-3"];
  document.getElementById("podium").innerHTML=[0,1,2].map(i=>{const s=ranked.find(x=>x.rank===i+1);return s?'<div class="pod-col"><div class="pod-card '+classes[i]+'"><div class="pod-medal">'+medals[i]+'</div><div class="pod-name">'+s.name+'</div><div class="pod-score">'+fmt(s.total)+' Marks</div><div class="pod-meta">'+ordinal(s.rank)+' RANK · '+s.tests+'/'+(rankingMode==="weekly"?"1":upto)+' · Avg '+s.avg.toFixed(1)+'</div></div></div>':""}).join("");
  document.getElementById("totalHead").textContent=rankingMode==="weekly"?"WEEKLY":"MONTHLY";
- document.getElementById("rankingBody").innerHTML=ranked.map(s=>'<tr class="'+(s.rank===1?"top1":s.rank===2?"top2":s.rank===3?"top3":"")+'"><td><span class="rank '+(s.rank===1?"r1":s.rank===2?"r2":s.rank===3?"r3":"")+'">'+ordinal(s.rank)+'</span>'+(s.rank<=10?' <span class="star">★</span>':"")+'</td><td>'+s.roll+'</td><td class="name">'+s.name+'</td>'+s.all.map((v,i)=>'<td>'+(i<upto?fmt(v):"—")+'</td>').join("")+'<td class="total">'+fmt(s.total)+'</td><td>'+s.tests+'/'+(rankingMode==="weekly"?"1":upto)+'</td><td>'+s.avg.toFixed(1)+'</td></tr>').join("");
+ document.getElementById("rankingBody").innerHTML=ranked.map(s=>'<tr class="'+(s.rank===1?"top1":s.rank===2?"top2":s.rank===3?"top3":"")+'"><td><span class="rank '+(s.rank===1?"r1":s.rank===2?"r2":s.rank===3?"r3":"")+'">'+ordinal(s.rank)+'</span>'+(s.rank<=10?' <span class="star">★</span>':"")+'</td><td>'+s.roll+'</td><td class="name">'+s.name+'</td>'+s.all.map((v,i)=>'<td>'+(i<upto?fmt(v):"—")+'</td>').join("")+'<td class="total">'+fmt(s.total)+'</td><td>'+s.tests+'/'+(rankingMode==="weekly"?"1":upto)+'</td><td>'+s.avg.toFixed(1)+'</td><td><span class="tag '+s.tag.cls+'">'+s.tag.text+'</span></td></tr>').join("");
 }
 document.querySelectorAll("[data-week]").forEach(b=>b.addEventListener("click",()=>{selectedWeek=Number(b.dataset.week);document.querySelectorAll("[data-week]").forEach(x=>x.classList.toggle("active",x===b));render();}));
 document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{rankingMode=b.dataset.mode;document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===b));render();}));
