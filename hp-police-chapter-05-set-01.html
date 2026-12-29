@@ -300,22 +300,30 @@
       .opt { padding: 7px 6px; font-size: 0.8rem; }
     }
 
+  
+    /* Sleek sticky practice bar */
+    .toolbar#practiceBar{position:sticky;top:0;z-index:1200;width:100%;max-width:100%;margin:0 0 16px;padding:9px 12px;border:1px solid rgba(224,190,111,.38);border-radius:0 0 13px 13px;background:linear-gradient(110deg,rgba(9,24,46,.98),rgba(19,43,72,.98));box-shadow:0 7px 22px rgba(8,22,42,.2);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#f7f8fb}
+    .pb-brand{display:flex;align-items:center;gap:8px;min-width:150px}.pb-mark{display:grid;place-items:center;width:29px;height:29px;border-radius:8px;background:linear-gradient(145deg,#f5dfa0,#c69c48);color:#12233b;font-size:17px}.pb-brand span:last-child{display:grid;gap:2px}.pb-brand b{font-size:10px;letter-spacing:.65px;color:#f4d58a}.pb-brand small{font-size:8px;letter-spacing:.35px;color:#a9bbd0}
+    .pb-timer{display:flex;align-items:center;gap:5px}.pb-time{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff;min-width:48px}.pb-timer select{max-width:88px;background:#203956;color:#eaf1fa;border:1px solid #45617f;border-radius:6px;padding:5px 4px;font-size:9px}.pb-timer-btn,.pb-key,.pb-reset{border:0;border-radius:7px;padding:6px 9px;font:700 10px inherit;cursor:pointer}.pb-timer-btn{background:linear-gradient(135deg,#f3d98f,#c99e4d);color:#13243c}.pb-stats{display:flex;align-items:center;gap:10px;font-size:9px;letter-spacing:.35px;color:#a9bbd0}.pb-stats span{display:grid;gap:2px}.pb-stats b{font-size:14px;color:#f6f8fb;font-variant-numeric:tabular-nums}.pb-stats .pb-good b{color:#65d9a0}.pb-stats .pb-bad b{color:#ff8989}
+    .pb-progress{display:flex;align-items:center;gap:7px;min-width:116px}.pb-ring{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#d8b86c 0deg,#d8b86c 0deg,#344963 0deg);position:relative}.pb-ring:before{content:"";position:absolute;inset:4px;border-radius:50%;background:#122943}.pb-ring b{position:relative;font-size:8px;color:#f4d98f}.pb-progress>span{display:grid;gap:1px;white-space:nowrap}.pb-progress>span b{font-size:10px;color:#fff}.pb-progress>span small{font-size:7px;color:#9fb2c8;letter-spacing:.5px}.pb-track{width:44px;height:4px;border-radius:5px;background:#344963;overflow:hidden}.pb-track i{display:block;width:0;height:100%;background:#d8b86c;transition:width .2s}
+    .pb-key{background:#233e5d;color:#f5d98d;border:1px solid #46617e}.pb-reset{background:transparent;color:#b7c6d8;border:1px solid #52657d}
+    @media(max-width:700px){.toolbar#practiceBar{gap:8px;padding:8px 9px}.pb-brand{min-width:calc(50% - 8px);flex:1}.pb-timer{justify-content:flex-end;flex:1}.pb-stats{order:3;flex:1;justify-content:space-around;padding:3px 0}.pb-progress{order:4;flex:1;justify-content:flex-end}.pb-key,.pb-reset{order:5}.pb-track{display:none}}
+    @media(max-width:390px){.pb-brand small{font-size:7px}.pb-stats{gap:7px}.pb-timer select{max-width:75px}.pb-progress{min-width:90px}}
+    @media print{.toolbar#practiceBar{display:none!important}}
+
   </style>
 </head>
 <body>
 <div class="watermark">BHAWANI ACADEMY DHALIARA</div>
 <div class="container">
 
-  <div class="toolbar">
-    <div class="stats">
-      <span class="stat-pill">📝 Attempted: <b id="cnt-att">0</b>/110</span>
-      <span class="stat-pill right">✅ Right: <b id="cnt-right">0</b></span>
-      <span class="stat-pill wrong">❌ Wrong: <b id="cnt-wrong">0</b></span>
-    </div>
-    <div class="btn-group">
-      <button class="btn btn-pdf" onclick="window.print()">📥 Print / Download Colorful PDF</button>
-      <button class="btn btn-reset" onclick="resetQuiz()">🔄 Reset</button>
-    </div>
+  <div class="toolbar" id="practiceBar">
+    <div class="pb-brand"><span class="pb-mark">✦</span><span><b>BHAWANI PRACTICE</b><small>CHAPTER 05 · SPEED & DISTANCE</small></span></div>
+    <div class="pb-timer"><span class="pb-time" id="pb-time">00:00</span><select id="pb-mode" aria-label="Timer mode" onchange="changeTimerMode()"><option value="stopwatch">Stopwatch</option><option value="countdown">Countdown</option></select><select id="pb-duration" aria-label="Countdown duration" onchange="changeCountdownDuration()" hidden><option value="900">15 min</option><option value="1800" selected>30 min</option><option value="2700">45 min</option><option value="3600">60 min</option></select><button class="pb-timer-btn" id="pb-start" onclick="togglePracticeTimer()">Start</button></div>
+    <div class="pb-stats"><span>ATTEMPT <b id="cnt-att">0</b></span><span class="pb-good">RIGHT <b id="cnt-right">0</b></span><span class="pb-bad">WRONG <b id="cnt-wrong">0</b></span></div>
+    <div class="pb-progress"><div class="pb-ring" id="pb-ring"><b id="pb-accuracy">0%</b></div><span><b id="pb-progress-text">0 / 110</b><small>COMPLETED</small></span><div class="pb-track"><i id="pb-progress-fill"></i></div></div>
+    <button class="pb-key" onclick="document.getElementById('ak-box').scrollIntoView({behavior:'smooth',block:'start'})">Answer Key</button>
+    <button class="pb-reset" onclick="resetQuiz()">Reset</button>
   </div>
 
   <header class="hero">
@@ -567,12 +575,16 @@ function checkAns(qid, chosen, el) {
   updateScore();
 }
 
-function updateScore() {
-  const vals = Object.values(state);
-  document.getElementById("cnt-att").textContent = vals.length;
-  document.getElementById("cnt-right").textContent = vals.filter(v => v === "R").length;
-  document.getElementById("cnt-wrong").textContent = vals.filter(v => v === "W").length;
-}
+
+let practiceElapsed=0, practiceRemaining=1800, practiceRunning=false, practiceInterval=null, practiceStarted=false;
+function formatPracticeTime(sec){sec=Math.max(0,Math.floor(sec));return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0")}
+function renderPracticeTimer(){const mode=document.getElementById("pb-mode").value;document.getElementById("pb-time").textContent=formatPracticeTime(mode==="countdown"?practiceRemaining:practiceElapsed);document.getElementById("pb-start").textContent=practiceRunning?"Pause":(practiceStarted?"Resume":"Start")}
+function changeTimerMode(){pausePracticeTimer();practiceElapsed=0;practiceStarted=false;practiceRemaining=Number(document.getElementById("pb-duration").value);document.getElementById("pb-duration").hidden=document.getElementById("pb-mode").value!=="countdown";renderPracticeTimer()}
+function changeCountdownDuration(){practiceRemaining=Number(document.getElementById("pb-duration").value);practiceElapsed=0;practiceStarted=false;pausePracticeTimer();renderPracticeTimer()}
+function pausePracticeTimer(){practiceRunning=false;if(practiceInterval){clearInterval(practiceInterval);practiceInterval=null}renderPracticeTimer()}
+function togglePracticeTimer(){if(practiceRunning){pausePracticeTimer();return}practiceRunning=true;practiceStarted=true;renderPracticeTimer();practiceInterval=setInterval(()=>{if(document.getElementById("pb-mode").value==="countdown"){practiceRemaining=Math.max(0,practiceRemaining-1);if(practiceRemaining===0){pausePracticeTimer();alert("Practice time is over. Review your answers and performance.")}}else{practiceElapsed++}renderPracticeTimer()},1000)}
+function updateScore(){const vals=Object.values(state),attempted=vals.length,right=vals.filter(v=>v==="R").length,wrong=vals.filter(v=>v==="W").length,progress=attempted/110*100,accuracy=attempted?right/attempted*100:0;document.getElementById("cnt-att").textContent=attempted;document.getElementById("cnt-right").textContent=right;document.getElementById("cnt-wrong").textContent=wrong;document.getElementById("pb-progress-text").textContent=attempted+" / 110";document.getElementById("pb-accuracy").textContent=Math.round(accuracy)+"%";document.getElementById("pb-ring").style.background="conic-gradient(#d8b86c "+(accuracy*3.6)+"deg,#344963 0deg)";document.getElementById("pb-progress-fill").style.width=progress+"%"}
+
 
 function resetQuiz() {
   Object.keys(state).forEach(k => delete state[k]);
@@ -582,6 +594,7 @@ function resetQuiz() {
 }
 
 render();
+changeTimerMode();
 </script>
 </body>
 </html>
