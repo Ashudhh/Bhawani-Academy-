@@ -271,6 +271,35 @@
       .ak-cell { font-size: 7.8px; padding: 3px 2px; }
       footer { padding: 8px; font-size: 8.5px; margin-top: 10px; }
     }
+  
+    /* RESPONSIVE WIDTH FIX — keep every formula card inside the viewport */
+    html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+    .container, .cheat-sheet, .formula-grid, .f-card, .q-list, .q-card { min-width: 0; max-width: 100%; }
+    .formula-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .f-card { overflow-wrap: anywhere; word-break: normal; }
+    .f-card * { min-width: 0; max-width: 100%; }
+    .f-table { width: 100%; max-width: 100%; table-layout: fixed; font-size: clamp(9px, 2.3vw, 13px); }
+    .f-table th, .f-table td { padding: 5px 2px; overflow-wrap: anywhere; }
+    .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .opt { min-width: 0; overflow-wrap: anywhere; }
+
+    /* Distinct soft gradients for question cards — retained in colorful PDF */
+    .q-card:nth-child(5n+1) { background: linear-gradient(120deg, #eff6ff 0%, #ffffff 72%); border-left-color: #2563eb; }
+    .q-card:nth-child(5n+2) { background: linear-gradient(120deg, #ecfdf5 0%, #ffffff 72%); border-left-color: #059669; }
+    .q-card:nth-child(5n+3) { background: linear-gradient(120deg, #fff7ed 0%, #ffffff 72%); border-left-color: #ea580c; }
+    .q-card:nth-child(5n+4) { background: linear-gradient(120deg, #f5f3ff 0%, #ffffff 72%); border-left-color: #7c3aed; }
+    .q-card:nth-child(5n) { background: linear-gradient(120deg, #fff1f2 0%, #ffffff 72%); border-left-color: #e11d48; }
+
+    @media screen and (max-width: 640px) {
+      .container { width: 100%; padding: 10px; }
+      .formula-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .f-card { width: 100%; padding: 14px 13px; min-height: 0; }
+      .f-table { font-size: 10px; }
+      .q-list { grid-template-columns: minmax(0, 1fr); }
+      .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .opt { padding: 7px 6px; font-size: 0.8rem; }
+    }
+
   </style>
 </head>
 <body>
