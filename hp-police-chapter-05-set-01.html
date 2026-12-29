@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speed, Time & Distance | Bhawani Academy Dhaliara</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --secondary: #0f766e;
+      --accent: #d97706;
+      --purple: #6d28d9;
+      --crimson: #be123c;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --shadow-3d: 0 8px 0 rgba(15, 23, 42, 0.08), 0 12px 24px rgba(15, 23, 42, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+      background: linear-gradient(135deg, #e0e7ff 0%, #f1f5f9 50%, #ccfbf1 100%);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 60px;
+      position: relative;
+    }
+
+    /* Academy Watermark */
+    body::before {
+      content: "BHAWANI ACADEMY DHALIARA";
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-32deg);
+      font-size: 4.5vw;
+      font-weight: 800;
+      color: rgba(30, 58, 138, 0.045);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 0;
+      letter-spacing: 6px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Sticky Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 8px;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      margin-bottom: 18px;
+    }
+    .stats { display: flex; gap: 10px; font-size: 0.85rem; font-weight: 600; flex-wrap: wrap; }
+    .stat-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+    }
+    .stat-pill.right { color: #4ade80; }
+    .stat-pill.wrong { color: #f87171; }
+    .btn-group { display: flex; gap: 8px; }
+    .btn {
+      border: none;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      font-family: inherit;
+    }
+    .btn:active { transform: translateY(2px); }
+    .btn-pdf { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; box-shadow: 0 4px 0 #9a3412; }
+    .btn-reset { background: linear-gradient(135deg, #64748b, #475569); color: #fff; box-shadow: 0 4px 0 #334155; }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 55%, #0f766e 100%);
+      color: #fff;
+      padding: 22px 24px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 10px 0 #1e1b4b, 0 18px 32px rgba(30, 58, 138, 0.3);
+      margin-bottom: 22px;
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed rgba(255,255,255,0.3);
+      padding-bottom: 8px;
+    }
+    .hero h1 { font-size: 1.65rem; font-weight: 800; letter-spacing: 0.5px; text-shadow: 0 3px 6px rgba(0,0,0,0.25); }
+    .hero h2 { font-size: 1.05rem; font-weight: 600; color: #fde68a; margin-top: 4px; }
+    .hero-badges { margin-top: 10px; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* Master Cheat Sheet */
+    .cheat-sheet {
+      background: #fff;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-3d);
+      border-top: 6px solid #d97706;
+    }
+    .sheet-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .f-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+    }
+    .f-card.teal { border-left-color: #0f766e; background: #f0fdfa; }
+    .f-card.amber { border-left-color: #d97706; background: #fffbeb; }
+    .f-card.purple { border-left-color: #6d28d9; background: #f5f3ff; }
+    .f-card.rose { border-left-color: #be123c; background: #fff1f2; }
+    .f-card h4 { font-size: 0.88rem; margin-bottom: 5px; color: #0f172a; font-weight: 800; }
+    .f-card p, .f-card li { margin-bottom: 3px; }
+    .f-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.78rem; text-align: center; }
+    .f-table th, .f-table td { border: 1px solid #94a3b8; padding: 3px 4px; }
+    .f-table th { background: #1e3a8a; color: #fff; }
+
+    /* Section Headers */
+    .set-header {
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 22px 0 12px;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.18);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .set-1 { background: linear-gradient(90deg, #1e3a8a, #2563eb); }
+    .set-2 { background: linear-gradient(90deg, #0f766e, #0d9488); }
+    .set-3 { background: linear-gradient(90deg, #6d28d9, #7c3aed); }
+    .set-4 { background: linear-gradient(90deg, #b45309, #d97706); }
+    .set-5 { background: linear-gradient(90deg, #be123c, #e11d48); }
+
+    /* Question Cards (Single Column Web) */
+    .q-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .q-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 12px 14px;
+      border: 1.5px solid #e2e8f0;
+      box-shadow: 0 4px 0 #cbd5e1, 0 8px 16px rgba(15, 23, 42, 0.06);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .q-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .q-num {
+      background: #1e3a8a;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+    .q-tag {
+      background: #e0e7ff;
+      color: #1e3a8a;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .q-en { font-weight: 600; font-size: 0.92rem; color: #0f172a; margin-bottom: 2px; }
+    .q-hi { font-weight: 500; font-size: 0.88rem; color: #334155; margin-bottom: 8px; }
+    .opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .opt {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+      user-select: text;
+    }
+    .opt:hover { background: #e0f2fe; border-color: #0284c7; }
+    .opt b {
+      background: #1e293b;
+      color: #fff;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      flex-shrink: 0;
+    }
+    .opt.correct { background: #dcfce7 !important; border-color: #16a34a !important; color: #14532d !important; }
+    .opt.correct b { background: #16a34a !important; }
+    .opt.wrong { background: #fee2e2 !important; border-color: #dc2626 !important; color: #7f1d1d !important; }
+    .opt.wrong b { background: #dc2626 !important; }
+    .sol-box {
+      display: none;
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+    .sol-box.show { display: block; }
+
+    /* Answer Key Table */
+    .ak-box {
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 22px;
+      box-shadow: var(--shadow-3d);
+      border-top: 6px solid #1e3a8a;
+      break-before: page;
+    }
+    .ak-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+      margin-top: 10px;
+    }
+    .ak-cell {
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 4px 2px;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: #f8fafc;
+    }
+    .ak-cell span { color: #be123c; }
+
+    .summary-box {
+      margin-top: 16px;
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.85rem;
+    }
+
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      background: #0f172a;
+      color: #fff;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* A4 2-Column PDF Print Styling */
+    @page { size: A4; margin: 8mm; }
+    @media print {
+      body { background: #fff !important; padding: 0; font-size: 8.5px; }
+      body::before { font-size: 42px; color: rgba(30, 58, 138, 0.06); }
+      .toolbar, .sol-box { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      .hero { box-shadow: none; padding: 10px 12px; margin-bottom: 10px; border-radius: 8px; }
+      .hero h1 { font-size: 16px; }
+      .hero h2 { font-size: 11px; }
+      .cheat-sheet { box-shadow: none; border: 1px solid #94a3b8; padding: 10px; page-break-after: always; }
+      .formula-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .f-card { font-size: 8px; padding: 6px 8px; }
+      .q-list { grid-template-columns: repeat(2, 1fr) !important; gap: 6px; }
+      .q-card { box-shadow: none; border: 1px solid #cbd5e1; padding: 6px 8px; border-radius: 6px; }
+      .q-en { font-size: 8.4px; }
+      .q-hi { font-size: 8px; margin-bottom: 4px; }
+      .opts { gap: 3px; }
+      .opt { font-size: 7.8px; padding: 2px 5px; border: 1px solid #cbd5e1; }
+      .opt b { width: 13px; height: 13px; font-size: 6.5px; }
+      .set-header { box-shadow: none; padding: 5px 10px; font-size: 10px; margin: 10px 0 6px; border-radius: 5px; }
+      .ak-grid { grid-template-columns: repeat(10, 1fr); }
+      .ak-cell { font-size: 7.5px; padding: 2px; }
+      footer { padding: 6px; font-size: 8px; margin-top: 10px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Interactive Toolbar -->
+  <div class="toolbar">
+    <div class="stats">
+      <span class="stat-pill">📝 Attempted: <b id="cnt-att">0</b>/110</span>
+      <span class="stat-pill right">✅ Right: <b id="cnt-right">0</b></span>
+      <span class="stat-pill wrong">❌ Wrong: <b id="cnt-wrong">0</b></span>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-pdf" onclick="window.print()">📥 Print / Download A4 PDF</button>
+      <button class="btn btn-reset" onclick="resetQuiz()">🔄 Reset</button>
+    </div>
+  </div>
+
+  <!-- Top Branding Header -->
+  <header class="hero">
+    <div class="hero-top">
+      <span>🏛️ BHAWANI ACADEMY DHALIARA</span>
+      <span>📞 Bhawani Sir: 9816116486</span>
+      <span>🎯 HP POLICE | SSC | PATWARI</span>
+    </div>
+    <h1>⚡ SPEED, TIME & DISTANCE (चाल, समय एवं दूरी)</h1>
+    <h2>110 COMPLETE QUESTIONS + SINGLE PAGE MASTER FORMULA CHEAT SHEET</h2>
+    <div class="hero-badges">
+      <span class="badge">📚 Quant Aptitude</span>
+      <span class="badge">📝 Bilingual (Eng + हिंदी)</span>
+      <span class="badge">🏆 TCS & State Exams Pattern</span>
+    </div>
+  </header>
+
+  <!-- Page 1: Master Cheat Sheet -->
+  <section class="cheat-sheet">
+    <div class="sheet-title">🔥 SPEED, TIME & DISTANCE: SINGLE PAGE MASTER CHEAT SHEET (मुख्य सूत्र एवं ट्रिक्स)</div>
+    <div class="formula-grid">
+      <div class="f-card">
+        <h4>1️⃣ Basic Definitions & Formulas (मूल सूत्र)</h4>
+        <p>• <b>Speed</b> = Distance / Time | <b>Distance</b> = Speed × Time | <b>Time</b> = Distance / Speed</p>
+        <p>• 💡 <b>ट्रिक:</b> "Dost Se Time" → <b>D = S × T</b></p>
+        <p>• नियत दूरी होने पर: <b>Speed ∝ 1 / Time</b></p>
+      </div>
+      <div class="f-card teal">
+        <h4>2️⃣ Units & Conversion (मात्रक एवं रूपांतरण)</h4>
+        <p>• km/h → m/s : <b>× 5/18</b> &nbsp;|&nbsp; m/s → km/h : <b>× 18/5</b></p>
+        <table class="f-table">
+          <tr><th>km/h</th><td>18</td><td>36</td><td>54</td><td>72</td><td>90</td><td>108</td><td>126</td></tr>
+          <tr><th>m/s</th><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td><td>35</td></tr>
+        </table>
+        <p style="margin-top:4px;">• <b>शॉर्टकट:</b> 18 का पहाड़ा (km/h) = 5 का पहाड़ा (m/s)</p>
+      </div>
+      <div class="f-card amber">
+        <h4>3️⃣ Average Speed Concepts (औसत चाल)</h4>
+        <p>• मूल नियम: Avg Speed = <b>Total Distance / Total Time</b></p>
+        <p>• समान दूरी (दो चाल): <b>2xy / (x + y)</b></p>
+        <p>• समान दूरी (तीन चाल): <b>3xyz / (xy + yz + zx)</b></p>
+        <p>• समान समय: <b>(x + y) / 2</b> (साधारण औसत समान दूरी में नहीं लगता!)</p>
+      </div>
+      <div class="f-card purple">
+        <h4>4️⃣ Speed-Time Inverse & Late/Early Type</h4>
+        <p>• चाल में x% वृद्धि → समय कमी = <b>[x / (100 + x)] × 100%</b></p>
+        <p>• चाल में x% कमी → समय वृद्धि = <b>[x / (100 - x)] × 100%</b></p>
+        <p>• <b>Late / Early Distance</b> = <b>(S₁ × S₂) / |S₂ - S₁| × Time Diff (घंटों में)</b></p>
+        <p>• Late + Early (विपरीत) जुड़ेंगे | Late & Late (समान) घटेंगे।</p>
+      </div>
+      <div class="f-card rose">
+        <h4>5️⃣ Relative Speed, Trains & Boats (ट्रेन एवं नाव-धारा)</h4>
+        <p>• विपरीत दिशा: <b>S₁ + S₂</b> | समान दिशा: <b>S₁ - S₂</b></p>
+        <p>• खंभा पार: <b>L / S</b> | प्लेटफॉर्म पार: <b>(L + P) / S</b></p>
+        <p>• दो ट्रेनें: विपरीत <b>(L₁+L₂)/(S₁+S₂)</b> | समान <b>(L₁+L₂)/(S₁-S₂)</b></p>
+        <p>• Downstream = <b>B + S</b> | Upstream = <b>B - S</b> | नाव = <b>(D+U)/2</b> | धारा = <b>(D-U)/2</b></p>
+      </div>
+      <div class="f-card">
+        <h4>6️⃣ Common Mistakes & Golden Exam Tips</h4>
+        <p>❌ (x+y)/2 औसत चाल मानना | इकाइयाँ न बदलना | समान दिशा में चाल जोड़ना | प्लेटफॉर्म लंबाई न जोड़ना</p>
+        <p>✅ 1. इकाइयों की जाँच करें। 2. km/h को m/s में बदलें। 3. ट्रेन प्रश्नों में लंबाइयाँ जोड़ें। 4. मिनट को घंटे बनाएं।</p>
+      </div>
+    </div>
+  </section>
