@@ -12,41 +12,70 @@
       --accent: #d97706;
       --purple: #6d28d9;
       --crimson: #be123c;
-      --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
-      --muted: #475569;
       --shadow-3d: 0 8px 0 rgba(15, 23, 42, 0.08), 0 12px 24px rgba(15, 23, 42, 0.12);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
     body {
       font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
       background: linear-gradient(135deg, #e0e7ff 0%, #f1f5f9 50%, #ccfbf1 100%);
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.5;
       padding-bottom: 60px;
       position: relative;
     }
 
-    /* Academy Watermark */
-    body::before {
-      content: "BHAWANI ACADEMY DHALIARA";
+    /* Stacked Handwritten-style Fraction */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.1;
+      font-weight: 700;
+      font-size: 0.92em;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.8px solid currentColor;
+      padding: 0 4px 1px;
+      display: block;
+    }
+    .frac > span:last-child {
+      padding: 1px 4px 0;
+      display: block;
+    }
+
+    /* Diagonal Watermark ABOVE Grid (60% visible feel) */
+    .watermark {
       position: fixed;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%) rotate(-32deg);
-      font-size: 4.5vw;
-      font-weight: 800;
-      color: rgba(30, 58, 138, 0.045);
+      font-size: 5vw;
+      font-weight: 900;
+      color: rgba(30, 58, 138, 0.14);
+      opacity: 0.6;
       white-space: nowrap;
       pointer-events: none;
-      z-index: 0;
+      z-index: 9999;
       letter-spacing: 6px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 4px rgba(255,255,255,0.4);
     }
 
     .container {
-      max-width: 980px;
+      max-width: 1000px;
       margin: 0 auto;
       padding: 16px;
       position: relative;
@@ -57,9 +86,8 @@
     .toolbar {
       position: sticky;
       top: 8px;
-      z-index: 100;
-      background: rgba(15, 23, 42, 0.94);
-      backdrop-filter: blur(8px);
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.95);
       color: #fff;
       padding: 10px 16px;
       border-radius: 14px;
@@ -72,25 +100,14 @@
       margin-bottom: 18px;
     }
     .stats { display: flex; gap: 10px; font-size: 0.85rem; font-weight: 600; flex-wrap: wrap; }
-    .stat-pill {
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.12);
-    }
+    .stat-pill { padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.12); }
     .stat-pill.right { color: #4ade80; }
     .stat-pill.wrong { color: #f87171; }
     .btn-group { display: flex; gap: 8px; }
     .btn {
-      border: none;
-      padding: 7px 14px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.15s;
-      font-family: inherit;
+      border: none; padding: 7px 14px; border-radius: 10px; font-weight: 700; font-size: 0.82rem;
+      cursor: pointer; font-family: inherit;
     }
-    .btn:active { transform: translateY(2px); }
     .btn-pdf { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; box-shadow: 0 4px 0 #9a3412; }
     .btn-reset { background: linear-gradient(135deg, #64748b, #475569); color: #fff; box-shadow: 0 4px 0 #334155; }
 
@@ -98,90 +115,76 @@
     .hero {
       background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 55%, #0f766e 100%);
       color: #fff;
-      padding: 22px 24px;
+      padding: 24px 26px;
       border-radius: 18px;
       text-align: center;
       box-shadow: 0 10px 0 #1e1b4b, 0 18px 32px rgba(30, 58, 138, 0.3);
       margin-bottom: 22px;
-      border: 2px solid rgba(255,255,255,0.2);
+      border: 2px solid rgba(255,255,255,0.25);
     }
     .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-      border-bottom: 1px dashed rgba(255,255,255,0.3);
-      padding-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      font-size: 0.9rem; font-weight: 800; margin-bottom: 10px;
+      border-bottom: 1.5px dashed rgba(255,255,255,0.35); padding-bottom: 8px;
     }
-    .hero h1 { font-size: 1.65rem; font-weight: 800; letter-spacing: 0.5px; text-shadow: 0 3px 6px rgba(0,0,0,0.25); }
-    .hero h2 { font-size: 1.05rem; font-weight: 600; color: #fde68a; margin-top: 4px; }
-    .hero-badges { margin-top: 10px; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
-    .badge {
-      background: rgba(255,255,255,0.18);
-      border: 1px solid rgba(255,255,255,0.35);
-      padding: 3px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
+    .brand-tag { background: #f59e0b; color: #0f172a; padding: 3px 12px; border-radius: 999px; font-weight: 800; }
+    .hero h1 { font-size: 1.8rem; font-weight: 800; letter-spacing: 0.5px; text-shadow: 0 3px 6px rgba(0,0,0,0.3); }
+    .hero h2 { font-size: 1.08rem; font-weight: 600; color: #fde68a; margin-top: 5px; }
+    .hero-badges { margin-top: 12px; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+    .badge { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
 
-    /* Master Cheat Sheet */
+    /* Spacious Master Cheat Sheet */
     .cheat-sheet {
-      background: #fff;
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 24px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 26px;
       box-shadow: var(--shadow-3d);
-      border-top: 6px solid #d97706;
+      border-top: 8px solid #d97706;
+      border: 2px solid #cbd5e1;
+      border-top-width: 8px;
+      border-top-color: #d97706;
     }
     .sheet-title {
-      font-size: 1.18rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      font-size: 1.28rem; font-weight: 800; color: #fff;
+      background: linear-gradient(90deg, #1e3a8a, #0f766e);
+      padding: 10px 16px; border-radius: 10px;
+      margin-bottom: 16px; text-align: center;
+      box-shadow: 0 4px 0 #0f172a;
     }
     .formula-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
     }
     .f-card {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-left: 5px solid var(--primary);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.84rem;
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      border-left: 7px solid #1e3a8a;
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 0.96rem;
+      min-height: 155px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 7px;
     }
-    .f-card.teal { border-left-color: #0f766e; background: #f0fdfa; }
-    .f-card.amber { border-left-color: #d97706; background: #fffbeb; }
-    .f-card.purple { border-left-color: #6d28d9; background: #f5f3ff; }
-    .f-card.rose { border-left-color: #be123c; background: #fff1f2; }
-    .f-card h4 { font-size: 0.88rem; margin-bottom: 5px; color: #0f172a; font-weight: 800; }
-    .f-card p, .f-card li { margin-bottom: 3px; }
-    .f-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.78rem; text-align: center; }
-    .f-table th, .f-table td { border: 1px solid #94a3b8; padding: 3px 4px; }
-    .f-table th { background: #1e3a8a; color: #fff; }
+    .f-card.teal { border-color: #5eead4; border-left-color: #0f766e; background: #f0fdfa; }
+    .f-card.amber { border-color: #fcd34d; border-left-color: #d97706; background: #fffbeb; }
+    .f-card.purple { border-color: #c4b5fd; border-left-color: #6d28d9; background: #f5f3ff; }
+    .f-card.rose { border-color: #fda4af; border-left-color: #be123c; background: #fff1f2; }
+    .f-card.indigo { border-color: #a5b4fc; border-left-color: #4338ca; background: #eef2ff; }
+    .f-card h4 { font-size: 1.05rem; color: #0f172a; font-weight: 800; margin-bottom: 4px; border-bottom: 1.5px dashed rgba(15,23,42,0.2); padding-bottom: 4px; }
+    .f-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.88rem; text-align: center; background: #fff; }
+    .f-table th, .f-table td { border: 1.5px solid #0f766e; padding: 5px 4px; font-weight: 700; }
+    .f-table th { background: #0f766e; color: #fff; }
 
     /* Section Headers */
     .set-header {
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      margin: 22px 0 12px;
-      box-shadow: 0 5px 0 rgba(0,0,0,0.18);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      color: #fff; padding: 11px 16px; border-radius: 12px; font-size: 1.08rem; font-weight: 800;
+      margin: 22px 0 12px; box-shadow: 0 5px 0 rgba(0,0,0,0.2);
+      display: flex; justify-content: space-between; align-items: center;
     }
     .set-1 { background: linear-gradient(90deg, #1e3a8a, #2563eb); }
     .set-2 { background: linear-gradient(90deg, #0f766e, #0d9488); }
@@ -189,159 +192,91 @@
     .set-4 { background: linear-gradient(90deg, #b45309, #d97706); }
     .set-5 { background: linear-gradient(90deg, #be123c, #e11d48); }
 
-    /* Question Cards (Single Column Web) */
+    /* Question Cards */
     .q-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
     .q-card {
-      background: var(--card);
-      border-radius: 14px;
-      padding: 12px 14px;
-      border: 1.5px solid #e2e8f0;
-      box-shadow: 0 4px 0 #cbd5e1, 0 8px 16px rgba(15, 23, 42, 0.06);
-      break-inside: avoid;
-      page-break-inside: avoid;
+      background: var(--card); border-radius: 14px; padding: 13px 15px;
+      border: 1.5px solid #cbd5e1; border-left: 5px solid #1e3a8a;
+      box-shadow: 0 4px 0 #cbd5e1; break-inside: avoid; page-break-inside: avoid;
     }
-    .q-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
-    .q-num {
-      background: #1e3a8a;
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.78rem;
-      padding: 2px 9px;
-      border-radius: 6px;
-    }
-    .q-tag {
-      background: #e0e7ff;
-      color: #1e3a8a;
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .q-en { font-weight: 600; font-size: 0.92rem; color: #0f172a; margin-bottom: 2px; }
-    .q-hi { font-weight: 500; font-size: 0.88rem; color: #334155; margin-bottom: 8px; }
-    .opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .q-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .q-num { background: #1e3a8a; color: #fff; font-weight: 800; font-size: 0.8rem; padding: 2px 10px; border-radius: 6px; }
+    .q-tag { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+    .q-en { font-weight: 700; font-size: 0.94rem; color: #0f172a; margin-bottom: 3px; }
+    .q-hi { font-weight: 600; font-size: 0.9rem; color: #334155; margin-bottom: 9px; }
+    .opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
     .opt {
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.15s;
-      user-select: text;
+      background: #f8fafc; border: 1.5px solid #94a3b8; border-radius: 8px; padding: 7px 10px;
+      font-size: 0.86rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 7px;
     }
-    .opt:hover { background: #e0f2fe; border-color: #0284c7; }
+    .opt:hover { background: #dbeafe; border-color: #2563eb; }
     .opt b {
-      background: #1e293b;
-      color: #fff;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.72rem;
-      flex-shrink: 0;
+      background: #1e293b; color: #fff; width: 22px; height: 22px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.74rem; flex-shrink: 0;
     }
     .opt.correct { background: #dcfce7 !important; border-color: #16a34a !important; color: #14532d !important; }
     .opt.correct b { background: #16a34a !important; }
     .opt.wrong { background: #fee2e2 !important; border-color: #dc2626 !important; color: #7f1d1d !important; }
     .opt.wrong b { background: #dc2626 !important; }
+
+    /* Big Rich Solution Box */
     .sol-box {
-      display: none;
-      margin-top: 8px;
-      padding: 7px 10px;
-      border-radius: 8px;
-      background: #eff6ff;
-      border-left: 4px solid #2563eb;
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: #1e3a8a;
+      display: none; margin-top: 10px; padding: 10px 14px; border-radius: 10px;
+      background: #eff6ff; border: 1.5px solid #60a5fa; border-left: 5px solid #2563eb;
+      font-size: 1.05rem; font-weight: 700; color: #1e3a8a; line-height: 1.8;
     }
     .sol-box.show { display: block; }
+    .sol-ans { color: #15803d; font-size: 1.08rem; margin-bottom: 4px; }
+    .sol-step { color: #0f172a; font-weight: 600; }
 
     /* Answer Key Table */
     .ak-box {
-      background: #fff;
-      border-radius: 14px;
-      padding: 16px;
-      margin-top: 22px;
-      box-shadow: var(--shadow-3d);
-      border-top: 6px solid #1e3a8a;
-      break-before: page;
+      background: #fff; border-radius: 14px; padding: 16px; margin-top: 22px;
+      border: 2px solid #1e3a8a; break-before: page;
     }
-    .ak-grid {
-      display: grid;
-      grid-template-columns: repeat(10, 1fr);
-      gap: 4px;
-      margin-top: 10px;
-    }
-    .ak-cell {
-      border: 1px solid #cbd5e1;
-      border-radius: 5px;
-      padding: 4px 2px;
-      text-align: center;
-      font-size: 0.75rem;
-      font-weight: 700;
-      background: #f8fafc;
-    }
+    .ak-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-top: 10px; }
+    .ak-cell { border: 1px solid #94a3b8; border-radius: 5px; padding: 4px 2px; text-align: center; font-size: 0.78rem; font-weight: 700; background: #eff6ff; }
     .ak-cell span { color: #be123c; }
+    .summary-box { margin-top: 16px; background: #fffbeb; border: 2px solid #f59e0b; border-radius: 12px; padding: 12px 16px; font-size: 0.88rem; }
+    footer { margin-top: 24px; text-align: center; background: #0f172a; color: #fff; padding: 14px; border-radius: 14px; font-size: 0.88rem; font-weight: 700; }
 
-    .summary-box {
-      margin-top: 16px;
-      background: #fffbeb;
-      border: 2px solid #f59e0b;
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 0.85rem;
-    }
-
-    footer {
-      margin-top: 24px;
-      text-align: center;
-      background: #0f172a;
-      color: #fff;
-      padding: 14px;
-      border-radius: 14px;
-      font-size: 0.84rem;
-      font-weight: 600;
-    }
-
-    /* A4 2-Column PDF Print Styling */
-    @page { size: A4; margin: 8mm; }
+    /* COLORFUL A4 PRINT STYLING */
+    @page { size: A4; margin: 7mm; }
     @media print {
-      body { background: #fff !important; padding: 0; font-size: 8.5px; }
-      body::before { font-size: 42px; color: rgba(30, 58, 138, 0.06); }
+      body { background: #ffffff !important; padding: 0; font-size: 9px; }
+      .watermark { font-size: 46px; color: rgba(30, 58, 138, 0.16) !important; opacity: 0.6 !important; z-index: 9999 !important; }
       .toolbar, .sol-box { display: none !important; }
       .container { max-width: 100%; padding: 0; }
-      .hero { box-shadow: none; padding: 10px 12px; margin-bottom: 10px; border-radius: 8px; }
-      .hero h1 { font-size: 16px; }
-      .hero h2 { font-size: 11px; }
-      .cheat-sheet { box-shadow: none; border: 1px solid #94a3b8; padding: 10px; page-break-after: always; }
-      .formula-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-      .f-card { font-size: 8px; padding: 6px 8px; }
+      .hero { box-shadow: none; padding: 14px 16px; margin-bottom: 14px; border-radius: 10px; }
+      .hero h1 { font-size: 19px; }
+      .hero h2 { font-size: 12px; }
+      .cheat-sheet {
+        box-shadow: none; padding: 14px; margin-bottom: 0;
+        page-break-after: always; min-height: 238mm;
+        display: flex; flex-direction: column; justify-content: space-between;
+      }
+      .sheet-title { font-size: 15px; padding: 9px; margin-bottom: 12px; }
+      .formula-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; flex: 1; }
+      .f-card { font-size: 11px; padding: 14px 14px; min-height: 62mm; border-width: 2px; border-left-width: 6px; }
+      .f-card h4 { font-size: 12.5px; }
+      .f-table { font-size: 10px; }
       .q-list { grid-template-columns: repeat(2, 1fr) !important; gap: 6px; }
-      .q-card { box-shadow: none; border: 1px solid #cbd5e1; padding: 6px 8px; border-radius: 6px; }
-      .q-en { font-size: 8.4px; }
-      .q-hi { font-size: 8px; margin-bottom: 4px; }
+      .q-card { box-shadow: none; padding: 6px 8px; border-radius: 6px; }
+      .q-en { font-size: 8.6px; }
+      .q-hi { font-size: 8.2px; margin-bottom: 4px; }
       .opts { gap: 3px; }
-      .opt { font-size: 7.8px; padding: 2px 5px; border: 1px solid #cbd5e1; }
-      .opt b { width: 13px; height: 13px; font-size: 6.5px; }
-      .set-header { box-shadow: none; padding: 5px 10px; font-size: 10px; margin: 10px 0 6px; border-radius: 5px; }
-      .ak-grid { grid-template-columns: repeat(10, 1fr); }
-      .ak-cell { font-size: 7.5px; padding: 2px; }
-      footer { padding: 6px; font-size: 8px; margin-top: 10px; }
+      .opt { font-size: 7.9px; padding: 2.5px 5px; }
+      .opt b { width: 14px; height: 14px; font-size: 6.5px; }
+      .set-header { box-shadow: none; padding: 6px 10px; font-size: 10.5px; margin: 10px 0 6px; border-radius: 5px; }
+      .ak-cell { font-size: 7.8px; padding: 3px 2px; }
+      footer { padding: 8px; font-size: 8.5px; margin-top: 10px; }
     }
   </style>
 </head>
 <body>
+<div class="watermark">BHAWANI ACADEMY DHALIARA</div>
 <div class="container">
 
-  <!-- Interactive Toolbar -->
   <div class="toolbar">
     <div class="stats">
       <span class="stat-pill">📝 Attempted: <b id="cnt-att">0</b>/110</span>
@@ -349,15 +284,14 @@
       <span class="stat-pill wrong">❌ Wrong: <b id="cnt-wrong">0</b></span>
     </div>
     <div class="btn-group">
-      <button class="btn btn-pdf" onclick="window.print()">📥 Print / Download A4 PDF</button>
+      <button class="btn btn-pdf" onclick="window.print()">📥 Print / Download Colorful PDF</button>
       <button class="btn btn-reset" onclick="resetQuiz()">🔄 Reset</button>
     </div>
   </div>
 
-  <!-- Top Branding Header -->
   <header class="hero">
     <div class="hero-top">
-      <span>🏛️ BHAWANI ACADEMY DHALIARA</span>
+      <span class="brand-tag">🏛️ BHAWANI ACADEMY DHALIARA</span>
       <span>📞 Bhawani Sir: 9816116486</span>
       <span>🎯 HP POLICE | SSC | PATWARI</span>
     </div>
@@ -370,50 +304,255 @@
     </div>
   </header>
 
-  <!-- Page 1: Master Cheat Sheet -->
   <section class="cheat-sheet">
     <div class="sheet-title">🔥 SPEED, TIME & DISTANCE: SINGLE PAGE MASTER CHEAT SHEET (मुख्य सूत्र एवं ट्रिक्स)</div>
     <div class="formula-grid">
       <div class="f-card">
         <h4>1️⃣ Basic Definitions & Formulas (मूल सूत्र)</h4>
-        <p>• <b>Speed</b> = Distance / Time | <b>Distance</b> = Speed × Time | <b>Time</b> = Distance / Speed</p>
+        <p>• <b>Speed</b> = <span class="frac"><span>Distance</span><span>Time</span></span> &nbsp;|&nbsp; <b>Time</b> = <span class="frac"><span>Distance</span><span>Speed</span></span></p>
+        <p>• <b>Distance</b> = Speed × Time</p>
         <p>• 💡 <b>ट्रिक:</b> "Dost Se Time" → <b>D = S × T</b></p>
-        <p>• नियत दूरी होने पर: <b>Speed ∝ 1 / Time</b></p>
+        <p>• नियत दूरी होने पर: <b>Speed ∝ <span class="frac"><span>1</span><span>Time</span></span></b></p>
       </div>
       <div class="f-card teal">
         <h4>2️⃣ Units & Conversion (मात्रक एवं रूपांतरण)</h4>
-        <p>• km/h → m/s : <b>× 5/18</b> &nbsp;|&nbsp; m/s → km/h : <b>× 18/5</b></p>
+        <p>• km/h → m/s : <b>× <span class="frac"><span>5</span><span>18</span></span></b> &nbsp;|&nbsp; m/s → km/h : <b>× <span class="frac"><span>18</span><span>5</span></span></b></p>
         <table class="f-table">
           <tr><th>km/h</th><td>18</td><td>36</td><td>54</td><td>72</td><td>90</td><td>108</td><td>126</td></tr>
           <tr><th>m/s</th><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td><td>35</td></tr>
         </table>
-        <p style="margin-top:4px;">• <b>शॉर्टकट:</b> 18 का पहाड़ा (km/h) = 5 का पहाड़ा (m/s)</p>
+        <p>• <b>शॉर्टकट:</b> 18 का पहाड़ा (km/h) = 5 का पहाड़ा (m/s)</p>
       </div>
       <div class="f-card amber">
         <h4>3️⃣ Average Speed Concepts (औसत चाल)</h4>
-        <p>• मूल नियम: Avg Speed = <b>Total Distance / Total Time</b></p>
-        <p>• समान दूरी (दो चाल): <b>2xy / (x + y)</b></p>
-        <p>• समान दूरी (तीन चाल): <b>3xyz / (xy + yz + zx)</b></p>
-        <p>• समान समय: <b>(x + y) / 2</b> (साधारण औसत समान दूरी में नहीं लगता!)</p>
+        <p>• मूल नियम: Avg Speed = <span class="frac"><span>Total Distance</span><span>Total Time</span></span></p>
+        <p>• समान दूरी (2 चाल): <span class="frac"><span>2xy</span><span>x + y</span></span> &nbsp;|&nbsp; (3 चाल): <span class="frac"><span>3xyz</span><span>xy + yz + zx</span></span></p>
+        <p>• समान समय: <span class="frac"><span>x + y</span><span>2</span></span> &nbsp; (साधारण औसत समान दूरी में नहीं लगता!)</p>
       </div>
       <div class="f-card purple">
         <h4>4️⃣ Speed-Time Inverse & Late/Early Type</h4>
-        <p>• चाल में x% वृद्धि → समय कमी = <b>[x / (100 + x)] × 100%</b></p>
-        <p>• चाल में x% कमी → समय वृद्धि = <b>[x / (100 - x)] × 100%</b></p>
-        <p>• <b>Late / Early Distance</b> = <b>(S₁ × S₂) / |S₂ - S₁| × Time Diff (घंटों में)</b></p>
-        <p>• Late + Early (विपरीत) जुड़ेंगे | Late & Late (समान) घटेंगे।</p>
+        <p>• चाल में x% वृद्धि → समय कमी = <span class="frac"><span>x</span><span>100 + x</span></span> × 100%</p>
+        <p>• चाल में x% कमी → समय वृद्धि = <span class="frac"><span>x</span><span>100 - x</span></span> × 100%</p>
+        <p>• <b>Distance</b> = <span class="frac"><span>S₁ × S₂</span><span>|S₂ - S₁|</span></span> × Time Diff (घंटों में)</p>
+        <p>• Late + Early जुड़ेंगे | Late & Late घटेंगे।</p>
       </div>
       <div class="f-card rose">
         <h4>5️⃣ Relative Speed, Trains & Boats (ट्रेन एवं नाव-धारा)</h4>
-        <p>• विपरीत दिशा: <b>S₁ + S₂</b> | समान दिशा: <b>S₁ - S₂</b></p>
-        <p>• खंभा पार: <b>L / S</b> | प्लेटफॉर्म पार: <b>(L + P) / S</b></p>
-        <p>• दो ट्रेनें: विपरीत <b>(L₁+L₂)/(S₁+S₂)</b> | समान <b>(L₁+L₂)/(S₁-S₂)</b></p>
-        <p>• Downstream = <b>B + S</b> | Upstream = <b>B - S</b> | नाव = <b>(D+U)/2</b> | धारा = <b>(D-U)/2</b></p>
+        <p>• विपरीत दिशा: <b>S₁ + S₂</b> &nbsp;|&nbsp; समान दिशा: <b>S₁ - S₂</b></p>
+        <p>• खंभा पार: <span class="frac"><span>L</span><span>S</span></span> &nbsp;|&nbsp; प्लेटफॉर्म पार: <span class="frac"><span>L + P</span><span>S</span></span></p>
+        <p>• दो ट्रेनें: <span class="frac"><span>L₁ + L₂</span><span>S₁ ± S₂</span></span></p>
+        <p>• शांत जल नाव = <span class="frac"><span>D + U</span><span>2</span></span> &nbsp;|&nbsp; धारा = <span class="frac"><span>D - U</span><span>2</span></span></p>
       </div>
-      <div class="f-card">
+      <div class="f-card indigo">
         <h4>6️⃣ Common Mistakes & Golden Exam Tips</h4>
-        <p>❌ (x+y)/2 औसत चाल मानना | इकाइयाँ न बदलना | समान दिशा में चाल जोड़ना | प्लेटफॉर्म लंबाई न जोड़ना</p>
-        <p>✅ 1. इकाइयों की जाँच करें। 2. km/h को m/s में बदलें। 3. ट्रेन प्रश्नों में लंबाइयाँ जोड़ें। 4. मिनट को घंटे बनाएं।</p>
+        <p>❌ <span class="frac"><span>x + y</span><span>2</span></span> को समान दूरी में औसत चाल मानना।</p>
+        <p>❌ समान दिशा में चाल जोड़ना या प्लेटफॉर्म लंबाई न जोड़ना।</p>
+        <p>✅ 1. इकाइयों (km/h, m/s) की जाँच करें। 2. मिनट को घंटे बनाएं (<span class="frac"><span>min</span><span>60</span></span>)। 3. ट्रेन प्रश्नों में लंबाइयाँ जोड़ें।</p>
       </div>
     </div>
   </section>
+
+  <div class="set-header set-1"><span>📘 EXERCISE SET 1: FUNDAMENTAL & CONVERSIONS</span><span>Q1 – Q40</span></div>
+  <div class="q-list" id="set1"></div>
+  <div class="set-header set-2"><span>📗 EXERCISE SET 2: AVERAGE SPEED</span><span>Q41 – Q65</span></div>
+  <div class="q-list" id="set2"></div>
+  <div class="set-header set-3"><span>📙 EXERCISE SET 3: SPEED INCREASE / DECREASE</span><span>Q66 – Q83</span></div>
+  <div class="q-list" id="set3"></div>
+  <div class="set-header set-4"><span>📒 EXERCISE SET 4: PARTIAL SPEED & FRACTIONS</span><span>Q84 – Q91</span></div>
+  <div class="q-list" id="set4"></div>
+  <div class="set-header set-5"><span>📕 EXERCISE SET 5: LATE / EARLY TYPE</span><span>Q92 – Q110</span></div>
+  <div class="q-list" id="set5"></div>
+
+  <section class="ak-box">
+    <div class="sheet-title">🔑 OFFICIAL ANSWER KEY (उत्तरमाला) — Q1 TO Q110</div>
+    <div class="ak-grid" id="ak-grid"></div>
+    <div class="summary-box">
+      <b>📊 CHAPTER SUMMARY:</b> Set 1 (Q1–Q40) | Set 2 (Q41–Q65) | Set 3 (Q66–Q83) | Set 4 (Q84–Q91) | Set 5 (Q92–Q110) — <b>TOTAL: 110 QUESTIONS</b>
+    </div>
+  </section>
+
+  <footer>
+    🏛️ BHAWANI ACADEMY DHALIARA — Your Success Our Priority | Keep Practicing &nbsp;|&nbsp; ✈️ Telegram: @ASHLSHH &nbsp;|&nbsp; 📞 9816116486
+  </footer>
+</div>
+
+<script>
+const F = (a, b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const questions = [
+  {id:1,s:1,tag:"FUNDAMENTAL",en:"A car travels at 50 km/h. How far will it travel in 3 hours?",hi:"एक कार 50 किमी/घंटा की गति से चलती है। 3 घंटे में वह कितनी दूरी तय करेगी?",o:["100 km","150 km","200 km","250 km"],a:"B",sol:"दूरी = चाल × समय = 50 × 3 = 150 km"},
+  {id:2,s:1,tag:"FUNDAMENTAL",en:"A bus covers 180 km in 3 hours. What is its average speed?",hi:"एक बस 3 घंटे में 180 किमी तय करती है। उसकी औसत गति क्या है?",o:["50 km/h","55 km/h","60 km/h","65 km/h"],a:"C",sol:`चाल = ${F(180,3)} = 60 km/h`},
+  {id:3,s:1,tag:"FUNDAMENTAL",en:"A man walks at 4 km/h. How much time will he take to walk 10 km?",hi:"एक व्यक्ति 4 किमी/घंटा की गति से चलता है। 10 किमी चलने में उसे कितना समय लगेगा?",o:["2 hours","2.5 hours","3 hours","3.5 hours"],a:"B",sol:`समय = ${F(10,4)} = 2.5 घंटे`},
+  {id:4,s:1,tag:"CONVERSION",en:"Convert 36 km/h into m/s.",hi:"36 किमी/घंटा को मी/से में बदलें।",o:["8 m/s","10 m/s","12 m/s","15 m/s"],a:"B",sol:`36 × ${F(5,18)} = 2 × 5 = 10 m/s`},
+  {id:5,s:1,tag:"CONVERSION",en:"Convert 20 m/s into km/h.",hi:"20 मी/से को किमी/घंटा में बदलें।",o:["60 km/h","68 km/h","72 km/h","80 km/h"],a:"C",sol:`20 × ${F(18,5)} = 4 × 18 = 72 km/h`},
+  {id:6,s:1,tag:"FUNDAMENTAL",en:"A train travels at 72 km/h. How far will it travel in 2 hours?",hi:"एक ट्रेन 72 किमी/घंटा की गति से चलती है। 2 घंटे में कितनी दूरी तय करेगी?",o:["120 km","130 km","144 km","150 km"],a:"C",sol:"दूरी = 72 × 2 = 144 km"},
+  {id:7,s:1,tag:"FUNDAMENTAL",en:"A car covers 240 km in 4 hours. Find its speed.",hi:"एक कार 4 घंटे में 240 किमी तय करती है। उसकी गति ज्ञात कीजिए।",o:["50 km/h","55 km/h","60 km/h","65 km/h"],a:"C",sol:`चाल = ${F(240,4)} = 60 km/h`},
+  {id:8,s:1,tag:"FUNDAMENTAL",en:"A man walks at 5 km/h. How much time will he take to walk 15 km?",hi:"एक व्यक्ति 5 किमी/घंटा की गति से चलता है। 15 किमी चलने में कितना समय लगेगा?",o:["2 hours","3 hours","2.5 hours","3.5 hours"],a:"B",sol:`समय = ${F(15,5)} = 3 घंटे`},
+  {id:9,s:1,tag:"CONVERSION",en:"Convert 25 m/s into km/h.",hi:"25 मी/से को किमी/घंटा में बदलें।",o:["85 km/h","88 km/h","90 km/h","95 km/h"],a:"C",sol:`25 × ${F(18,5)} = 5 × 18 = 90 km/h`},
+  {id:10,s:1,tag:"FUNDAMENTAL",en:"A man runs at 6 m/s. Find the distance covered in 1 hour in kilometres.",hi:"एक व्यक्ति 6 मी/से की गति से दौड़ता है। 1 घंटे में वह कितनी दूरी तय करेगा?",o:["20 km","21.6 km","22 km","24 km"],a:"B",sol:`चाल = 6 × ${F(18,5)} = ${F(108,5)} = 21.6 km/h ⇒ दूरी = 21.6 km`},
+  {id:11,s:1,tag:"FUNDAMENTAL",en:"A bus covers 150 km in 2.5 hours. Find its speed.",hi:"एक बस 2.5 घंटे में 150 किमी तय करती है। उसकी गति ज्ञात कीजिए।",o:["55 km/h","58 km/h","60 km/h","62 km/h"],a:"C",sol:`चाल = ${F(150,2.5)} = 60 km/h`},
+  {id:12,s:1,tag:"FUNDAMENTAL",en:"A car travels at 45 km/h. How far will it travel in 4 hours?",hi:"एक कार 45 किमी/घंटा की गति से चलती है। 4 घंटे में कितनी दूरी तय करेगी?",o:["160 km","170 km","180 km","190 km"],a:"C",sol:"दूरी = 45 × 4 = 180 km"},
+  {id:13,s:1,tag:"CONVERSION",en:"Convert 90 km/h into m/s.",hi:"90 किमी/घंटा को मी/से में बदलें।",o:["20 m/s","22 m/s","25 m/s","28 m/s"],a:"C",sol:`90 × ${F(5,18)} = 5 × 5 = 25 m/s`},
+  {id:14,s:1,tag:"CONVERSION",en:"Convert 15 m/s into km/h.",hi:"15 मी/से को किमी/घंटा में बदलें।",o:["48 km/h","52 km/h","54 km/h","56 km/h"],a:"C",sol:`15 × ${F(18,5)} = 3 × 18 = 54 km/h`},
+  {id:15,s:1,tag:"FUNDAMENTAL",en:"A train travels at 60 km/h. How far will it travel in 3.5 hours?",hi:"एक ट्रेन 60 किमी/घंटा की गति से चलती है। 3.5 घंटे में कितनी दूरी तय करेगी?",o:["180 km","190 km","200 km","210 km"],a:"D",sol:"दूरी = 60 × 3.5 = 210 km"},
+  {id:16,s:1,tag:"CONVERSION",en:"A cyclist covers 36 km in 3 hours. Find the speed in m/s.",hi:"एक साइकिल चालक 3 घंटे में 36 किमी तय करता है। उसकी गति मी/से में ज्ञात कीजिए।",o:["3 m/s","3.33 m/s","4 m/s","4.5 m/s"],a:"B",sol:`चाल = ${F(36,3)} = 12 km/h = 12 × ${F(5,18)} = ${F(10,3)} = 3.33 m/s`},
+  {id:17,s:1,tag:"FUNDAMENTAL",en:"A car travels at 54 km/h. How far will it travel in 10 seconds?",hi:"एक कार 54 किमी/घंटा की गति से चलती है। 10 सेकंड में कितनी दूरी तय करेगी?",o:["120 m","150 m","180 m","200 m"],a:"B",sol:`चाल = 54 × ${F(5,18)} = 15 m/s ⇒ दूरी = 15 × 10 = 150 m`},
+  {id:18,s:1,tag:"CONVERSION",en:"Convert 108 km/h into m/s.",hi:"108 किमी/घंटा को मी/से में बदलें।",o:["25 m/s","28 m/s","30 m/s","32 m/s"],a:"C",sol:`108 × ${F(5,18)} = 6 × 5 = 30 m/s`},
+  {id:19,s:1,tag:"CONVERSION",en:"Convert 12 m/s into km/h.",hi:"12 मी/से को किमी/घंटा में बदलें।",o:["40 km/h","42 km/h","43.2 km/h","45 km/h"],a:"C",sol:`12 × ${F(18,5)} = ${F(216,5)} = 43.2 km/h`},
+  {id:20,s:1,tag:"CONVERSION",en:"Convert 54 km/h into m/s.",hi:"54 किमी/घंटा को मी/से में बदलें।",o:["12 m/s","15 m/s","18 m/s","20 m/s"],a:"C",sol:`54 × ${F(5,18)} = 3 × 5 = 15 m/s`},
+  {id:21,s:1,tag:"FUNDAMENTAL",en:"A bus covers 210 km in 3.5 hours. Find its speed.",hi:"एक बस 3.5 घंटे में 210 किमी तय करती है। उसकी गति ज्ञात कीजिए।",o:["55 km/h","60 km/h","65 km/h","70 km/h"],a:"B",sol:`चाल = ${F(210,3.5)} = 60 km/h`},
+  {id:22,s:1,tag:"FUNDAMENTAL",en:"A train travels at 90 km/h. How far will it travel in 1 hour 20 minutes?",hi:"एक ट्रेन 90 किमी/घंटा की गति से चलती है। 1 घंटे 20 मिनट में कितनी दूरी तय करेगी?",o:["110 km","115 km","120 km","125 km"],a:"C",sol:`समय = 1 + ${F(20,60)} = ${F(4,3)} hr ⇒ दूरी = 90 × ${F(4,3)} = 120 km`},
+  {id:23,s:1,tag:"CONVERSION",en:"Convert 72 km/h into m/s.",hi:"72 किमी/घंटा को मी/से में बदलें।",o:["18 m/s","20 m/s","22 m/s","24 m/s"],a:"B",sol:`72 × ${F(5,18)} = 4 × 5 = 20 m/s`},
+  {id:24,s:1,tag:"CONVERSION",en:"Convert 30 m/s into km/h.",hi:"30 मी/से को किमी/घंटा में बदलें।",o:["100 km/h","105 km/h","108 km/h","110 km/h"],a:"C",sol:`30 × ${F(18,5)} = 6 × 18 = 108 km/h`},
+  {id:25,s:1,tag:"FUNDAMENTAL",en:"A car travels at 36 km/h. How far will it travel in 25 seconds?",hi:"एक कार 36 किमी/घंटा की गति से चलती है। 25 सेकंड में कितनी दूरी तय करेगी?",o:["200 m","220 m","240 m","250 m"],a:"D",sol:`चाल = 36 × ${F(5,18)} = 10 m/s ⇒ दूरी = 10 × 25 = 250 m`},
+  {id:26,s:1,tag:"FUNDAMENTAL",en:"A man runs at 8 m/s. How far will he travel in 30 minutes?",hi:"एक व्यक्ति 8 मी/से की गति से दौड़ता है। 30 मिनट में कितनी दूरी तय करेगा?",o:["12 km","14.4 km","15 km","16 km"],a:"B",sol:`दूरी = 8 × (30 × 60) = 14400 m = 14.4 km`},
+  {id:27,s:1,tag:"CONVERSION",en:"A train travels at 126 km/h. Find its speed in m/s.",hi:"एक ट्रेन 126 किमी/घंटा की गति से चलती है। उसकी गति मी/से में ज्ञात कीजिए।",o:["30 m/s","32 m/s","35 m/s","38 m/s"],a:"C",sol:`126 × ${F(5,18)} = 7 × 5 = 35 m/s`},
+  {id:28,s:1,tag:"FUNDAMENTAL",en:"A bus covers 270 km in 5 hours. Find its speed.",hi:"एक बस 5 घंटे में 270 किमी तय करती है। उसकी गति ज्ञात कीजिए।",o:["50 km/h","52 km/h","54 km/h","56 km/h"],a:"C",sol:`चाल = ${F(270,5)} = 54 km/h`},
+  {id:29,s:1,tag:"FUNDAMENTAL",en:"A car travels at 55 km/h. How far will it travel in 4 hours?",hi:"एक कार 55 किमी/घंटा की गति से चलती है। 4 घंटे में कितनी दूरी तय करेगी?",o:["200 km","210 km","220 km","230 km"],a:"C",sol:"दूरी = 55 × 4 = 220 km"},
+  {id:30,s:1,tag:"FUNDAMENTAL",en:"A bus covers 240 km in 4 hours. Find its average speed.",hi:"एक बस 4 घंटे में 240 किमी तय करती है। उसकी औसत गति ज्ञात कीजिए।",o:["55 km/h","58 km/h","60 km/h","62 km/h"],a:"C",sol:`औसत चाल = ${F(240,4)} = 60 km/h`},
+  {id:31,s:1,tag:"CONVERSION",en:"Convert 45 km/h into m/s.",hi:"45 किमी/घंटा को मी/से में बदलें।",o:["10.5 m/s","11.5 m/s","12.5 m/s","13.5 m/s"],a:"C",sol:`45 × ${F(5,18)} = ${F(25,2)} = 12.5 m/s`},
+  {id:32,s:1,tag:"CONVERSION",en:"Convert 40 m/s into km/h.",hi:"40 मी/से को किमी/घंटा में बदलें।",o:["140 km/h","142 km/h","144 km/h","146 km/h"],a:"C",sol:`40 × ${F(18,5)} = 8 × 18 = 144 km/h`},
+  {id:33,s:1,tag:"FUNDAMENTAL",en:"A train travels at 84 km/h. How far will it travel in 2.5 hours?",hi:"एक ट्रेन 84 किमी/घंटा की गति से चलती है। 2.5 घंटे में कितनी दूरी तय करेगी?",o:["200 km","205 km","210 km","215 km"],a:"C",sol:"दूरी = 84 × 2.5 = 210 km"},
+  {id:34,s:1,tag:"FUNDAMENTAL",en:"A man walks at 6 km/h. How much time will he take to walk 21 km?",hi:"एक व्यक्ति 6 किमी/घंटा की गति से चलता है। 21 किमी चलने में कितना समय लगेगा?",o:["3 hours","3.5 hours","4 hours","4.5 hours"],a:"B",sol:`समय = ${F(21,6)} = 3.5 घंटे`},
+  {id:35,s:1,tag:"CONVERSION",en:"Convert 135 km/h into m/s.",hi:"135 किमी/घंटा को मी/से में बदलें।",o:["35 m/s","36 m/s","37.5 m/s","40 m/s"],a:"C",sol:`135 × ${F(5,18)} = ${F(75,2)} = 37.5 m/s`},
+  {id:36,s:1,tag:"CONVERSION",en:"Convert 18 m/s into km/h.",hi:"18 मी/से को किमी/घंटा में बदलें।",o:["60 km/h","62 km/h","64.8 km/h","66 km/h"],a:"C",sol:`18 × ${F(18,5)} = ${F(324,5)} = 64.8 km/h`},
+  {id:37,s:1,tag:"FUNDAMENTAL",en:"A car travels at 48 km/h. How far will it travel in 25 seconds?",hi:"एक कार 48 किमी/घंटा की गति से चलती है। 25 सेकंड में कितनी दूरी तय करेगी?",o:["300 m","320 m","333.33 m","350 m"],a:"C",sol:`चाल = 48 × ${F(5,18)} = ${F(40,3)} m/s ⇒ दूरी = ${F(40,3)} × 25 = 333.33 m`},
+  {id:38,s:1,tag:"CONVERSION",en:"A cyclist covers 48 km in 4 hours. Find the speed in m/s.",hi:"एक साइकिल चालक 4 घंटे में 48 किमी तय करता है। उसकी गति मी/से में ज्ञात कीजिए।",o:["3 m/s","3.33 m/s","4 m/s","4.5 m/s"],a:"B",sol:`चाल = ${F(48,4)} = 12 km/h = 12 × ${F(5,18)} = 3.33 m/s`},
+  {id:39,s:1,tag:"FUNDAMENTAL",en:"A bus covers 195 km in 3 hours 15 minutes. Find its speed.",hi:"एक बस 3 घंटे 15 मिनट में 195 किमी तय करती है। उसकी गति ज्ञात कीजिए।",o:["55 km/h","58 km/h","60 km/h","62 km/h"],a:"C",sol:`समय = 3 + ${F(15,60)} = ${F(13,4)} hr ⇒ चाल = ${F("195 × 4",13)} = 60 km/h`},
+  {id:40,s:1,tag:"FUNDAMENTAL",en:"A man runs at 9 m/s. How far will he travel in 40 minutes?",hi:"एक व्यक्ति 9 मी/से की गति से दौड़ता है। 40 मिनट में कितनी दूरी तय करेगा?",o:["18.6 km","20 km","21.6 km","22 km"],a:"C",sol:`दूरी = 9 × (40 × 60) = 21600 m = 21.6 km`},
+  {id:41,s:2,tag:"AVERAGE SPEED",en:"A man covers 40 km at 20 km/h and returns at 10 km/h. Find the average speed.",hi:"एक व्यक्ति 40 किमी 20 किमी/घंटा से तय करता है और 10 किमी/घंटा से वापस आता है। औसत गति ज्ञात कीजिए।",o:["12 km/h","13.33 km/h","14 km/h","15 km/h"],a:"B",sol:`Avg = ${F("2×20×10","20+10")} = ${F(400,30)} = 13.33 km/h`},
+  {id:42,s:2,tag:"AVERAGE SPEED",en:"A car travels half the distance at 30 km/h and half at 50 km/h. Find the average speed.",hi:"एक कार आधी दूरी 30 किमी/घंटा और आधी 50 किमी/घंटा से तय करती है। औसत गति ज्ञात कीजिए।",o:["36 km/h","37.5 km/h","38 km/h","40 km/h"],a:"B",sol:`Avg = ${F("2×30×50","30+50")} = ${F(3000,80)} = 37.5 km/h`},
+  {id:43,s:2,tag:"AVERAGE SPEED",en:"A man covers 60 km at 30 km/h and returns at 20 km/h. Find the average speed.",hi:"एक व्यक्ति 60 किमी 30 किमी/घंटा से तय करता है और 20 किमी/घंटा से वापस आता है। औसत गति ज्ञात कीजिए।",o:["22 km/h","24 km/h","25 km/h","26 km/h"],a:"B",sol:`Avg = ${F("2×30×20","30+20")} = ${F(1200,50)} = 24 km/h`},
+  {id:44,s:2,tag:"AVERAGE SPEED",en:"A car travels half the distance at 40 km/h and half at 60 km/h. Find the average speed.",hi:"एक कार आधी दूरी 40 किमी/घंटा और आधी 60 किमी/घंटा से तय करती है। औसत गति ज्ञात कीजिए।",o:["45 km/h","46 km/h","48 km/h","50 km/h"],a:"C",sol:`Avg = ${F("2×40×60","40+60")} = ${F(4800,100)} = 48 km/h`},
+  {id:45,s:2,tag:"AVERAGE SPEED",en:"A man covers 80 km at 40 km/h and returns at 60 km/h. Find the average speed.",hi:"एक व्यक्ति 80 किमी 40 किमी/घंटा से तय करता है और 60 किमी/घंटा से वापस आता है। औसत गति ज्ञात कीजिए।",o:["44 km/h","46 km/h","48 km/h","50 km/h"],a:"C",sol:`Avg = ${F("2×40×60","40+60")} = 48 km/h`},
+  {id:46,s:2,tag:"AVERAGE SPEED",en:"A car travels half the distance at 25 km/h and half at 75 km/h. Find the average speed.",hi:"एक कार आधी दूरी 25 किमी/घंटा और आधी 75 किमी/घंटा से तय करती है। औसत गति ज्ञात कीजिए।",o:["35 km/h","36 km/h","37.5 km/h","40 km/h"],a:"C",sol:`Avg = ${F("2×25×75","25+75")} = ${F(3750,100)} = 37.5 km/h`},
+  {id:47,s:2,tag:"AVERAGE SPEED",en:"A man covers 100 km at 50 km/h and returns at 25 km/h. Find the average speed.",hi:"एक व्यक्ति 100 किमी 50 किमी/घंटा से तय करता है और 25 किमी/घंटा से वापस आता है। औसत गति ज्ञात कीजिए।",o:["30 km/h","32 km/h","33.33 km/h","35 km/h"],a:"C",sol:`Avg = ${F("2×50×25","50+25")} = ${F(2500,75)} = 33.33 km/h`},
+  {id:48,s:2,tag:"AVERAGE SPEED",en:"A car travels half the distance at 20 km/h and half at 30 km/h. Find the average speed.",hi:"एक कार आधी दूरी 20 किमी/घंटा और आधी 30 किमी/घंटा से तय करती है। औसत गति ज्ञात कीजिए।",o:["22 km/h","24 km/h","25 km/h","26 km/h"],a:"B",sol:`Avg = ${F("2×20×30","20+30")} = ${F(1200,50)} = 24 km/h`},
+  {id:49,s:2,tag:"AVERAGE SPEED",en:"A man covers 120 km at 60 km/h and returns at 40 km/h. Find the average speed.",hi:"एक व्यक्ति 120 किमी 60 किमी/घंटा से तय करता है और 40 किमी/घंटा से वापस आता है। औसत गति ज्ञात कीजिए।",o:["45 km/h","46 km/h","48 km/h","50 km/h"],a:"C",sol:`Avg = ${F("2×60×40","60+40")} = 48 km/h`},
+  {id:50,s:2,tag:"AVERAGE SPEED",en:"A car travels half the distance at 15 km/h and half at 45 km/h. Find the average speed.",hi:"एक कार आधी दूरी 15 किमी/घंटा और आधी 45 किमी/घंटा से तय करती है। औसत गति ज्ञात कीजिए।",o:["20 km/h","22.5 km/h","24 km/h","25 km/h"],a:"B",sol:`Avg = ${F("2×15×45","15+45")} = ${F(1350,60)} = 22.5 km/h`},
+  {id:51,s:2,tag:"AVERAGE SPEED",en:"A train covers the first half at 40 km/h and the second half at 60 km/h. Find the average speed.",hi:"एक ट्रेन पहली आधी दूरी 40 किमी/घंटा और दूसरी आधी 60 किमी/घंटा से तय करती है। औसत गति ज्ञात कीजिए।",o:["45 km/h","46 km/h","48 km/h","50 km/h"],a:"C",sol:`Avg = ${F("2×40×60","40+60")} = 48 km/h`},
+  {id:52,s:2,tag:"AVERAGE SPEED",en:"A man covers 30 km at 15 km/h and returns at 10 km/h. Find the average speed.",hi:"एक व्यक्ति 30 किमी 15 किमी/घंटा से तय करता है और 10 किमी/घंटा से वापस आता है। औसत गति ज्ञात कीजिए।",o:["11 km/h","12 km/h","13 km/h","14 km/h"],a:"B",sol:`Avg = ${F("2×15×10","15+10")} = ${F(300,25)} = 12 km/h`},
+  {id:53,s:2,tag:"AVERAGE SPEED",en:"A car travels half the distance at 35 km/h and half at 45 km/h. Find the average speed.",hi:"एक कार आधी दूरी 35 किमी/घंटा और आधी 45 किमी/घंटा से तय करती है। औसत गति ज्ञात कीजिए।",o:["38 km/h","39 km/h","39.375 km/h","40 km/h"],a:"C",sol:`Avg = ${F("2×35×45","35+45")} = ${F(3150,80)} = 39.375 km/h`},
+  {id:54,s:2,tag:"AVERAGE SPEED",en:"A man covers 90 km at 45 km/h and returns at 30 km/h. Find the average speed.",hi:"एक व्यक्ति 90 किमी 45 किमी/घंटा से तय करता है और 30 किमी/घंटा से वापस आता है। औसत गति ज्ञात कीजिए।",o:["34 km/h","35 km/h","36 km/h","37 km/h"],a:"C",sol:`Avg = ${F("2×45×30","45+30")} = ${F(2700,75)} = 36 km/h`},
+  {id:55,s:2,tag:"AVERAGE SPEED",en:"A car travels half the distance at 12 km/h and half at 24 km/h. Find the average speed.",hi:"एक कार आधी दूरी 12 किमी/घंटा और आधी 24 किमी/घंटा से तय करती है। औसत गति ज्ञात कीजिए।",o:["14 km/h","15 km/h","16 km/h","18 km/h"],a:"C",sol:`Avg = ${F("2×12×24","12+24")} = ${F(576,36)} = 16 km/h`},
+  {id:56,s:2,tag:"AVERAGE SPEED",en:"A man covers 150 km at 75 km/h and returns at 50 km/h. Find the average speed.",hi:"एक व्यक्ति 150 किमी 75 किमी/घंटा से तय करता है और 50 किमी/घंटा से वापस आता है। औसत गति ज्ञात कीजिए।",o:["55 km/h","58 km/h","60 km/h","62 km/h"],a:"C",sol:`Avg = ${F("2×75×50","75+50")} = ${F(7500,125)} = 60 km/h`},
+  {id:57,s:2,tag:"AVERAGE SPEED",en:"A car travels half the distance at 10 km/h and half at 20 km/h. Find the average speed.",hi:"एक कार आधी दूरी 10 किमी/घंटा और आधी 20 किमी/घंटा से तय करती है। औसत गति ज्ञात कीजिए।",o:["12 km/h","13.33 km/h","14 km/h","15 km/h"],a:"B",sol:`Avg = ${F("2×10×20","10+20")} = ${F(400,30)} = 13.33 km/h`},
+  {id:58,s:2,tag:"AVERAGE SPEED",en:"A man covers 50 km at 25 km/h and returns at 20 km/h. Find the average speed.",hi:"एक व्यक्ति 50 किमी 25 किमी/घंटा से तय करता है और 20 किमी/घंटा से वापस आता है। औसत गति ज्ञात कीजिए।",o:["22 km/h","22.22 km/h","24 km/h","25 km/h"],a:"B",sol:`Avg = ${F("2×25×20","25+20")} = ${F(1000,45)} = 22.22 km/h`},
+  {id:59,s:2,tag:"AVERAGE SPEED",en:"A car travels half the distance at 45 km/h and half at 55 km/h. Find the average speed.",hi:"एक कार आधी दूरी 45 किमी/घंटा और आधी 55 किमी/घंटा से तय करती है। औसत गति ज्ञात कीजिए।",o:["48 km/h","49 km/h","49.5 km/h","50 km/h"],a:"C",sol:`Avg = ${F("2×45×55","45+55")} = ${F(4950,100)} = 49.5 km/h`},
+  {id:60,s:2,tag:"AVERAGE SPEED",en:"A man covers 70 km at 35 km/h and returns at 25 km/h. Find the average speed.",hi:"एक व्यक्ति 70 किमी 35 किमी/घंटा से तय करता है और 25 किमी/घंटा से वापस आता है। औसत गति ज्ञात कीजिए।",o:["28 km/h","29.17 km/h","30 km/h","31 km/h"],a:"B",sol:`Avg = ${F("2×35×25","35+25")} = ${F(1750,60)} = 29.17 km/h`},
+  {id:61,s:2,tag:"AVERAGE SPEED",en:"A car travels half the distance at 60 km/h and half at 80 km/h. Find the average speed.",hi:"एक कार आधी दूरी 60 किमी/घंटा और आधी 80 किमी/घंटा से तय करती है। औसत गति ज्ञात कीजिए।",o:["65 km/h","68 km/h","68.57 km/h","70 km/h"],a:"C",sol:`Avg = ${F("2×60×80","60+80")} = ${F(9600,140)} = 68.57 km/h`},
+  {id:62,s:2,tag:"AVERAGE SPEED",en:"A man covers 90 km at 45 km/h and returns at 60 km/h. Find the average speed.",hi:"एक व्यक्ति 90 किमी 45 किमी/घंटा से तय करता है और 60 किमी/घंटा से वापस आता है। औसत गति ज्ञात कीजिए।",o:["50 km/h","51.43 km/h","52 km/h","54 km/h"],a:"B",sol:`Avg = ${F("2×45×60","45+60")} = ${F(5400,105)} = 51.43 km/h`},
+  {id:63,s:2,tag:"AVERAGE SPEED",en:"A car travels half the distance at 30 km/h and half at 70 km/h. Find the average speed.",hi:"एक कार आधी दूरी 30 किमी/घंटा और आधी 70 किमी/घंटा से तय करती है। औसत गति ज्ञात कीजिए।",o:["40 km/h","42 km/h","44 km/h","45 km/h"],a:"B",sol:`Avg = ${F("2×30×70","30+70")} = ${F(4200,100)} = 42 km/h`},
+  {id:64,s:2,tag:"AVERAGE SPEED",en:"A man covers 110 km at 55 km/h and returns at 44 km/h. Find the average speed.",hi:"एक व्यक्ति 110 किमी 55 किमी/घंटा से तय करता है और 44 किमी/घंटा से वापस आता है। औसत गति ज्ञात कीजिए।",o:["48 km/h","48.89 km/h","50 km/h","52 km/h"],a:"B",sol:`Avg = ${F("2×55×44","55+44")} = ${F(4840,99)} = 48.89 km/h`},
+  {id:65,s:2,tag:"AVERAGE SPEED",en:"A car travels half the distance at 50 km/h and half at 70 km/h. Find the average speed.",hi:"एक कार आधी दूरी 50 किमी/घंटा और आधी 70 किमी/घंटा से तय करती है। औसत गति ज्ञात कीजिए।",o:["55 km/h","56 km/h","58.33 km/h","60 km/h"],a:"C",sol:`Avg = ${F("2×50×70","50+70")} = ${F(7000,120)} = 58.33 km/h`},
+  {id:66,s:3,tag:"SPEED-TIME",en:"A car covers a distance in 8 hours at 45 km/h. To cover the same distance in 6 hours, what should be its speed?",hi:"एक कार 45 किमी/घंटा से 8 घंटे में एक दूरी तय करती है। वही दूरी 6 घंटे में तय करने के लिए उसकी गति कितनी होनी चाहिए?",o:["50 km/h","55 km/h","60 km/h","65 km/h"],a:"C",sol:`दूरी = 45 × 8 = 360 km ⇒ नई चाल = ${F(360,6)} = 60 km/h`},
+  {id:67,s:3,tag:"SPEED-TIME",en:"A man walking at 3/4 of his usual speed reaches office 15 minutes late. Find his usual time.",hi:"एक व्यक्ति अपनी सामान्य गति की 3/4 गति से चलकर कार्यालय 15 मिनट देरी से पहुँचता है। उसका सामान्य समय ज्ञात कीजिए।",o:["30 min","45 min","60 min","75 min"],a:"B",sol:`ट्रिक: ${F(3,"4-3")} × 15 = 3 × 15 = 45 min`},
+  {id:68,s:3,tag:"SPEED-TIME",en:"A person travels from P to Q at 40 km/h and returns at 60 km/h. The total time is 5 hours. Find the distance PQ.",hi:"एक व्यक्ति P से Q तक 40 किमी/घंटा और वापस 60 किमी/घंटा से यात्रा करता है। कुल समय 5 घंटे है। PQ की दूरी ज्ञात कीजिए।",o:["100 km","120 km","140 km","150 km"],a:"B",sol:`D = ${F("40×60","40+60")} × 5 = 24 × 5 = 120 km`},
+  {id:69,s:3,tag:"PERCENTAGE CHANGE",en:"If speed increases by 20%, by what percentage does time decrease?",hi:"यदि गति 20% बढ़ जाए, तो समय कितने प्रतिशत घटेगा?",o:["16.67%","20%","25%","30%"],a:"A",sol:`कमी = ${F(20,"100+20")} × 100 = ${F(20,120)} × 100 = 16.67%`},
+  {id:70,s:3,tag:"SPEED-TIME",en:"A car covers a distance in 5 hours at 60 km/h. If its speed becomes 75 km/h, find the new time.",hi:"एक कार 60 किमी/घंटा से 5 घंटे में दूरी तय करती है। यदि उसकी गति 75 किमी/घंटा हो जाए, तो नया समय ज्ञात कीजिए।",o:["3 hours","3.5 hours","4 hours","4.5 hours"],a:"C",sol:`नया समय = ${F("60×5",75)} = 4 घंटे`},
+  {id:71,s:3,tag:"SPEED-TIME",en:"A man covers a distance in 6 hours at 50 km/h. If he wants to cover it in 5 hours, what should be his speed?",hi:"एक व्यक्ति 50 किमी/घंटा से 6 घंटे में दूरी तय करता है। यदि वह वही दूरी 5 घंटे में तय करना चाहता है, तो उसकी गति कितनी होनी चाहिए?",o:["55 km/h","58 km/h","60 km/h","62 km/h"],a:"C",sol:`नई चाल = ${F("50×6",5)} = 60 km/h`},
+  {id:72,s:3,tag:"LATE/EARLY",en:"A train travels at 80 km/h and reaches 10 minutes late. If it travels at 90 km/h, it reaches 5 minutes early. Find the distance.",hi:"एक ट्रेन 80 किमी/घंटा से चलकर 10 मिनट देरी से पहुँचती है। यदि वह 90 किमी/घंटा से चले, तो 5 मिनट जल्दी पहुँचती है। दूरी ज्ञात कीजिए।",o:["150 km","160 km","170 km","180 km"],a:"D",sol:`D = ${F("80×90","90-80")} × ${F("10+5",60)} = 720 × ${F(15,60)} = 180 km`},
+  {id:73,s:3,tag:"SPEED-TIME",en:"A car travels at 3/5 of its usual speed and takes 2 hours more. Find its usual time.",hi:"एक कार अपनी सामान्य गति की 3/5 गति से चलती है और 2 घंटे अधिक लेती है। उसका सामान्य समय ज्ञात कीजिए।",o:["2 hours","3 hours","4 hours","5 hours"],a:"B",sol:`ट्रिक: ${F(3,"5-3")} × 2 = 3 घंटे`},
+  {id:74,s:3,tag:"PERCENTAGE CHANGE",en:"If speed decreases by 25%, by what percentage does time increase?",hi:"यदि गति 25% घट जाए, तो समय कितने प्रतिशत बढ़ेगा?",o:["25%","30%","33.33%","35%"],a:"C",sol:`वृद्धि = ${F(25,"100-25")} × 100 = ${F(25,75)} × 100 = 33.33%`},
+  {id:75,s:3,tag:"SPEED-TIME",en:"A man covers 60 km in 1 hour 30 minutes. If his speed is reduced by 10 km/h, find the new time.",hi:"एक व्यक्ति 60 किमी 1 घंटे 30 मिनट में तय करता है। यदि उसकी गति 10 किमी/घंटा घट जाए, तो नया समय ज्ञात कीजिए।",o:["1.5 hours","1.75 hours","1.8 hours","2 hours"],a:"D",sol:`चाल = ${F(60,1.5)} = 40 km/h ⇒ नई चाल = 30 ⇒ समय = ${F(60,30)} = 2 घंटे`},
+  {id:76,s:3,tag:"SPEED-TIME",en:"A car covers a distance in 4 hours at 45 km/h. If its speed increases by 15 km/h, find the new time.",hi:"एक कार 45 किमी/घंटा से 4 घंटे में दूरी तय करती है। यदि उसकी गति 15 किमी/घंटा बढ़ जाए, तो नया समय ज्ञात कीजिए।",o:["2 hours","2.5 hours","3 hours","3.5 hours"],a:"C",sol:`नया समय = ${F("45×4",60)} = 3 घंटे`},
+  {id:77,s:3,tag:"SPEED-TIME",en:"A person walking at 5/6 of his usual speed is 10 minutes late. Find his usual time.",hi:"एक व्यक्ति अपनी सामान्य गति की 5/6 गति से चलकर 10 मिनट देरी से पहुँचता है। उसका सामान्य समय ज्ञात कीजिए।",o:["40 min","50 min","60 min","70 min"],a:"B",sol:`ट्रिक: ${F(5,"6-5")} × 10 = 50 min`},
+  {id:78,s:3,tag:"SPEED-TIME",en:"A train covers a distance in 3 hours at 70 km/h. If its speed becomes 105 km/h, find the new time.",hi:"एक ट्रेन 70 किमी/घंटा से 3 घंटे में दूरी तय करती है। यदि उसकी गति 105 किमी/घंटा हो जाए, तो नया समय ज्ञात कीजिए।",o:["1.5 hours","2 hours","2.5 hours","3 hours"],a:"B",sol:`नया समय = ${F("70×3",105)} = 2 घंटे`},
+  {id:79,s:3,tag:"SPEED-TIME",en:"A car covers a distance in 6 hours at 50 km/h. To cover the same distance in 5 hours, what should be its speed?",hi:"एक कार 50 किमी/घंटा से 6 घंटे में दूरी तय करती है। वही दूरी 5 घंटे में तय करने के लिए उसकी गति कितनी होनी चाहिए?",o:["55 km/h","58 km/h","60 km/h","62 km/h"],a:"C",sol:`नई चाल = ${F("50×6",5)} = 60 km/h`},
+  {id:80,s:3,tag:"SPEED-TIME",en:"A man walking at 4/5 of his usual speed reaches office 12 minutes late. Find his usual time.",hi:"एक व्यक्ति अपनी सामान्य गति की 4/5 गति से चलकर कार्यालय 12 मिनट देरी से पहुँचता है। उसका सामान्य समय ज्ञात कीजिए।",o:["40 min","45 min","48 min","50 min"],a:"C",sol:`ट्रिक: ${F(4,"5-4")} × 12 = 48 min`},
+  {id:81,s:3,tag:"SPEED-TIME",en:"A person travels from P to Q at 30 km/h and returns at 45 km/h. The total time is 5 hours. Find the distance PQ.",hi:"एक व्यक्ति P से Q तक 30 किमी/घंटा और वापस 45 किमी/घंटा से यात्रा करता है। कुल समय 5 घंटे है। PQ की दूरी ज्ञात कीजिए।",o:["80 km","90 km","100 km","110 km"],a:"B",sol:`D = ${F("30×45","30+45")} × 5 = 18 × 5 = 90 km`},
+  {id:82,s:3,tag:"PERCENTAGE CHANGE",en:"If speed increases by 25%, by what percentage does time decrease?",hi:"यदि गति 25% बढ़ जाए, तो समय कितने प्रतिशत घटेगा?",o:["15%","18%","20%","25%"],a:"C",sol:`कमी = ${F(25,"100+25")} × 100 = 20%`},
+  {id:83,s:3,tag:"LATE/EARLY",en:"A train travels at 60 km/h and reaches 15 minutes late. If it travels at 75 km/h, it reaches 5 minutes early. Find the distance.",hi:"एक ट्रेन 60 किमी/घंटा से चलकर 15 मिनट देरी से पहुँचती है। यदि वह 75 किमी/घंटा से चले, तो 5 मिनट जल्दी पहुँचती है। दूरी ज्ञात कीजिए।",o:["80 km","90 km","100 km","120 km"],a:"C",sol:`D = ${F("60×75","75-60")} × ${F("15+5",60)} = 300 × ${F(20,60)} = 100 km`},
+  {id:84,s:4,tag:"PARTIAL SPEED",en:"A man travels 1/3 of the distance at 20 km/h, 1/3 at 30 km/h, and 1/3 at 60 km/h. Find the average speed.",hi:"एक व्यक्ति 1/3 दूरी 20 किमी/घंटा, 1/3 दूरी 30 किमी/घंटा तथा 1/3 दूरी 60 किमी/घंटा से तय करता है। औसत गति ज्ञात कीजिए।",o:["30 km/h","20 km/h","35 km/h","40 km/h"],a:"A",sol:`Avg = ${F("3×20×30×60","600+1800+1200")} = ${F(108000,3600)} = 30 km/h`},
+  {id:85,s:4,tag:"PARTIAL SPEED",en:"A car travels for the first 2 hours at 40 km/h, next 2 hours at 50 km/h and next 1 hour at 60 km/h. Find the average speed.",hi:"एक कार पहले 2 घंटे 40 किमी/घंटा, अगले 2 घंटे 50 किमी/घंटा तथा अगले 1 घंटे 60 किमी/घंटा से चलती है। औसत गति ज्ञात कीजिए।",o:["46 km/h","48 km/h","50 km/h","52 km/h"],a:"B",sol:`Avg = ${F("80+100+60","2+2+1")} = ${F(240,5)} = 48 km/h`},
+  {id:86,s:4,tag:"PARTIAL SPEED",en:"A man travels half the distance at 20 km/h and half at 30 km/h. Find the average speed.",hi:"एक व्यक्ति आधी दूरी 20 किमी/घंटा और आधी दूरी 30 किमी/घंटा से तय करता है। औसत गति ज्ञात कीजिए।",o:["22 km/h","24 km/h","25 km/h","26 km/h"],a:"B",sol:`Avg = ${F("2×20×30","20+30")} = 24 km/h`},
+  {id:87,s:4,tag:"PARTIAL SPEED",en:"A train travels 1/4 of the distance at 30 km/h, 1/4 at 40 km/h, and 1/2 at 60 km/h. Find the average speed.",hi:"एक ट्रेन 1/4 दूरी 30 किमी/घंटा, 1/4 दूरी 40 किमी/घंटा तथा 1/2 दूरी 60 किमी/घंटा से तय करती है। औसत गति ज्ञात कीजिए।",o:["40 km/h","42 km/h","44 km/h","46 km/h"],a:"C",sol:`कुल दूरी 120 km मानें ⇒ समय = ${F(30,30)}+${F(30,40)}+${F(60,60)} = 2.75 hr ⇒ Avg ≈ 43.6 ≈ 44 km/h`},
+  {id:88,s:4,tag:"PARTIAL SPEED",en:"A car covers 1/3 of the distance at 30 km/h, 1/3 at 45 km/h, and 1/3 at 90 km/h. Find the average speed.",hi:"एक कार 1/3 दूरी 30 किमी/घंटा, 1/3 दूरी 45 किमी/घंटा तथा 1/3 दूरी 90 किमी/घंटा से तय करती है। औसत गति ज्ञात कीजिए।",o:["40 km/h","42 km/h","45 km/h","48 km/h"],a:"C",sol:`कुल दूरी 270 km मानें ⇒ समय = 3+2+1 = 6 hr ⇒ Avg = ${F(270,6)} = 45 km/h`},
+  {id:89,s:4,tag:"PARTIAL SPEED",en:"A man travels 2/5 of the distance at 20 km/h and 3/5 at 30 km/h. Find the average speed.",hi:"एक व्यक्ति 2/5 दूरी 20 किमी/घंटा और 3/5 दूरी 30 किमी/घंटा से तय करता है। औसत गति ज्ञात कीजिए।",o:["24 km/h","25 km/h","26 km/h","27 km/h"],a:"B",sol:`कुल दूरी 100 km मानें ⇒ समय = ${F(40,20)}+${F(60,30)} = 4 hr ⇒ Avg = ${F(100,4)} = 25 km/h`},
+  {id:90,s:4,tag:"PARTIAL SPEED",en:"A man travels 1/3 of the distance at 15 km/h, 1/3 at 30 km/h, and 1/3 at 45 km/h. Find the average speed.",hi:"एक व्यक्ति 1/3 दूरी 15 किमी/घंटा, 1/3 दूरी 30 किमी/घंटा तथा 1/3 दूरी 45 किमी/घंटा से तय करता है। औसत गति ज्ञात कीजिए।",o:["20 km/h","22 km/h","24 km/h","24.55 km/h"],a:"D",sol:`कुल दूरी 270 km मानें ⇒ समय = 6+3+2 = 11 hr ⇒ Avg = ${F(270,11)} = 24.55 km/h`},
+  {id:91,s:4,tag:"PARTIAL SPEED",en:"A car travels for the first 3 hours at 40 km/h and the next 2 hours at 60 km/h. Find the average speed.",hi:"एक कार पहले 3 घंटे 40 किमी/घंटा और अगले 2 घंटे 60 किमी/घंटा से चलती है। औसत गति ज्ञात कीजिए।",o:["46 km/h","48 km/h","50 km/h","52 km/h"],a:"B",sol:`Avg = ${F("120+120","3+2")} = ${F(240,5)} = 48 km/h`},
+  {id:92,s:5,tag:"LATE/EARLY",en:"A man walks at 10 km/h and reaches 10 minutes late. If he walks at 20 km/h, he reaches 15 minutes early. Find the total distance.",hi:"एक व्यक्ति 10 किमी/घंटा से चलता है और 10 मिनट देरी से पहुँचता है। यदि वह 20 किमी/घंटा से चले, तो 15 मिनट जल्दी पहुँचता है। कुल दूरी ज्ञात कीजिए।",o:["5 km","6 km","7.5 km","8.33 km"],a:"D",sol:`D = ${F("10×20","20-10")} × ${F(25,60)} = ${F(50,6)} = 8.33 km`},
+  {id:93,s:5,tag:"LATE/EARLY",en:"A man walks at 12 km/h and reaches 20 minutes late. If he walks at 18 km/h, he reaches 10 minutes early. Find the total distance.",hi:"एक व्यक्ति 12 किमी/घंटा से चलता है और 20 मिनट देरी से पहुँचता है। यदि वह 18 किमी/घंटा से चले, तो 10 मिनट जल्दी पहुँचता है। कुल दूरी ज्ञात कीजिए।",o:["15 km","18 km","20 km","24 km"],a:"B",sol:`D = ${F("12×18","18-12")} × ${F(30,60)} = 36 × ${F(1,2)} = 18 km`},
+  {id:94,s:5,tag:"LATE/EARLY",en:"A man walks at 15 km/h and reaches 15 minutes late. If he walks at 20 km/h, he reaches 5 minutes early. Find the total distance.",hi:"एक व्यक्ति 15 किमी/घंटा से चलता है और 15 मिनट देरी से पहुँचता है। यदि वह 20 किमी/घंटा से चले, तो 5 मिनट जल्दी पहुँचता है। कुल दूरी ज्ञात कीजिए।",o:["8 km","10 km","15 km","20 km"],a:"D",sol:`D = ${F("15×20","20-15")} × ${F(20,60)} = 60 × ${F(1,3)} = 20 km`},
+  {id:95,s:5,tag:"LATE/EARLY",en:"A man walks at 8 km/h and reaches 12 minutes late. If he walks at 12 km/h, he reaches 3 minutes early. Find the total distance.",hi:"एक व्यक्ति 8 किमी/घंटा से चलता है और 12 मिनट देरी से पहुँचता है। यदि वह 12 किमी/घंटा से चले, तो 3 मिनट जल्दी पहुँचता है। कुल दूरी ज्ञात कीजिए।",o:["4 km","5 km","6 km","8 km"],a:"C",sol:`D = ${F("8×12","12-8")} × ${F(15,60)} = 24 × ${F(1,4)} = 6 km`},
+  {id:96,s:5,tag:"LATE/EARLY",en:"A man walks at 5 km/h and reaches 10 minutes late. If he walks at 6 km/h, he reaches 5 minutes early. Find the total distance.",hi:"एक व्यक्ति 5 किमी/घंटा से चलता है और 10 मिनट देरी से पहुँचता है। यदि वह 6 किमी/घंटा से चले, तो 5 मिनट जल्दी पहुँचता है। कुल दूरी ज्ञात कीजिए।",o:["5 km","6 km","7.5 km","8 km"],a:"C",sol:`D = ${F("5×6","6-5")} × ${F(15,60)} = 30 × ${F(1,4)} = 7.5 km`},
+  {id:97,s:5,tag:"LATE/EARLY",en:"A man walks at 10 km/h and reaches 20 minutes late. If he walks at 15 km/h, he reaches 10 minutes early. Find the total distance.",hi:"एक व्यक्ति 10 किमी/घंटा से चलता है और 20 मिनट देरी से पहुँचता है। यदि वह 15 किमी/घंटा से चले, तो 10 मिनट जल्दी पहुँचता है। कुल दूरी ज्ञात कीजिए।",o:["12 km","15 km","18 km","20 km"],a:"B",sol:`D = ${F("10×15","15-10")} × ${F(30,60)} = 30 × ${F(1,2)} = 15 km`},
+  {id:98,s:5,tag:"LATE/EARLY",en:"A man walks at 6 km/h and reaches 15 minutes late. If he walks at 9 km/h, he reaches 5 minutes early. Find the total distance.",hi:"एक व्यक्ति 6 किमी/घंटा से चलता है और 15 मिनट देरी से पहुँचता है। यदि वह 9 किमी/घंटा से चले, तो 5 मिनट जल्दी पहुँचता है। कुल दूरी ज्ञात कीजिए।",o:["4.5 km","5 km","6 km","7.5 km"],a:"C",sol:`D = ${F("6×9","9-6")} × ${F(20,60)} = 18 × ${F(1,3)} = 6 km`},
+  {id:99,s:5,tag:"LATE/EARLY",en:"A man walks at 4 km/h and reaches 25 minutes late. If he walks at 6 km/h, he reaches 5 minutes early. Find the total distance.",hi:"एक व्यक्ति 4 किमी/घंटा से चलता है और 25 मिनट देरी से पहुँचता है। यदि वह 6 किमी/घंटा से चले, तो 5 मिनट जल्दी पहुँचता है। कुल दूरी ज्ञात कीजिए।",o:["4 km","5 km","6 km","8 km"],a:"C",sol:`D = ${F("4×6","6-4")} × ${F(30,60)} = 12 × ${F(1,2)} = 6 km`},
+  {id:100,s:5,tag:"LATE/EARLY",en:"A man walks at 8 km/h and reaches 10 minutes late. If he walks at 10 km/h, he reaches 5 minutes early. Find the total distance.",hi:"एक व्यक्ति 8 किमी/घंटा से चलता है और 10 मिनट देरी से पहुँचता है। यदि वह 10 किमी/घंटा से चले, तो 5 मिनट जल्दी पहुँचता है। कुल दूरी ज्ञात कीजिए।",o:["8 km","10 km","12 km","15 km"],a:"B",sol:`D = ${F("8×10","10-8")} × ${F(15,60)} = 40 × ${F(1,4)} = 10 km`},
+  {id:101,s:5,tag:"LATE/EARLY",en:"A train travels at 40 km/h and reaches 20 minutes late. If it travels at 50 km/h, it reaches 10 minutes early. Find the distance.",hi:"एक ट्रेन 40 किमी/घंटा से चलती है और 20 मिनट देरी से पहुँचती है। यदि वह 50 किमी/घंटा से चले, तो 10 मिनट जल्दी पहुँचती है। दूरी ज्ञात कीजिए।",o:["80 km","90 km","100 km","120 km"],a:"C",sol:`D = ${F("40×50","50-40")} × ${F(30,60)} = 200 × ${F(1,2)} = 100 km`},
+  {id:102,s:5,tag:"LATE/EARLY",en:"A car travels at 60 km/h and reaches 30 minutes late. If it travels at 80 km/h, it reaches 10 minutes early. Find the distance.",hi:"एक कार 60 किमी/घंटा से चलती है और 30 मिनट देरी से पहुँचती है। यदि वह 80 किमी/घंटा से चले, तो 10 मिनट जल्दी पहुँचती है। दूरी ज्ञात कीजिए।",o:["120 km","140 km","160 km","180 km"],a:"C",sol:`D = ${F("60×80","80-60")} × ${F(40,60)} = 240 × ${F(2,3)} = 160 km`},
+  {id:103,s:5,tag:"LATE/EARLY",en:"A man walks at 9 km/h and reaches 15 minutes late. If he walks at 12 km/h, he reaches 5 minutes early. Find the total distance.",hi:"एक व्यक्ति 9 किमी/घंटा से चलता है और 15 मिनट देरी से पहुँचता है। यदि वह 12 किमी/घंटा से चले, तो 5 मिनट जल्दी पहुँचता है। कुल दूरी ज्ञात कीजिए।",o:["9 km","10 km","12 km","15 km"],a:"C",sol:`D = ${F("9×12","12-9")} × ${F(20,60)} = 36 × ${F(1,3)} = 12 km`},
+  {id:104,s:5,tag:"LATE/EARLY",en:"A man walks at 7 km/h and reaches 20 minutes late. If he walks at 8 km/h, he reaches 10 minutes early. Find the total distance.",hi:"एक व्यक्ति 7 किमी/घंटा से चलता है और 20 मिनट देरी से पहुँचता है। यदि वह 8 किमी/घंटा से चले, तो 10 मिनट जल्दी पहुँचता है। कुल दूरी ज्ञात कीजिए।",o:["10 km","12 km","14 km","28 km"],a:"D",sol:`D = ${F("7×8","8-7")} × ${F(30,60)} = 56 × ${F(1,2)} = 28 km`},
+  {id:105,s:5,tag:"LATE/EARLY",en:"A man walks at 10 km/h and reaches 25 minutes late. If he walks at 15 km/h, he reaches 5 minutes early. Find the total distance.",hi:"एक व्यक्ति 10 किमी/घंटा से चलता है और 25 मिनट देरी से पहुँचता है। यदि वह 15 किमी/घंटा से चले, तो 5 मिनट जल्दी पहुँचता है। कुल दूरी ज्ञात कीजिए।",o:["10 km","12.5 km","15 km","20 km"],a:"C",sol:`D = ${F("10×15","15-10")} × ${F(30,60)} = 30 × ${F(1,2)} = 15 km`},
+  {id:106,s:5,tag:"LATE/EARLY",en:"A man walks at 12 km/h and reaches 10 minutes late. If he walks at 15 km/h, he reaches 5 minutes early. Find the total distance.",hi:"एक व्यक्ति 12 किमी/घंटा से चलता है और 10 मिनट देरी से पहुँचता है। यदि वह 15 किमी/घंटा से चले, तो 5 मिनट जल्दी पहुँचता है। कुल दूरी ज्ञात कीजिए।",o:["10 km","12 km","15 km","18 km"],a:"C",sol:`D = ${F("12×15","15-12")} × ${F(15,60)} = 60 × ${F(1,4)} = 15 km`},
+  {id:107,s:5,tag:"LATE/EARLY",en:"A man walks at 5 km/h and reaches 30 minutes late. If he walks at 8 km/h, he reaches 10 minutes early. Find the total distance.",hi:"एक व्यक्ति 5 किमी/घंटा से चलता है और 30 मिनट देरी से पहुँचता है। यदि वह 8 किमी/घंटा से चले, तो 10 मिनट जल्दी पहुँचता है। कुल दूरी ज्ञात कीजिए।",o:["5 km","6 km","8.89 km","10 km"],a:"C",sol:`D = ${F("5×8","8-5")} × ${F(40,60)} = ${F(80,9)} = 8.89 km`},
+  {id:108,s:5,tag:"LATE/EARLY",en:"A train travels at 45 km/h and reaches 15 minutes late. If it travels at 60 km/h, it reaches 5 minutes early. Find the distance.",hi:"एक ट्रेन 45 किमी/घंटा से चलती है और 15 मिनट देरी से पहुँचती है। यदि वह 60 किमी/घंटा से चले, तो 5 मिनट जल्दी पहुँचती है। दूरी ज्ञात कीजिए।",o:["30 km","40 km","45 km","60 km"],a:"D",sol:`D = ${F("45×60","60-45")} × ${F(20,60)} = 180 × ${F(1,3)} = 60 km`},
+  {id:109,s:5,tag:"LATE/EARLY",en:"A man walks at 6 km/h and reaches 18 minutes late. If he walks at 8 km/h, he reaches 6 minutes early. Find the total distance.",hi:"एक व्यक्ति 6 किमी/घंटा से चलता है और 18 मिनट देरी से पहुँचता है। यदि वह 8 किमी/घंटा से चले, तो 6 मिनट जल्दी पहुँचता है। कुल दूरी ज्ञात कीजिए।",o:["6 km","8 km","9.6 km","12 km"],a:"C",sol:`D = ${F("6×8","8-6")} × ${F(24,60)} = 24 × ${F(2,5)} = 9.6 km`},
+  {id:110,s:5,tag:"LATE/EARLY",en:"A man walks at 10 km/h and reaches 12 minutes late. If he walks at 12 km/h, he reaches 3 minutes early. Find the total distance.",hi:"एक व्यक्ति 10 किमी/घंटा से चलता है और 12 मिनट देरी से पहुँचता है। यदि वह 12 किमी/घंटा से चले, तो 3 मिनट जल्दी पहुँचता है। कुल दूरी ज्ञात कीजिए।",o:["10 km","12 km","15 km","18 km"],a:"C",sol:`D = ${F("10×12","12-10")} × ${F(15,60)} = 60 × ${F(1,4)} = 15 km`}
+];
+
+const labels = ["A","B","C","D"];
+const state = {};
+
+function render() {
+  const akGrid = document.getElementById("ak-grid");
+  questions.forEach(q => {
+    const container = document.getElementById("set" + q.s);
+    const card = document.createElement("div");
+    card.className = "q-card";
+    card.innerHTML = `
+      <div class="q-top"><span class="q-num">Q${q.id}</span><span class="q-tag">${q.tag}</span></div>
+      <div class="q-en">${q.en}</div>
+      <div class="q-hi">${q.hi}</div>
+      <div class="opts">
+        ${q.o.map((opt, idx) => `<div class="opt" onclick="checkAns(${q.id}, '${labels[idx]}', this)"><b>${labels[idx]}</b><span>${opt}</span></div>`).join("")}
+      </div>
+      <div class="sol-box" id="sol-${q.id}"></div>
+    `;
+    container.appendChild(card);
+
+    const cell = document.createElement("div");
+    cell.className = "ak-cell";
+    cell.innerHTML = `${q.id}. <span>${q.a}</span>`;
+    akGrid.appendChild(cell);
+  });
+}
+
+function checkAns(qid, chosen, el) {
+  if (state[qid]) return;
+  const q = questions.find(x => x.id === qid);
+  const sol = document.getElementById("sol-" + qid);
+  const rightIdx = labels.indexOf(q.a);
+  const isRight = chosen === q.a;
+  state[qid] = isRight ? "R" : "W";
+
+  if (isRight) {
+    el.classList.add("correct");
+    sol.innerHTML = `<div class="sol-ans">✅ सही उत्तर: Option ${q.a} (${q.o[rightIdx]})</div><div class="sol-step">📝 हल: ${q.sol}</div>`;
+  } else {
+    el.classList.add("wrong");
+    el.parentElement.children[rightIdx].classList.add("correct");
+    sol.innerHTML = `<div class="sol-ans" style="color:#b91c1c;">❌ गलत! सही उत्तर: Option ${q.a} (${q.o[rightIdx]})</div><div class="sol-step">📝 हल: ${q.sol}</div>`;
+  }
+  sol.classList.add("show");
+  updateScore();
+}
+
+function updateScore() {
+  const vals = Object.values(state);
+  document.getElementById("cnt-att").textContent = vals.length;
+  document.getElementById("cnt-right").textContent = vals.filter(v => v === "R").length;
+  document.getElementById("cnt-wrong").textContent = vals.filter(v => v === "W").length;
+}
+
+function resetQuiz() {
+  Object.keys(state).forEach(k => delete state[k]);
+  document.querySelectorAll(".opt").forEach(o => o.classList.remove("correct","wrong"));
+  document.querySelectorAll(".sol-box").forEach(s => { s.classList.remove("show"); s.innerHTML = ""; });
+  updateScore();
+}
+
+render();
+</script>
+</body>
+</html>
