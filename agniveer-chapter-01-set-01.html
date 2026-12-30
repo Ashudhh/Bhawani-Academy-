@@ -462,6 +462,45 @@
 @media(max-width:390px){.pb-brand small{font-size:7px}.pb-stats{gap:7px}.pb-timer select{max-width:75px}.pb-progress{min-width:90px}}
 @media print{.toolbar#practiceBar,.practiceBarSpacer{display:none!important}}
 
+
+/* Colour-rich academy upgrade: gradient toolbar, contact and 2027 campaign */
+.toolbar#practiceBar{
+ background:linear-gradient(112deg,#071b3a 0%,#123e70 28%,#253b78 54%,#4b2d78 76%,#0d5662 100%)!important;
+ border-bottom:2px solid #f2c96d!important;
+ box-shadow:0 8px 26px rgba(10,25,55,.28),inset 0 1px rgba(255,255,255,.12)!important;
+}
+.pb-mark{background:linear-gradient(145deg,#fff0ad,#e5a93c)!important;box-shadow:0 2px 12px rgba(255,207,94,.28)}
+.pb-timer-btn,.pb-pdf{background:linear-gradient(135deg,#ffe7a0,#f4b942 55%,#e58a36)!important;color:#142442!important;border:1px solid #ffe5a0!important;box-shadow:0 3px 9px rgba(0,0,0,.18)}
+.pb-key{background:linear-gradient(135deg,#64d9c7,#26a9a0)!important;color:#082b3d!important}
+.pb-reset{background:linear-gradient(135deg,#ffb4a9,#ed6c78)!important;color:#421d2a!important}
+.header-banner{background:linear-gradient(115deg,#071b3a 0%,#104a7b 35%,#403477 70%,#08746e 100%)!important;border-bottom:5px solid transparent!important;border-image:linear-gradient(90deg,#f5d477,#f18c48,#63d8c7,#8b83ff) 1!important;position:relative;overflow:hidden}
+.header-banner:before{content:"";position:absolute;inset:-60% -10%;background:radial-gradient(circle at 18% 30%,rgba(255,222,130,.2),transparent 24%),radial-gradient(circle at 80% 65%,rgba(86,224,209,.18),transparent 28%);pointer-events:none}
+.header-banner>*{position:relative;z-index:1}
+.header-banner .academy{background:linear-gradient(90deg,#fff1b5,#f7c75c,#fff1b5);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:0 2px 12px rgba(255,210,112,.14)}
+.header-contact{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:13px}
+.header-contact a{display:inline-flex;align-items:center;justify-content:center;padding:8px 13px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:linear-gradient(110deg,rgba(255,255,255,.16),rgba(255,255,255,.07));color:#fff;text-decoration:none;font-size:12px;font-weight:850;box-shadow:0 5px 16px rgba(0,0,0,.12)}
+.mission-2027{margin:15px auto 18px;width:min(1100px,calc(100% - 24px));padding:17px 18px;border:1px solid rgba(229,185,85,.85);border-radius:17px;background:radial-gradient(circle at 8% 0%,rgba(255,214,117,.19),transparent 30%),radial-gradient(circle at 100% 100%,rgba(72,220,202,.17),transparent 34%),linear-gradient(120deg,#0c2445,#163c68 48%,#3d2c68 100%);color:#f6f8ff;box-shadow:0 10px 26px rgba(9,27,55,.15);text-align:center}
+.mission-kicker{font-size:10px;font-weight:950;letter-spacing:1.4px;color:#ffe08c}
+.mission-2027 h2{margin:6px 0;color:#fff;font-size:clamp(18px,3vw,25px);line-height:1.25}
+.mission-2027 p{margin:5px 0 10px;color:#c9eaff;font-weight:750;font-size:12px}
+.mission-points{display:flex;justify-content:center;flex-wrap:wrap;gap:7px}
+.mission-points span{padding:6px 9px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(255,255,255,.09);font-size:10px;font-weight:800}
+.mission-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+.mission-actions a{padding:8px 13px;border-radius:9px;text-decoration:none;font-size:11px;font-weight:900;background:linear-gradient(135deg,#ffe49a,#f2a83d);color:#162b49;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.mission-actions a:last-child{background:linear-gradient(135deg,#74e4d2,#2db4a8);color:#073444}
+.mission-2027 small{color:#e1eafa;font-size:10px;font-weight:650}
+.sol-box{padding:12px 13px!important;border:1px solid #b8d6ef!important;border-left:5px solid #e3a93f!important;border-radius:12px!important;background:linear-gradient(145deg,#f7fbff,#eef6ff)!important;box-shadow:0 5px 14px rgba(24,64,105,.08);font-size:13px!important;line-height:1.5}
+.sol-heading{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#123b66;font-weight:950;font-size:12px;letter-spacing:.3px;margin-bottom:8px}
+.sol-rule{padding:8px 10px;margin:7px 0;border-radius:8px;background:linear-gradient(100deg,#fff1c7,#fff9e9);border:1px solid #efd18a;color:#614515;font-size:11px}
+.sol-rule span{display:inline-block;margin-top:3px;color:#5d6472}
+.sol-original{padding:7px 9px;margin:7px 0;border-radius:7px;background:#e6f3ff;color:#153b61;font-weight:750}
+.sol-step{display:grid;grid-template-columns:62px 1fr;gap:4px 8px;padding:7px 1px;border-bottom:1px dashed #cbd9e7}
+.sol-step b{grid-row:span 2;color:#167c8a;font-size:10px;letter-spacing:.5px}
+.sol-step span{color:#41566e;font-size:11px}
+.sol-step strong{color:#172f4d;font-size:14px;font-weight:850}
+.sol-ans{margin-top:9px!important;padding:9px 11px;border-radius:8px;background:linear-gradient(100deg,#d9f8e9,#eafcf3);border:1px solid #9edbbd;color:#12613c!important;font-size:13px}
+@media(max-width:600px){.mission-2027{padding:14px 11px}.mission-points span{font-size:9px}.header-contact a{font-size:10px;padding:7px 10px}.sol-step{grid-template-columns:53px 1fr}.sol-step strong{font-size:13px}}
+@media print{.mission-2027{box-shadow:none!important;break-inside:avoid}.header-contact a{color:#fff!important}}
 </style>
 </head>
 <body>
@@ -483,7 +522,16 @@
   <div class="academy">BHAWANI ACADEMY DHALIARA</div>
   <div class="title">AGNIVEER GD – SIMPLIFICATION</div>
   <div class="subtitle">MASTER PRACTICE SET – 100 QUESTIONS | INTERACTIVE &amp; PRINT-READY</div>
+  <div class="header-contact"><a href="tel:9816116846">☎ Bhawani Sir · 9816116846</a><a href="https://t.me/ASHlSHH" target="_blank" rel="noopener noreferrer">✈ Join Telegram · @ASHlSHH</a></div>
 </header>
+<section class="mission-2027">
+  <div class="mission-kicker">🎯 MISSION 2027 · BHAWANI ACADEMY DHALIARA</div>
+  <h2>WRITTEN EXAM + PHYSICAL तैयारी — एक साथ, सही दिशा में!</h2>
+  <p>Maths · Reasoning · GK · Current Affairs · Mock Tests · Physical Preparation Guidance</p>
+  <div class="mission-points"><span>📘 Exam-focused Classes</span><span>📝 Regular Practice &amp; Tests</span><span>🏆 Result-oriented Preparation</span></div>
+  <div class="mission-actions"><a href="tel:9816116846">Call Bhawani Sir · 9816116846</a><a href="https://t.me/ASHlSHH" target="_blank" rel="noopener noreferrer">Join Telegram Updates</a></div>
+  <small>2027 भर्ती लक्ष्य — रोज़ अभ्यास करें, टेस्ट दें और अपनी तैयारी को मजबूत बनाएं।</small>
+</section>
 
 
 
@@ -609,6 +657,30 @@ function formatFractions(text) {
   return text.replace(/(\d+)\/(\d+)/g, '<span class="frac"><span class="top">$1</span><span class="bottom">$2</span></span>');
 }
 
+function renderDetailedSolution(item) {
+  const stages = item.s.split("=").map(x => x.trim()).filter(Boolean);
+  const q = item.q;
+  let firstRule = "सबसे पहले ÷ और × को बाएँ से दाएँ हल करें।";
+  if (/[([{]/.test(q)) firstRule = "सबसे पहले Brackets (कोष्ठक) के अंदर की गणना हल करें।";
+  else if (/[²³⁴√]/.test(q)) firstRule = "पहले Orders — घात (power) और वर्गमूल (square root) निकालें।";
+  else if (/%| of /i.test(q)) firstRule = "पहले प्रतिशत (percentage) या fraction का ‘of’ वाला मान निकालें।";
+  const rows = stages.map((stage, index) => {
+    let label;
+    if (index === 0) label = firstRule;
+    else if (/[÷×]/.test(stage)) label = "अब बचे हुए भाग और गुणा को बाएँ से दाएँ हल करें।";
+    else if (/[+−-]/.test(stage)) label = "अब जोड़ और घटाव को बाएँ से दाएँ हल करें।";
+    else label = "अंतिम गणना करें।";
+    return `<div class="sol-step"><b>STEP ${index + 1}</b><span>${label}</span><strong>${formatFractions(stage)}</strong></div>`;
+  }).join("");
+  return `
+    <div class="sol-heading"><span>🧠 STEP-BY-STEP SOLUTION</span><span>Q${item.n}</span></div>
+    <div class="sol-rule"><b>BODMAS RULE:</b> Brackets → Orders → Division &amp; Multiplication (Left to Right) → Addition &amp; Subtraction (Left to Right).<br><span>ध्यान दें: ÷ और × की प्राथमिकता समान होती है — जो पहले आए, उसे बाएँ से दाएँ हल करें। इसी तरह + और − भी बाएँ से दाएँ होंगे।</span></div>
+    <div class="sol-original"><b>Given:</b> ${formatFractions(q)}</div>
+    ${rows}
+    <div class="sol-ans">✅ FINAL ANSWER: (${letters[item.a].toUpperCase()}) ${item.o[item.a]}</div>
+  `;
+}
+
 function render() {
   const app = document.getElementById("app");
   let html = "";
@@ -634,8 +706,7 @@ function render() {
             `).join("")}
           </div>
           <div class="sol-box" id="sol-${item.n}">
-            <div><strong>Solution:</strong> ${formatFractions(item.s)}</div>
-            <div class="sol-ans">Answer: (${letters[item.a]}) ${item.o[item.a]}</div>
+            ${renderDetailedSolution(item)}
           </div>
         </div>
       `;
