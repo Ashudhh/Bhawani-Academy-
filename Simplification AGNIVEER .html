@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agniveer GD – Simplification Master Practice Set (100 Questions) | Bhawani Academy Dhaliara</title>
+<style>
+  :root {
+    --navy: #0f2942;
+    --navy-dark: #091a2b;
+    --gold: #d4af37;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --border: #cbd5e1;
+    --success-bg: #dcfce7;
+    --success-text: #166534;
+    --success-border: #86efac;
+    --danger-bg: #fee2e2;
+    --danger-text: #991b1b;
+    --danger-border: #fca5a5;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    position: relative;
+  }
+
+  /* Diagonal Watermark */
+  .watermark {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-35deg);
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    font-weight: 900;
+    color: rgba(15, 41, 66, 0.055);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 9999;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    user-select: none;
+  }
+
+  /* Header Banner */
+  .header-banner {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, #1e4b7a 100%);
+    color: #fff;
+    padding: 20px 16px;
+    text-align: center;
+    border-bottom: 4px solid var(--gold);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .header-banner .academy {
+    font-size: clamp(1.2rem, 3.2vw, 1.9rem);
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .header-banner .title {
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    font-weight: 700;
+    margin-top: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  .header-banner .subtitle {
+    font-size: 0.85rem;
+    color: #e2e8f0;
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Sticky Toolbar */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #fff;
+    border-bottom: 2px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+
+  .btn {
+    border: none;
+    border-radius: 6px;
+    padding: 7px 13px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .btn-primary { background: var(--navy); color: #fff; }
+  .btn-primary:hover { background: #1e4b7a; }
+  .btn-gold { background: var(--gold); color: var(--navy-dark); }
+  .btn-gold:hover { background: #c29e2e; }
+  .btn-outline { background: #f8fafc; color: var(--navy); border: 1px solid var(--border); }
+  .btn-outline:hover { background: #e2e8f0; }
+  .btn-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  .btn-danger:hover { background: #fecaca; }
+
+  .score-pill {
+    font-size: 0.82rem;
+    font-weight: 700;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 20px;
+    color: var(--navy);
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1100px;
+    margin: 18px auto;
+    padding: 0 12px 40px;
+  }
+
+  /* Section Header */
+  .section-bar {
+    background: linear-gradient(90deg, var(--navy) 0%, #244f7c 100%);
+    color: #fff;
+    padding: 8px 14px;
+    border-left: 5px solid var(--gold);
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 0.98rem;
+    letter-spacing: 0.04em;
+    margin: 22px 0 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Questions Grid */
+  .q-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--navy);
+    border-radius: 8px;
+    padding: 12px 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .q-num {
+    background: var(--navy);
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding: 2px 7px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .q-text {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #0f172a;
+    flex: 1;
+  }
+
+  .q-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #1e40af;
+    background: #dbeafe;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    font-size: 0.85em;
+    line-height: 1.05;
+    margin: 0 2px;
+  }
+  .frac .top { border-bottom: 1.2px solid currentColor; padding: 0 2px; }
+  .frac .bottom { padding: 0 2px; }
+
+  /* Options */
+  .options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+  }
+
+  @media (min-width: 600px) {
+    .options {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .opt {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.12s ease;
+    color: #1e293b;
+  }
+
+  .opt:hover {
+    border-color: var(--navy);
+    background: #eff6ff;
+  }
+
+  .opt.correct {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+    color: var(--success-text);
+  }
+
+  .opt.wrong {
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+    color: var(--danger-text);
+  }
+
+  /* Solution Box */
+  .sol-box {
+    display: none;
+    margin-top: 10px;
+    padding: 8px 11px;
+    background: #f8fafc;
+    border-left: 3px solid var(--gold);
+    border-radius: 4px;
+    font-size: 0.86rem;
+    color: #334155;
+  }
+
+  .sol-box.show {
+    display: block;
+  }
+
+  .sol-box .sol-ans {
+    font-weight: 800;
+    color: var(--success-text);
+    margin-top: 3px;
+  }
+
+  /* Grand Answer Key */
+  .answer-key-section {
+    margin-top: 28px;
+    background: #fff;
+    border: 2px solid var(--navy);
+    border-radius: 8px;
+    padding: 16px;
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .ak-title {
+    text-align: center;
+    background: var(--navy);
+    color: var(--gold);
+    padding: 8px;
+    border-radius: 5px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    margin-bottom: 14px;
+  }
+
+  .ak-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+    gap: 6px;
+  }
+
+  .ak-item {
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 4px 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    background: #f8fafc;
+  }
+
+  .ak-item span:last-child {
+    color: var(--navy);
+  }
+
+  .footer-end {
+    text-align: center;
+    margin-top: 26px;
+    padding: 14px;
+    background: var(--navy);
+    color: var(--gold);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    border-radius: 6px;
+    font-size: 0.92rem;
+  }
+
+  /* Print / PDF Styles */
+  @page {
+    size: A4 portrait;
+    margin: 8mm 8mm 10mm 8mm;
+  }
+
+  @media print {
+    body {
+      background: #fff !important;
+      font-size: 9.5pt;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .toolbar {
+      display: none !important;
+    }
+
+    .watermark {
+      position: fixed !important;
+      color: rgba(15, 41, 66, 0.08) !important;
+      font-size: 38pt !important;
+    }
+
+    .header-banner {
+      padding: 10px 12px !important;
+      border-bottom: 3px solid var(--gold) !important;
+      margin-bottom: 8px !important;
+      box-shadow: none !important;
+      border-radius: 4px !important;
+    }
+
+    .header-banner .academy { font-size: 15pt !important; }
+    .header-banner .title { font-size: 11pt !important; }
+    .header-banner .subtitle { font-size: 8.5pt !important; }
+
+    .container {
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .section-bar {
+      padding: 4px 8px !important;
+      font-size: 9.5pt !important;
+      margin: 8px 0 6px !important;
+      border-radius: 3px !important;
+      break-after: avoid;
+    }
+
+    .q-grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 6px !important;
+    }
+
+    .q-card {
+      padding: 6px 8px !important;
+      border: 1px solid #94a3b8 !important;
+      border-top: 2px solid var(--navy) !important;
+      border-radius: 4px !important;
+      box-shadow: none !important;
+    }
+
+    .q-header { margin-bottom: 5px !important; gap: 5px !important; }
+    .q-num { font-size: 7pt !important; padding: 1px 4px !important; }
+    .q-text { font-size: 8.5pt !important; line-height: 1.25 !important; }
+    .q-tag { font-size: 6.5pt !important; padding: 0 3px !important; }
+
+    .options {
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 3px !important;
+    }
+
+    .opt {
+      padding: 2px 5px !important;
+      font-size: 8pt !important;
+      border-color: #cbd5e1 !important;
+    }
+
+    .sol-box {
+      font-size: 7.5pt !important;
+      padding: 4px 6px !important;
+      margin-top: 4px !important;
+    }
+
+    .answer-key-section {
+      padding: 10px !important;
+      margin-top: 10px !important;
+    }
+
+    .ak-grid {
+      grid-template-columns: repeat(10, 1fr) !important;
+      gap: 4px !important;
+    }
+
+    .ak-item {
+      font-size: 7.5pt !important;
+      padding: 2px 4px !important;
+    }
+
+    .footer-end {
+      margin-top: 10px !important;
+      padding: 6px !important;
+      font-size: 8.5pt !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="watermark">BHAWANI ACADEMY DHALIARA</div>
+
+<header class="header-banner">
+  <div class="academy">BHAWANI ACADEMY DHALIARA</div>
+  <div class="title">AGNIVEER GD – SIMPLIFICATION</div>
+  <div class="subtitle">MASTER PRACTICE SET – 100 QUESTIONS | INTERACTIVE &amp; PRINT-READY</div>
+</header>
+
+<div class="toolbar">
+  <span class="score-pill" id="scoreDisplay">Attempted: 0 / 100 | Correct: 0</span>
+  <button class="btn btn-primary" onclick="toggleAllSolutions(true)">Show All Solutions</button>
+  <button class="btn btn-outline" onclick="toggleAllSolutions(false)">Hide Solutions</button>
+  <button class="btn btn-danger" onclick="resetQuiz()">Reset</button>
+  <button class="btn btn-gold" onclick="window.print()">Print / Save PDF</button>
+</div>
+
+<main class="container" id="app"></main>
+
+<script>
+const sections = [
+  { id: "A", title: "SECTION A – BASIC LEVEL (Q.1–25)", range: [1, 25] },
+  { id: "B", title: "SECTION B – EASY TO MODERATE (Q.26–50)", range: [26, 50] },
+  { id: "C", title: "SECTION C – MODERATE LEVEL (Q.51–75)", range: [51, 75] },
+  { id: "D", title: "SECTION D – MODERATE TO HARD (Q.76–100)", range: [76, 100] }
+];
+
+const questions = [
+  { n: 1, tag: "AGNIVEER 2022", q: "48 ÷ 6 × 4 + 12 − 8 = ?", o: ["32", "36", "40", "44"], a: 1, s: "= 8 × 4 + 12 − 8 = 32 + 12 − 8 = 36" },
+  { n: 2, tag: "TA 2020", q: "125 + 75 ÷ 5 × 2 = ?", o: ["145", "155", "165", "175"], a: 1, s: "= 125 + 15 × 2 = 125 + 30 = 155" },
+  { n: 3, tag: "AGNIVEER 2021", q: "36 × 5 ÷ 9 + 14 = ?", o: ["30", "32", "34", "36"], a: 2, s: "= 180 ÷ 9 + 14 = 20 + 14 = 34" },
+  { n: 4, tag: "TA 2025", q: "240 ÷ 12 + 15 × 3 = ?", o: ["55", "60", "65", "70"], a: 2, s: "= 20 + 45 = 65" },
+  { n: 5, tag: "AGNIVEER 2023", q: "18 + 24 ÷ 6 × 5 − 7 = ?", o: ["27", "29", "31", "33"], a: 2, s: "= 18 + 4 × 5 − 7 = 18 + 20 − 7 = 31" },
+  { n: 6, tag: "TA 2019", q: "15² − 12² = ?", o: ["69", "81", "89", "99"], a: 1, s: "= 225 − 144 = 81" },
+  { n: 7, tag: "AGNIVEER 2024", q: "144 ÷ 12 + 8 × 4 = ?", o: ["40", "42", "44", "46"], a: 2, s: "= 12 + 32 = 44" },
+  { n: 8, tag: "TA 2023", q: "25% of 240 + 20% of 150 = ?", o: ["80", "90", "100", "110"], a: 1, s: "= 60 + 30 = 90" },
+  { n: 9, tag: "AGNIVEER 2025", q: "√625 + √144 = ?", o: ["35", "37", "39", "41"], a: 1, s: "= 25 + 12 = 37" },
+  { n: 10, tag: "TA 2021", q: "7 × 8 + 96 ÷ 12 − 15 = ?", o: ["45", "49", "51", "55"], a: 1, s: "= 56 + 8 − 15 = 49" },
+  { n: 11, tag: "AGNIVEER 2022", q: "450 ÷ 15 + 16 × 2 = ?", o: ["52", "60", "62", "64"], a: 2, s: "= 30 + 32 = 62" },
+  { n: 12, tag: "TA 2024", q: "(48 + 32) ÷ 8 × 3 = ?", o: ["25", "30", "35", "40"], a: 1, s: "= 80 ÷ 8 × 3 = 10 × 3 = 30" },
+  { n: 13, tag: "AGNIVEER 2021", q: "125% of 80 = ?", o: ["90", "95", "100", "110"], a: 2, s: "= (125/100) × 80 = 100" },
+  { n: 14, tag: "TA 2025", q: "3/4 of 160 + 2/5 of 100 = ?", o: ["140", "150", "160", "170"], a: 2, s: "= 120 + 40 = 160" },
+  { n: 15, tag: "AGNIVEER 2023", q: "18 × 5 − 72 ÷ 8 = ?", o: ["81", "85", "89", "91"], a: 0, s: "= 90 − 9 = 81" },
+  { n: 16, tag: "TA 2020", q: "√900 − √256 = ?", o: ["12", "14", "16", "18"], a: 1, s: "= 30 − 16 = 14" },
+  { n: 17, tag: "AGNIVEER 2022", q: "64 ÷ 8 + 9 × 7 − 13 = ?", o: ["54", "58", "60", "62"], a: 1, s: "= 8 + 63 − 13 = 58" },
+  { n: 18, tag: "TA 2024", q: "0.5 × 240 + 0.25 × 160 = ?", o: ["140", "150", "160", "170"], a: 2, s: "= 120 + 40 = 160" },
+  { n: 19, tag: "AGNIVEER 2025", q: "2³ × 5² − 40 = ?", o: ["150", "160", "170", "180"], a: 1, s: "= 8 × 25 − 40 = 200 − 40 = 160" },
+  { n: 20, tag: "TA 2021", q: "(144 ÷ 12) + (169 ÷ 13) = ?", o: ["23", "24", "25", "26"], a: 2, s: "= 12 + 13 = 25" },
+  { n: 21, tag: "AGNIVEER 2024", q: "40% of 350 − 25% of 200 = ?", o: ["80", "90", "100", "110"], a: 1, s: "= 140 − 50 = 90" },
+  { n: 22, tag: "TA 2022", q: "15 × 4 + 18 × 2 − 16 = ?", o: ["68", "72", "76", "80"], a: 3, s: "= 60 + 36 − 16 = 80" },
+  { n: 23, tag: "AGNIVEER 2025", q: "5/8 of 320 − 3/5 of 150 = ?", o: ["100", "110", "120", "130"], a: 1, s: "= 200 − 90 = 110" },
+  { n: 24, tag: "TA 2019", q: "17² − 16² = ?", o: ["31", "32", "33", "34"], a: 2, s: "= (17 − 16)(17 + 16) = 1 × 33 = 33" },
+  { n: 25, tag: "AGNIVEER 2023", q: "225 ÷ 15 + 144 ÷ 12 × 2 = ?", o: ["35", "39", "42", "45"], a: 1, s: "= 15 + 12 × 2 = 15 + 24 = 39" },
+
+  { n: 26, tag: "TA 2025", q: "36 ÷ 3 × 2 + 5² − 18 = ?", o: ["25", "31", "35", "39"], a: 1, s: "= 12 × 2 + 25 − 18 = 24 + 7 = 31" },
+  { n: 27, tag: "AGNIVEER 2022", q: "(125 + 75) ÷ 10 + 6 × 5 = ?", o: ["40", "45", "50", "55"], a: 2, s: "= 200 ÷ 10 + 30 = 20 + 30 = 50" },
+  { n: 28, tag: "TA 2024", q: "3/5 of 250 + 2/3 of 180 = ?", o: ["250", "260", "270", "280"], a: 2, s: "= 150 + 120 = 270" },
+  { n: 29, tag: "AGNIVEER 2021", q: "15% of 400 + 35% of 200 = ?", o: ["120", "130", "140", "150"], a: 1, s: "= 60 + 70 = 130" },
+  { n: 30, tag: "TA 2023", q: "(18² − 12²) ÷ 6 = ?", o: ["25", "30", "35", "40"], a: 1, s: "= (324 − 144) ÷ 6 = 180 ÷ 6 = 30" },
+  { n: 31, tag: "AGNIVEER 2025", q: "2.5 × 40 + 1.5 × 20 = ?", o: ["120", "125", "130", "135"], a: 2, s: "= 100 + 30 = 130" },
+  { n: 32, tag: "TA 2022", q: "7/9 of 243 − 5/8 of 160 = ?", o: ["89", "95", "99", "109"], a: 0, s: "= 189 − 100 = 89" },
+  { n: 33, tag: "AGNIVEER 2024", q: "√1225 + √784 − √441 = ?", o: ["36", "38", "40", "42"], a: 3, s: "= 35 + 28 − 21 = 42" },
+  { n: 34, tag: "TA 2021", q: "25% of 240 + 15% of 360 = ?", o: ["104", "114", "124", "134"], a: 1, s: "= 60 + 54 = 114" },
+  { n: 35, tag: "AGNIVEER 2023", q: "48 × 5 ÷ 8 + 36 ÷ 6 × 4 = ?", o: ["48", "52", "54", "56"], a: 2, s: "= 240 ÷ 8 + 6 × 4 = 30 + 24 = 54" },
+  { n: 36, tag: "TA 2025", q: "(15 + 5)² ÷ 10 + 16 = ?", o: ["46", "50", "56", "60"], a: 2, s: "= 400 ÷ 10 + 16 = 40 + 16 = 56" },
+  { n: 37, tag: "AGNIVEER 2022", q: "1/2 of 360 + 1/3 of 240 − 1/4 of 160 = ?", o: ["180", "190", "200", "220"], a: 3, s: "= 180 + 80 − 40 = 220" },
+  { n: 38, tag: "TA 2024", q: "0.75 × 400 + 0.4 × 250 = ?", o: ["350", "400", "425", "450"], a: 1, s: "= 300 + 100 = 400" },
+  { n: 39, tag: "AGNIVEER 2021", q: "19² − 11² = ?", o: ["220", "230", "240", "250"], a: 2, s: "= (19 − 11)(19 + 11) = 8 × 30 = 240" },
+  { n: 40, tag: "TA 2023", q: "625 ÷ 25 + 729 ÷ 27 + 16 = ?", o: ["58", "64", "68", "72"], a: 2, s: "= 25 + 27 + 16 = 68" },
+  { n: 41, tag: "AGNIVEER 2025", q: "45% of 600 − 30% of 400 = ?", o: ["130", "140", "150", "160"], a: 2, s: "= 270 − 120 = 150" },
+  { n: 42, tag: "TA 2022", q: "(144 + 256) ÷ 20 × 3 = ?", o: ["50", "55", "60", "65"], a: 2, s: "= 400 ÷ 20 × 3 = 20 × 3 = 60" },
+  { n: 43, tag: "AGNIVEER 2024", q: "5² + 6² + 7² − 50 = ?", o: ["50", "55", "60", "65"], a: 2, s: "= 25 + 36 + 49 − 50 = 60" },
+  { n: 44, tag: "TA 2020", q: "2/5 of 350 + 3/7 of 280 = ?", o: ["250", "260", "270", "280"], a: 1, s: "= 140 + 120 = 260" },
+  { n: 45, tag: "AGNIVEER 2023", q: "16 × 8 − 144 ÷ 12 + 25 = ?", o: ["131", "141", "151", "161"], a: 1, s: "= 128 − 12 + 25 = 141" },
+  { n: 46, tag: "TA 2025", q: "12.5% of 640 + 37.5% of 160 = ?", o: ["120", "140", "160", "180"], a: 1, s: "= 80 + 60 = 140" },
+  { n: 47, tag: "AGNIVEER 2022", q: "(225 − 81) ÷ 12 + 8² = ?", o: ["72", "76", "80", "84"], a: 1, s: "= 144 ÷ 12 + 64 = 12 + 64 = 76" },
+  { n: 48, tag: "TA 2024", q: "4³ + 5³ − 9² = ?", o: ["80", "90", "100", "108"], a: 3, s: "= 64 + 125 − 81 = 108" },
+  { n: 49, tag: "AGNIVEER 2021", q: "3/4 of 480 ÷ 6 + 15 = ?", o: ["65", "70", "75", "80"], a: 2, s: "= 360 ÷ 6 + 15 = 60 + 15 = 75" },
+  { n: 50, tag: "TA 2023", q: "999 ÷ 27 + 13 × 4 = ?", o: ["83", "87", "89", "91"], a: 2, s: "= 37 + 52 = 89" },
+  { n: 51, tag: "AGNIVEER 2023", q: "48 ÷ [4 + 2] × 9 + 16 = ?", o: ["80", "84", "88", "92"], a: 2, s: "= 48 ÷ 6 × 9 + 16 = 8 × 9 + 16 = 88" },
+  { n: 52, tag: "TA 2019", q: "(25% of 480) ÷ 6 + 18 = ?", o: ["36", "38", "40", "42"], a: 1, s: "= 120 ÷ 6 + 18 = 20 + 18 = 38" },
+  { n: 53, tag: "AGNIVEER 2025", q: "7/12 of 360 + 5/9 of 270 − 40 = ?", o: ["280", "290", "300", "320"], a: 3, s: "= 210 + 150 − 40 = 320" },
+  { n: 54, tag: "TA 2022", q: "(17 × 13) − (15 × 11) = ?", o: ["46", "50", "54", "56"], a: 3, s: "= 221 − 165 = 56" },
+  { n: 55, tag: "AGNIVEER 2024", q: "2.4 × 25 + 3.6 × 15 = ?", o: ["104", "108", "114", "118"], a: 2, s: "= 60 + 54 = 114" },
+  { n: 56, tag: "TA 2023", q: "√1600 + √2025 − √900 = ?", o: ["45", "50", "55", "60"], a: 2, s: "= 40 + 45 − 30 = 55" },
+  { n: 57, tag: "AGNIVEER 2025", q: "35% of 800 + 15% of 600 − 20% of 500 = ?", o: ["230", "240", "250", "270"], a: 3, s: "= 280 + 90 − 100 = 270" },
+  { n: 58, tag: "TA 2021", q: "(18² + 16²) ÷ 10 = ?", o: ["48", "50", "52", "58"], a: 3, s: "= (324 + 256) ÷ 10 = 580 ÷ 10 = 58" },
+  { n: 59, tag: "AGNIVEER 2024", q: "5/6 of 540 − 7/10 of 300 = ?", o: ["220", "230", "240", "250"], a: 2, s: "= 450 − 210 = 240" },
+  { n: 60, tag: "TA 2022", q: "144 ÷ 12 × 5 + 225 ÷ 15 × 2 = ?", o: ["80", "85", "90", "95"], a: 2, s: "= 12 × 5 + 15 × 2 = 60 + 30 = 90" },
+  { n: 61, tag: "AGNIVEER 2025", q: "1.25 × 80 + 2.5 × 40 − 35 = ?", o: ["145", "155", "165", "175"], a: 2, s: "= 100 + 100 − 35 = 165" },
+  { n: 62, tag: "TA 2023", q: "(32 × 18) ÷ 12 + 15² ÷ 5 = ?", o: ["78", "80", "84", "93"], a: 3, s: "= 576 ÷ 12 + 225 ÷ 5 = 48 + 45 = 93" },
+  { n: 63, tag: "AGNIVEER 2021", q: "60% of 450 − 40% of 250 + 35 = ?", o: ["195", "205", "215", "225"], a: 1, s: "= 270 − 100 + 35 = 205" },
+  { n: 64, tag: "TA 2024", q: "(24 × 25) ÷ 10 + (36 × 15) ÷ 9 = ?", o: ["80", "85", "90", "120"], a: 3, s: "= 600 ÷ 10 + 540 ÷ 9 = 60 + 60 = 120" },
+  { n: 65, tag: "AGNIVEER 2022", q: "19² + 21² − 20² = ?", o: ["400", "402", "410", "420"], a: 1, s: "= 361 + 441 − 400 = 402" },
+  { n: 66, tag: "TA 2025", q: "3/8 of 640 + 5/12 of 480 − 75 = ?", o: ["345", "355", "365", "375"], a: 2, s: "= 240 + 200 − 75 = 365" },
+  { n: 67, tag: "AGNIVEER 2023", q: "999 ÷ 37 + 888 ÷ 24 = ?", o: ["62", "64", "66", "68"], a: 1, s: "= 27 + 37 = 64" },
+  { n: 68, tag: "TA 2021", q: "125% of 240 − 75% of 160 = ?", o: ["160", "180", "200", "220"], a: 1, s: "= 300 − 120 = 180" },
+  { n: 69, tag: "AGNIVEER 2024", q: "14 × 14 + 13 × 13 − 12 × 12 = ?", o: ["309", "313", "317", "221"], a: 3, s: "= 196 + 169 − 144 = 221" },
+  { n: 70, tag: "TA 2022", q: "0.125 × 800 + 0.625 × 160 = ?", o: ["180", "200", "220", "240"], a: 1, s: "= 100 + 100 = 200" },
+  { n: 71, tag: "AGNIVEER 2025", q: "(√784 × 3) + (√625 × 2) = ?", o: ["124", "134", "144", "154"], a: 1, s: "= 28 × 3 + 25 × 2 = 84 + 50 = 134" },
+  { n: 72, tag: "TA 2023", q: "45 ÷ 5 × 6 + 72 ÷ 8 × 4 − 20 = ?", o: ["70", "75", "80", "85"], a: 0, s: "= 9 × 6 + 9 × 4 − 20 = 54 + 36 − 20 = 70" },
+  { n: 73, tag: "AGNIVEER 2021", q: "2/3 of 450 + 3/5 of 350 − 1/4 of 400 = ?", o: ["350", "360", "370", "410"], a: 3, s: "= 300 + 210 − 100 = 410" },
+  { n: 74, tag: "TA 2024", q: "(15³ − 10³) ÷ 25 = ?", o: ["85", "95", "105", "115"], a: 1, s: "= (3375 − 1000) ÷ 25 = 2375 ÷ 25 = 95" },
+  { n: 75, tag: "AGNIVEER 2022", q: "25% of 640 + 12.5% of 480 + 20% of 350 = ?", o: ["280", "290", "300", "320"], a: 1, s: "= 160 + 60 + 70 = 290" },
+
+  { n: 76, tag: "TA 2025", q: "48 ÷ 0.8 + 36 ÷ 0.6 = ?", o: ["100", "110", "120", "130"], a: 2, s: "= 60 + 60 = 120" },
+  { n: 77, tag: "AGNIVEER 2023", q: "(25² − 15²) ÷ (25 − 15) = ?", o: ["30", "35", "40", "45"], a: 2, s: "= (25 + 15) = 40" },
+  { n: 78, tag: "TA 2021", q: "40% of 750 ÷ 5 + 35% of 400 ÷ 7 = ?", o: ["80", "90", "100", "110"], a: 0, s: "= 300 ÷ 5 + 140 ÷ 7 = 60 + 20 = 80" },
+  { n: 79, tag: "AGNIVEER 2024", q: "(√2025 + √1296) × 2 − 50 = ?", o: ["100", "110", "112", "130"], a: 2, s: "= (45 + 36) × 2 − 50 = 162 − 50 = 112" },
+  { n: 80, tag: "TA 2022", q: "5/6 of 720 − 3/8 of 640 + 25% of 200 = ?", o: ["350", "360", "370", "410"], a: 3, s: "= 600 − 240 + 50 = 410" },
+  { n: 81, tag: "AGNIVEER 2025", q: "17 × 19 + 21 × 23 − 15 × 17 = ?", o: ["551", "610", "620", "640"], a: 0, s: "= 323 + 483 − 255 = 551" },
+  { n: 82, tag: "TA 2023", q: "(1.5 × 80) + (2.5 × 60) − (0.75 × 40) = ?", o: ["210", "220", "230", "240"], a: 3, s: "= 120 + 150 − 30 = 240" },
+  { n: 83, tag: "AGNIVEER 2021", q: "999² − 998 × 1000 = ?", o: ["0", "1", "2", "3"], a: 1, s: "= 998001 − 998000 = 1" },
+  { n: 84, tag: "TA 2024", q: "(144 ÷ 12)² − (√625 × 2) = ?", o: ["74", "94", "104", "124"], a: 1, s: "= 12² − 25 × 2 = 144 − 50 = 94" },
+  { n: 85, tag: "AGNIVEER 2022", q: "7/10 of 900 + 5/6 of 360 − 45% of 400 = ?", o: ["600", "610", "620", "750"], a: 3, s: "= 630 + 300 − 180 = 750" },
+  { n: 86, tag: "TA 2025", q: "(32 × 25 × 5) ÷ (16 × 10) = ?", o: ["20", "25", "30", "35"], a: 1, s: "= 4000 ÷ 160 = 25" },
+  { n: 87, tag: "AGNIVEER 2023", q: "(18³ − 12³) ÷ 6 = ?", o: ["684", "1296", "1350", "1400"], a: 0, s: "= (5832 − 1728) ÷ 6 = 4104 ÷ 6 = 684" },
+  { n: 88, tag: "TA 2021", q: "0.25 × 0.4 × 800 + 0.5 × 0.6 × 200 = ?", o: ["100", "110", "120", "140"], a: 3, s: "= 80 + 60 = 140" },
+  { n: 89, tag: "AGNIVEER 2024", q: "(35² − 15²) ÷ 20 + 45 = ?", o: ["85", "90", "95", "100"], a: 2, s: "= (1225 − 225) ÷ 20 + 45 = 50 + 45 = 95" },
+  { n: 90, tag: "TA 2022", q: "125% of 480 − 62.5% of 320 + 15 = ?", o: ["415", "425", "435", "445"], a: 0, s: "= 600 − 200 + 15 = 415" },
+  { n: 91, tag: "AGNIVEER 2025", q: "(√2304 × √900) ÷ 12 = ?", o: ["50", "55", "120", "130"], a: 2, s: "= (48 × 30) ÷ 12 = 1440 ÷ 12 = 120" },
+  { n: 92, tag: "TA 2023", q: "15% of 800 + 22.5% of 400 − 12.5% of 320 = ?", o: ["160", "170", "180", "190"], a: 1, s: "= 120 + 90 − 40 = 170" },
+  { n: 93, tag: "AGNIVEER 2021", q: "(48 × 36) ÷ 24 + (56 × 42) ÷ 28 = ?", o: ["140", "150", "156", "170"], a: 2, s: "= 72 + 84 = 156" },
+  { n: 94, tag: "TA 2024", q: "9999 ÷ 99 + 8888 ÷ 88 = ?", o: ["190", "192", "194", "202"], a: 3, s: "= 101 + 101 = 202" },
+  { n: 95, tag: "AGNIVEER 2022", q: "(2⁵ + 3⁴) × 2 − 100 = ?", o: ["124", "126", "144", "154"], a: 1, s: "= (32 + 81) × 2 − 100 = 226 − 100 = 126" },
+  { n: 96, tag: "TA 2025", q: "(75% of 640) ÷ 8 + (40% of 500) ÷ 5 = ?", o: ["90", "100", "110", "120"], a: 1, s: "= 480 ÷ 8 + 200 ÷ 5 = 60 + 40 = 100" },
+  { n: 97, tag: "AGNIVEER 2023", q: "(29² − 21²) ÷ (29 − 21) = ?", o: ["40", "45", "50", "55"], a: 2, s: "= (29 + 21) = 50" },
+  { n: 98, tag: "TA 2020", q: "3/4 of 960 − 5/8 of 640 + 2/5 of 500 = ?", o: ["500", "520", "540", "560"], a: 1, s: "= 720 − 400 + 200 = 520" },
+  { n: 99, tag: "AGNIVEER 2024", q: "(√3600 + √2500) × (√400 ÷ 10) = ?", o: ["200", "220", "240", "260"], a: 1, s: "= (60 + 50) × (20 ÷ 10) = 110 × 2 = 220" },
+  { n: 100, tag: "TA 2025", q: "25% of 1200 + 37.5% of 800 − 16⅔% of 600 = ?", o: ["400", "450", "500", "550"], a: 2, s: "= 300 + 300 − 100 = 500" }
+];
+
+const letters = ["a", "b", "c", "d"];
+let attempted = {};
+
+function formatFractions(text) {
+  return text.replace(/(\d+)\/(\d+)/g, '<span class="frac"><span class="top">$1</span><span class="bottom">$2</span></span>');
+}
+
+function render() {
+  const app = document.getElementById("app");
+  let html = "";
+
+  sections.forEach(sec => {
+    html += `<div class="section-bar"><span>${sec.title}</span></div><div class="q-grid">`;
+    const list = questions.filter(item => item.n >= sec.range[0] && item.n <= sec.range[1]);
+    list.forEach(item => {
+      html += `
+        <div class="q-card" id="card-${item.n}">
+          <div class="q-header">
+            <span class="q-num">Q${item.n}</span>
+            <div class="q-text">
+              <span class="q-tag">[${item.tag}]</span>
+              ${formatFractions(item.q)}
+            </div>
+          </div>
+          <div class="options">
+            ${item.o.map((opt, idx) => `
+              <button class="opt" id="opt-${item.n}-${idx}" onclick="selectOption(${item.n}, ${idx}, ${item.a})">
+                (${letters[idx]}) ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div class="sol-box" id="sol-${item.n}">
+            <div><strong>Solution:</strong> ${formatFractions(item.s)}</div>
+            <div class="sol-ans">Answer: (${letters[item.a]}) ${item.o[item.a]}</div>
+          </div>
+        </div>
+      `;
+    });
+    html += `</div>`;
+  });
+
+  // Grand Answer Key
+  html += `
+    <div class="answer-key-section">
+      <div class="ak-title">GRAND ANSWER KEY (Q.1 – Q.100)</div>
+      <div class="ak-grid">
+        ${questions.map(item => `
+          <div class="ak-item">
+            <span>Q${item.n}</span>
+            <span>(${letters[item.a]})</span>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+    <div class="footer-end">
+      END OF PRACTICE SET &nbsp;|&nbsp; BHAWANI ACADEMY DHALIARA
+    </div>
+  `;
+
+  app.innerHTML = html;
+}
+
+function selectOption(qNum, chosenIdx, correctIdx) {
+  const sol = document.getElementById(`sol-${qNum}`);
+  sol.classList.add("show");
+
+  for (let i = 0; i < 4; i++) {
+    const btn = document.getElementById(`opt-${qNum}-${i}`);
+    btn.classList.remove("correct", "wrong");
+    if (i === correctIdx) {
+      btn.classList.add("correct");
+    } else if (i === chosenIdx && chosenIdx !== correctIdx) {
+      btn.classList.add("wrong");
+    }
+  }
+
+  attempted[qNum] = (chosenIdx === correctIdx);
+  updateScore();
+}
+
+function updateScore() {
+  const total = Object.keys(attempted).length;
+  const correct = Object.values(attempted).filter(Boolean).length;
+  document.getElementById("scoreDisplay").textContent = `Attempted: ${total} / 100 | Correct: ${correct}`;
+}
+
+function toggleAllSolutions(show) {
+  document.querySelectorAll(".sol-box").forEach(el => {
+    el.classList.toggle("show", show);
+  });
+}
+
+function resetQuiz() {
+  attempted = {};
+  document.querySelectorAll(".opt").forEach(btn => btn.classList.remove("correct", "wrong"));
+  document.querySelectorAll(".sol-box").forEach(el => el.classList.remove("show"));
+  updateScore();
+}
+
+render();
+</script>
+</body>
+</html>
