@@ -1531,8 +1531,8 @@ function sendResultToGoogleSheets(payload) {
       document.getElementById('resWrong').textContent = wrong;
       document.getElementById('resSkipped').textContent = skipped;
       document.getElementById('resAccuracy').textContent = `${accuracy}%`;
-      document.getElementById('resSecA').textContent = `${secACorrect} / 15`;
-      document.getElementById('resSecB').textContent = `${secBCorrect} / 5`;
+      document.getElementById('resSecA').textContent = `${secACorrect} / 5`;
+      document.getElementById('resSecB').textContent = `${secBCorrect} / 15`;
 
       renderSolutions('all');
       window.scrollTo({ top: 0, behavior: 'smooth' });
