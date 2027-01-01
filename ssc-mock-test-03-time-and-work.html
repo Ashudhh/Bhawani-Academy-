@@ -1129,3 +1129,54 @@ function downloadResultPDF() {
 .solution-box>div{padding:2px 0}
 @media(max-width:600px){.score-share-card{padding:9px!important}.score-share-card .score-telegram-link{font-size:12px!important}.solution-box{font-size:12.5px!important;padding:10px!important}}
 </style>
+
+<style id="ssc-test03-toolbar-and-score-share-visibility-fix">
+/* Keep the sticky exam toolbar inside the same navy-to-sky-blue family */
+html body .topbar{
+ background:linear-gradient(120deg,#0f172a 0%,#1e3a8a 55%,#0369a1 100%)!important;
+ border-bottom:1px solid #7dd3fc!important;
+ box-shadow:0 5px 16px rgba(15,23,42,.28)!important;
+}
+html body .topbar .btn-view,html body .topbar .timer-box{
+ background:rgba(125,211,252,.18)!important;
+ border:1px solid rgba(186,230,253,.38)!important;
+ color:#f8fafc!important;
+}
+html body .topbar .btn-submit-top{
+ background:linear-gradient(135deg,#dc2626,#b91c1c)!important;
+}
+/* High-contrast Telegram screenshot prompt: readable on mobile */
+html body #resultContainer .score-share-card{
+ background:#e0f2fe!important;
+ border:1.5px solid #38bdf8!important;
+ padding:11px!important;
+}
+html body #resultContainer .score-share-card .score-telegram-link{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ width:100%!important;
+ min-height:48px!important;
+ margin:0!important;
+ padding:12px 10px!important;
+ background:linear-gradient(135deg,#ffffff,#dbeafe)!important;
+ border:2px solid #2563eb!important;
+ border-radius:10px!important;
+ color:#172554!important;
+ -webkit-text-fill-color:#172554!important;
+ font-size:13px!important;
+ line-height:1.45!important;
+ font-weight:900!important;
+ text-align:center!important;
+ text-decoration:none!important;
+ white-space:normal!important;
+ opacity:1!important;
+ visibility:visible!important;
+ box-shadow:0 3px 0 #1e40af!important;
+}
+@media(max-width:600px){
+ html body #resultContainer .score-share-card .score-telegram-link{
+  min-height:50px!important;padding:12px 8px!important;font-size:12.5px!important;
+ }
+}
+</style>
