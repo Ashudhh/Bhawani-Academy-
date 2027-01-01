@@ -1084,23 +1084,23 @@ let isSubmitted = false;
 let testStartedAt = null;
 
 function normalizeIndianPhone(rawPhone) {
-  let phone = String(rawPhone || '').trim().replace(/[\s()-]/g, '');
-  if (phone.startsWith('+91')) phone = phone.slice(3);
-  else if (phone.startsWith('91') && phone.length === 12) phone = phone.slice(2);
-  else if (phone.startsWith('0') && phone.length === 11) phone = phone.slice(1);
+  let phone = String(rawPhone || '').replace(/\\D/g, '');
+  if (phone.length === 12 && phone.startsWith('91')) phone = phone.slice(2);
+  else if (phone.length === 11 && phone.startsWith('0')) phone = phone.slice(1);
   return phone;
 }
 
 function validateCandidateDetails(name, rawPhone) {
-  const cleanName = String(name || '').trim();
+  const cleanName = String(name || '').trim().replace(/\\s+/g, ' ');
   const phone = normalizeIndianPhone(rawPhone);
+
   if (cleanName.length < 2 || cleanName.length > 80) {
-    alert("नाम 2 से 80 अक्षरों के बीच होना चाहिए (Name must be 2–80 characters).");
+    alert("कृपया अपना नाम सही तरीके से दर्ज करें (2 से 80 अक्षर)।");
     document.getElementById('stuName').focus();
     return null;
   }
-  if (!/^[6-9]\d{9}$/.test(phone)) {
-    alert("कृपया वैध भारतीय मोबाइल नंबर दर्ज करें (10 digits, starting 6–9). +91 या शुरुआती 0 भी लिख सकते हैं।");
+  if (!/^\\d{10}$/.test(phone)) {
+    alert("कृपया 10 अंकों का मोबाइल नंबर दर्ज करें। +91 या 0 के साथ भी लिख सकते हैं।");
     document.getElementById('stuPhone').focus();
     return null;
   }
@@ -1108,19 +1108,30 @@ function validateCandidateDetails(name, rawPhone) {
 }
 
 function startTest() {
-  const candidate = validateCandidateDetails(
-    document.getElementById('stuName').value,
-    document.getElementById('stuPhone').value
-  );
-  if (!candidate) return;
-  document.getElementById('stuName').value = candidate.name;
-  document.getElementById('stuPhone').value = candidate.phone;
-  testStartedAt = Date.now();  testStartedAt = Date.now();
-  document.getElementById('startModal').classList.add('hidden');
-  document.body.classList.add('test-active');
-  renderQuestion();
-  renderPalette();
-  timerInterval = setInterval(updateTimer, 1000);
+  try {
+    const nameInput = document.getElementById('stuName');
+    const phoneInput = document.getElementById('stuPhone');
+    const modal = document.getElementById('startModal');
+    if (!nameInput || !phoneInput || !modal) {
+      throw new Error('Candidate form elements could not be found.');
+    }
+
+    const candidate = validateCandidateDetails(nameInput.value, phoneInput.value);
+    if (!candidate) return;
+
+    nameInput.value = candidate.name;
+    phoneInput.value = candidate.phone;
+    testStartedAt = Date.now();
+    modal.classList.add('hidden');
+    document.body.classList.add('test-active');
+    renderQuestion();
+    renderPalette();
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = setInterval(updateTimer, 1000);
+  } catch (error) {
+    console.error('Test start failed:', error);
+    alert('Test start नहीं हो पाया। पेज को refresh करके दोबारा कोशिश करें। यदि समस्या बनी रहे तो academy को सूचित करें।');
+  }
 }
 
 function updateTimer() {
