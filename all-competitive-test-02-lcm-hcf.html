@@ -1250,7 +1250,95 @@ function confirmSubmit() {
   }
 }
 
-function submitTest(){if(isSubmitted)return;isSubmitted=true;clearInterval(timerInterval);let correct=0,wrong=0,skip=0;const L=['(a)','(b)','(c)','(d)'];const reviewHTML=questions.map((item,idx)=>{const u=userAnswers[idx];let tag='';if(u===null){skip++;tag=`<span class="ans-tag tag-skip">Skipped | Correct: ${L[item.ans]} ${item.opts[item.ans]}</span>`;}else if(u===item.ans){correct++;tag=`<span class="ans-tag tag-correct">✔ Correct (+1): ${L[item.ans]} ${item.opts[item.ans]}</span>`;}else{wrong++;tag=`<span class="ans-tag tag-wrong">✘ Your Answer: ${L[u]} ${item.opts[u]} | Correct: ${L[item.ans]} ${item.opts[item.ans]}</span>`;}return `<div class="all-q-item"><div style="font-size:13px;font-weight:700;color:#142850;">Q${item.q}. ${item.eng}</div><div style="font-size:12px;color:#475569;margin-top:3px;">${item.hin}</div><div style="margin-top:5px;">${tag}</div><div class="solution-box" style="margin-top:8px;padding:11px 12px;background:#eff6ff;border-left:3px solid #2563eb;border-radius:7px;font-size:12px;line-height:1.65;color:#1e3a8a;"><strong>💡 SOLUTION / समाधान:</strong><div style="margin-top:7px;white-space:pre-wrap;">${item.sol||'Solution not available.'}</div>${item.solHi?`<div style="margin-top:9px;padding:9px 10px;background:#f8fafc;border-radius:6px;color:#334155;white-space:pre-wrap;">${item.solHi}</div>`:''}</div></div>`;}).join('');const total=Number((correct).toFixed(2));const name=document.getElementById('stuName').value.trim();const phone=normalizeIndianPhone(document.getElementById('stuPhone').value);const attempted=correct+wrong;const accuracy=attempted?Number((correct/attempted*100).toFixed(1)):0;const elapsed=Math.max(0,Math.round(1800-timeLeft));const answers=questions.map((q,i)=>({question:q.q,selectedOption:userAnswers[i],correctOption:q.ans}));sendResultToGoogleSheets({testTitle:"All Competitive Exams Test 02: LCM & HCF",name,phone,score:total,maximumMarks:30,correct,wrong,skipped:skip,accuracy,timeTaken:`${Math.floor(elapsed/60)}m ${elapsed%60}s`,answers});document.title=`Result_${name}_All_Competitive_Bhawani_Academy`;document.getElementById('resStudentName').textContent=name;document.getElementById('resPhone').textContent=`Contact: +91 ${phone}`;document.getElementById('resScore').textContent=`${total} / 30`;document.getElementById('resCorrect').textContent=correct;document.getElementById('resWrong').textContent=wrong;document.getElementById('resSkip').textContent=skip;document.getElementById('reviewList').innerHTML=reviewHTML;const pct=total/30*100;const fb=pct>=85?['Outstanding performance! आपका कॉन्सेप्ट और accuracy मजबूत है।','Keep practising at this level.']:pct>=70?['Very good performance! गलत हुए प्रश्नों के steps दोबारा हल करें।','Focus on accuracy and consistency.']:pct>=50?['Good effort. Calculation और question selection पर काम करें।','Revise every incorrect answer.']:['अभी fundamentals और calculation practice पर काम जरूरी है।','हर गलत प्रश्न को दोबारा खुद हल करें।'];document.getElementById('performanceFeedback').innerHTML='<p><strong>'+fb[0]+'</strong></p><p>'+fb[1]+'</p><p>Attempted: '+attempted+'/30 · Accuracy: '+accuracy+'% · No negative marking+'</p>';document.getElementById('testContainer').classList.add('hidden');document.getElementById('allQuestionsContainer').classList.add('hidden');document.getElementById('resultContainer').classList.remove('hidden');window.scrollTo(0,0);}
+function submitTest() {
+  if (isSubmitted) return;
+  isSubmitted = true;
+  clearInterval(timerInterval);
+
+  let correct = 0;
+  let wrong = 0;
+  let skip = 0;
+  const letters = ['(a)', '(b)', '(c)', '(d)'];
+  let reviewHTML = '';
+
+  questions.forEach((item, idx) => {
+    const selected = userAnswers[idx];
+    let answerTag = '';
+
+    if (selected === null) {
+      skip++;
+      answerTag = '<span class="ans-tag tag-skip">Skipped | Correct: ' + letters[item.ans] + ' ' + item.opts[item.ans] + '</span>';
+    } else if (selected === item.ans) {
+      correct++;
+      answerTag = '<span class="ans-tag tag-correct">✔ Correct (+1): ' + letters[item.ans] + ' ' + item.opts[item.ans] + '</span>';
+    } else {
+      wrong++;
+      answerTag = '<span class="ans-tag tag-wrong">✘ Your Answer: ' + letters[selected] + ' ' + item.opts[selected] + ' | Correct: ' + letters[item.ans] + ' ' + item.opts[item.ans] + '</span>';
+    }
+
+    reviewHTML += '<div class="all-q-item">' +
+      '<div style="font-size:13px;font-weight:700;color:#142850;">Q' + item.q + '. ' + item.eng + '</div>' +
+      '<div style="font-size:12px;color:#475569;margin-top:3px;">' + item.hin + '</div>' +
+      '<div style="margin-top:5px;">' + answerTag + '</div>' +
+      '<div class="solution-box" style="margin-top:8px;padding:11px 12px;background:#eff6ff;border-left:3px solid #2563eb;border-radius:7px;font-size:12px;line-height:1.65;color:#1e3a8a;">' +
+      '<strong>💡 SOLUTION / समाधान:</strong>' +
+      '<div style="margin-top:7px;white-space:pre-wrap;">' + (item.sol || 'Solution not available.') + '</div>' +
+      '<div style="margin-top:9px;padding:9px 10px;background:#f8fafc;border-radius:6px;color:#334155;white-space:pre-wrap;">' + (item.solHi || '') + '</div>' +
+      '</div></div>';
+  });
+
+  const total = correct;
+  const name = document.getElementById('stuName').value.trim();
+  const phone = normalizeIndianPhone(document.getElementById('stuPhone').value);
+  const attempted = correct + wrong;
+  const accuracy = attempted ? Number((correct / attempted * 100).toFixed(1)) : 0;
+  const elapsed = Math.max(0, Math.round(1800 - timeLeft));
+  const answers = questions.map((q, i) => ({
+    question: q.q,
+    selectedOption: userAnswers[i],
+    correctOption: q.ans
+  }));
+
+  sendResultToGoogleSheets({
+    testTitle: 'All Competitive Exams Test 02: LCM & HCF',
+    name: name,
+    phone: phone,
+    score: total,
+    maximumMarks: 30,
+    correct: correct,
+    wrong: wrong,
+    skipped: skip,
+    accuracy: accuracy,
+    timeTaken: Math.floor(elapsed / 60) + 'm ' + (elapsed % 60) + 's',
+    answers: answers
+  });
+
+  document.title = 'Result_' + name + '_All_Competitive_Bhawani_Academy';
+  document.getElementById('resStudentName').textContent = name;
+  document.getElementById('resPhone').textContent = 'Contact: +91 ' + phone;
+  document.getElementById('resScore').textContent = total + ' / 30';
+  document.getElementById('resCorrect').textContent = correct;
+  document.getElementById('resWrong').textContent = wrong;
+  document.getElementById('resSkip').textContent = skip;
+  document.getElementById('reviewList').innerHTML = reviewHTML;
+
+  const pct = total / 30 * 100;
+  let feedback;
+  if (pct >= 85) feedback = ['Outstanding performance! आपका कॉन्सेप्ट और accuracy मजबूत है।', 'Keep practising at this level.'];
+  else if (pct >= 70) feedback = ['Very good performance! गलत हुए प्रश्नों के steps दोबारा हल करें।', 'Focus on accuracy and consistency.'];
+  else if (pct >= 50) feedback = ['Good effort. Calculation और question selection पर काम करें।', 'Revise every incorrect answer.'];
+  else feedback = ['अभी fundamentals और calculation practice पर काम जरूरी है।', 'हर गलत प्रश्न को दोबारा खुद हल करें।'];
+
+  document.getElementById('performanceFeedback').innerHTML =
+    '<p><strong>' + feedback[0] + '</strong></p><p>' + feedback[1] +
+    '</p><p>Attempted: ' + attempted + '/30 · Accuracy: ' + accuracy + '% · No negative marking</p>';
+
+  document.getElementById('testContainer').classList.add('hidden');
+  document.getElementById('allQuestionsContainer').classList.add('hidden');
+  document.getElementById('resultContainer').classList.remove('hidden');
+  window.scrollTo(0, 0);
+}
+
 function downloadResultPDF() {
   window.print();
 }
