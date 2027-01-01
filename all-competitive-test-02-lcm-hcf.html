@@ -1084,14 +1084,14 @@ let isSubmitted = false;
 let testStartedAt = null;
 
 function normalizeIndianPhone(rawPhone) {
-  let phone = String(rawPhone || '').replace(/\\D/g, '');
+  let phone = Array.from(String(rawPhone || '')).filter(ch => ch >= '0' && ch <= '9').join('');
   if (phone.length === 12 && phone.startsWith('91')) phone = phone.slice(2);
   else if (phone.length === 11 && phone.startsWith('0')) phone = phone.slice(1);
   return phone;
 }
 
 function validateCandidateDetails(name, rawPhone) {
-  const cleanName = String(name || '').trim().replace(/\\s+/g, ' ');
+  const cleanName = String(name || '').trim();
   const phone = normalizeIndianPhone(rawPhone);
 
   if (cleanName.length < 2 || cleanName.length > 80) {
@@ -1099,7 +1099,7 @@ function validateCandidateDetails(name, rawPhone) {
     document.getElementById('stuName').focus();
     return null;
   }
-  if (!/^\\d{10}$/.test(phone)) {
+  if (phone.length !== 10 || !Array.from(phone).every(ch => ch >= '0' && ch <= '9')) {
     alert("कृपया 10 अंकों का मोबाइल नंबर दर्ज करें। +91 या 0 के साथ भी लिख सकते हैं।");
     document.getElementById('stuPhone').focus();
     return null;
