@@ -615,6 +615,26 @@ html body #resultContainer .score-share-card .score-telegram-link{
 }
 </style>
 
+
+<style id="ba-test06-start-screen-visibility-fix">
+/* Ensure the candidate start screen stays above the sticky academy shell */
+html body:not(.test-active) #startModal {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+}
+html body:not(.test-active) #startModal .modal-box {
+  position: relative !important;
+  z-index: 2147483647 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+html body.test-active #startModal { display: none !important; }
+</style>
 <style id="ba-burnt-amber-controls">
 /* Burnt Amber control palette — academy masthead remains unchanged */
 .topbar { background: #B45309 !important; }
